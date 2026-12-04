@@ -53,6 +53,19 @@ team has agreed to them; open questions are listed separately at the end.
   keeps possessives attached ("drone's" becomes "drone'"), so a few query-passage term matches are
   lost; this is the same behaviour as A1's BM25.
 
+### D4. Fine-tuned E5 (S11): epoch count chosen on one inner fold
+
+- **A2 said:** fine-tune with InfoNCE on training conversations only, AdamW, learning rate 2e-5,
+  batch 16, at most 3 epochs, weight decay 0.01, 10% warmup; "best fold nDCG checkpoint" (A2
+  Table 8, step 4), which implies selection over the five folds.
+- **Done (prescribed by the A3 plan):** train on folds 1 to 4 and pick the epoch count (1 to 3) by
+  fold 0's domain-macro nDCG@10 of full-corpus retrieval. Then retrain from the pretrained weights
+  on all training conversations for that many epochs, seed 42 (`configs/finetune.json`,
+  `scripts/finetune_e5.py`).
+- **Why:** five-fold fine-tuning would need 15 full-corpus re-encodings for the selection alone.
+- **Effect:** the epoch choice rests on about a fifth of the training conversations, so it is
+  noisier than a five-fold choice. Dev is not involved.
+
 ## Decisions on details the A2 protocol left open
 
 - **Tie-breaking.** As A2 specifies, exact score ties keep corpus row order, and runs are written
@@ -69,6 +82,17 @@ team has agreed to them; open questions are listed separately at the end.
 - **S3 query.** The current question followed by every earlier user question of the conversation
   (A1's `bm25_prevq`). This differs from the `bm25_prevq_norm` feature, which uses only the two
   most recent earlier questions and no current question (A2 Table 1).
+- **S11 training details.** One example is one (turn, gold passage) pair; the query is built as for
+  S8 (current question, then the newest history within 512 tokens). InfoNCE uses scale 20
+  (temperature 0.05, the sentence-transformers default). Each example has one hard negative,
+  sampled from the top 10 non-gold passages of S2 and the top 10 of S8 for that turn, plus in-batch
+  negatives. Passages that are gold for the query's turn, or repeat a gold passage's normalised
+  text, are masked out as negatives. The learning-rate schedule always spans 3 epochs, so the final
+  run follows the selected checkpoint's schedule. Equal fold-0 scores at 4 decimals go to fewer
+  epochs.
+- **S9/S10 as in A1's final run.** RRF fuses the BM25 + history and E5 + history top 1000 (k = 60).
+  The MiniLM cross-encoder re-ranks the RRF top 50 with the current question plus the newest
+  history within 160 tokens; RRF ranks 51 to 100 follow.
 - **Missing gold identifiers.** The official qrels contain no missing IDs. The benchmark JSON names
   3 distinct passages absent from the corpus, in 7 (turn, ID) occurrences: A1's "seven". Gold is
   read from the qrels, so nothing changes (`results/data_audit.json`).
