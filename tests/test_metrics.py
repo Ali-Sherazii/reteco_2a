@@ -61,3 +61,31 @@ def test_bootstrap_identical_systems_and_shift():
     up = conversation_bootstrap({q: v + 0.2 for q, v in x.items()}, x, groups, 200, 13)
     assert up["delta"] == pytest.approx(0.2) and up["ci95"][0] == pytest.approx(0.2) and up["share_le_zero"] == 0.0
     assert conversation_bootstrap(x, x, groups, 50, 13) == conversation_bootstrap(x, x, groups, 50, 13)
+
+
+def _turns():
+    out = []
+    for d in ("d1", "d2", "d3"):
+        for c in range(8):
+            for t in range(3):
+                out.append((f"{d}-{c}-{t}", d, f"{d}-{c}"))
+    return out
+
+
+def test_cluster_bootstrap_and_sign_flip():
+    from src.metrics import cluster_bootstrap, holm, sign_flip_test
+    turns = _turns()
+    zero = {q: 0.0 for q, _, _ in turns}
+    b = cluster_bootstrap(zero, turns, 500, 13)
+    assert b["delta"] == 0 and b["ci95"] == [0.0, 0.0] and b["conversations"] == 24 and b["turns"] == 72
+    shift = {q: 0.05 for q, _, _ in turns}
+    b = cluster_bootstrap(shift, turns, 500, 13)
+    assert b["delta"] == pytest.approx(0.05) and b["ci95"][0] == pytest.approx(0.05) and b["share_le_zero"] == 0
+    assert sign_flip_test(zero, turns, 500, 13)["p_two_sided"] == 1.0
+    assert sign_flip_test(shift, turns, 2000, 13)["p_two_sided"] < 0.01
+    # macro weighting: a domain with fewer turns counts as much as a large one
+    uneven = turns + [(f"d1-x-{t}", "d1", "d1-x") for t in range(30)]
+    vals = {q: (1.0 if d == "d1" else 0.0) for q, d, _ in uneven}
+    assert cluster_bootstrap(vals, uneven, 10, 1)["delta"] == pytest.approx(1 / 3)
+    adj = holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert adj == {"a": 0.03, "c": 0.06, "b": 0.06}

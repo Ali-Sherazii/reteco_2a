@@ -117,6 +117,64 @@ def conversation_bootstrap(a: Dict[str, float], b: Dict[str, float], groups, n: 
             "average": "macro over domains"}
 
 
+def _conversation_sums(diff: Dict[str, float], turns):
+    """turns: iterable of (qid, domain, conversation). Per domain: arrays of conversation sums
+    of the per-turn differences and conversation turn counts."""
+    import numpy as np
+    acc = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+    for q, d, c in turns:
+        acc[d][c][0] += diff[q]
+        acc[d][c][1] += 1
+    return {d: (np.array([v[0] for v in cs.values()]), np.array([v[1] for v in cs.values()], dtype=float))
+            for d, cs in sorted(acc.items())}
+
+
+def cluster_bootstrap(diff: Dict[str, float], turns, n: int = 10000, seed: int = 13) -> dict:
+    """Paired conversation-level bootstrap of the domain-macro mean of per-turn differences.
+    Conversations are resampled with replacement within each domain; each draw averages the
+    turn differences within a domain, then the domains. The tail share is descriptive."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    per = _conversation_sums(diff, turns)
+    obs = float(np.mean([s.sum() / k.sum() for s, k in per.values()]))
+    draws = np.zeros(n)
+    for s, k in per.values():
+        idx = rng.integers(0, len(s), size=(n, len(s)))
+        draws += s[idx].sum(1) / k[idx].sum(1)
+    draws /= len(per)
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return {"delta": obs, "ci95": [float(lo), float(hi)], "share_le_zero": float((draws <= 0).mean()),
+            "draws": n, "seed": seed, "domains": len(per),
+            "conversations": int(sum(len(s) for s, _ in per.values())), "turns": int(sum(k.sum() for _, k in per.values()))}
+
+
+def sign_flip_test(diff: Dict[str, float], turns, n: int = 10000, seed: int = 13) -> dict:
+    """Paired randomisation test: flip the sign of each conversation's turn differences at
+    random (stratified by domain, i.e. the domain-macro statistic is recomputed per draw).
+    Two-sided p with the +1 correction: (1 + #{|T*| >= |T|}) / (1 + n)."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    per = _conversation_sums(diff, turns)
+    obs = float(np.mean([s.sum() / k.sum() for s, k in per.values()]))
+    stat = np.zeros(n)
+    for s, k in per.values():
+        signs = rng.choice(np.array([-1.0, 1.0]), size=(n, len(s)))
+        stat += (signs @ s) / k.sum()
+    stat /= len(per)
+    p = (1 + np.sum(np.abs(stat) >= abs(obs) - 1e-15)) / (1 + n)
+    return {"delta": obs, "p_two_sided": float(p), "permutations": n, "seed": seed}
+
+
+def holm(pvalues: Dict[str, float]) -> Dict[str, float]:
+    """Holm-Bonferroni adjusted p-values (step-down, monotone)."""
+    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    m, out, running = len(items), {}, 0.0
+    for i, (k, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[k] = running
+    return out
+
+
 def per_topic(run: Run, qrels: Qrels, k_list=(10,), recall_k=(10, 100)) -> Dict[str, dict]:
     out = {}
     missing = [q for q in qrels if q not in run]

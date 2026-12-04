@@ -92,16 +92,18 @@ def train(model, examples, corpora, cfg, epochs, on_epoch_end=None):
         for batch in batches(examples, cfg["batch_size"], rng):
             negs = [int(rng.choice(e["turn"]["pool"])) if e["turn"]["pool"] else None for e in batch]
             docs = [(e["domain"], e["gold"]) for e in batch] + [(e["domain"], n) for e, n in zip(batch, negs) if n is not None]
-            q = model(model.tokenize([e["turn"]["query"] for e in batch]))["sentence_embedding"]
-            d = model(model.tokenize([P + corpora[dm]["texts"][j] for dm, j in docs]))["sentence_embedding"]
-            q, d = torch.nn.functional.normalize(q, dim=-1), torch.nn.functional.normalize(d, dim=-1)
+            def embed(texts):
+                feats = {k: v.to(dev) for k, v in model.tokenize(texts).items()}
+                return torch.nn.functional.normalize(model(feats)["sentence_embedding"], dim=-1)
+            q = embed([e["turn"]["query"] for e in batch])
+            d = embed([P + corpora[dm]["texts"][j] for dm, j in docs])
             scores = cfg["scale"] * q @ d.T
-            mask = torch.zeros_like(scores, dtype=torch.bool)
+            mask = np.zeros(tuple(scores.shape), dtype=bool)
             for i, e in enumerate(batch):
                 for c, (dm, j) in enumerate(docs):
                     if c != i and dm == e["domain"] and (j in e["turn"]["gold"] or corpora[dm]["sig"][j] in e["turn"]["gold_sigs"]):
                         mask[i, c] = True
-            scores = scores.masked_fill(mask, float("-inf"))
+            scores = scores.masked_fill(torch.from_numpy(mask).to(dev), float("-inf"))
             loss = torch.nn.functional.cross_entropy(scores, torch.arange(len(batch), device=dev))
             loss.backward()
             opt.step()
