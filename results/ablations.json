@@ -123,7 +123,7 @@
           0.16778652691122906
         ],
         "p_two_sided": 9.999000099990002e-05,
-        "p_holm": 0.0008999100089991002,
+        "p_holm": 0.000999900009999,
         "outcome": "supported",
         "candidate_recall_a": 0.8603780696787737,
         "candidate_recall_b": 0.7720689536027787
@@ -170,7 +170,18 @@
       "control": "S8 (frozen E5) vs S11 (fine-tuned E5).",
       "expected_if_true": "S11 > S8",
       "effect_type": "different retriever",
-      "observed": null
+      "observed": {
+        "delta_a_minus_b": 0.1507801080818864,
+        "ci95": [
+          0.11406633081055045,
+          0.18714403994727746
+        ],
+        "p_two_sided": 9.999000099990002e-05,
+        "p_holm": 0.000999900009999,
+        "outcome": "supported",
+        "candidate_recall_a": 0.8667502439112383,
+        "candidate_recall_b": 0.7145189696373603
+      }
     }
   }
 }

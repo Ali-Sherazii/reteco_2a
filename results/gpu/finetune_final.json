@@ -1,0 +1,99 @@
+{
+  "stage": "final",
+  "model": "intfloat/e5-small-v2",
+  "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+  "epochs_trained": 3,
+  "train_turns": 2113,
+  "train_examples": 4296,
+  "epochs": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.6756459006201823,
+      "steps": 269,
+      "train_seconds": 204.95046459500003
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.24315949702517695,
+      "steps": 269,
+      "train_seconds": 205.78114241499998
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 0.1630913677268755,
+      "steps": 269,
+      "train_seconds": 205.387504986
+    }
+  ],
+  "saved_to": "/vol/a3/models/e5_ft",
+  "seconds": 617.368855304,
+  "hardware": {
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "python": "3.11.12",
+    "logical_cpus": 24,
+    "processor": "",
+    "ram_gb": 339.6
+  },
+  "peak_rss_gb": 5.090618133544922,
+  "gpu": "NVIDIA L4",
+  "peak_gpu_memory_gb": 8.119622230529785,
+  "config": {
+    "data_root": "work/reteco_data",
+    "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+    "bm25": "a1",
+    "candidate_k": 100,
+    "history_depth": 1000,
+    "history_mode": "full",
+    "cache_dir": "work/features/main",
+    "folds": "splits/folds.json",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "fold_seed": 42,
+    "lambda_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "lambda_tie_decimals": 4,
+    "cv_seed": 42,
+    "hard_negatives": 20,
+    "random_negatives": 20,
+    "max_iterations": 200,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 13,
+    "practical_threshold": 0.01,
+    "_config_file": "configs/finetune.json",
+    "dense_model": "intfloat/e5-small-v2",
+    "max_seq_len": 512,
+    "dense_batch_size": 256,
+    "dense_depth": 1000,
+    "rrf_k": 60,
+    "rrf_depth": 1000,
+    "ce_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "ce_k": 50,
+    "ce_query": "hist_tail",
+    "ce_query_tokens": 160,
+    "ce_batch_size": 64,
+    "dense_out": "work/dense",
+    "description": "S11: E5-small-v2 fine-tuned with InfoNCE (A2 Table 8 step 4). Epoch count chosen on training fold 0, then retrained on all training conversations.",
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_epochs": 3,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "ft_seed": 42,
+    "scale": 20.0,
+    "hard_negatives_from": {
+      "S2_bm25_history": 10,
+      "S8_e5_history": 10
+    },
+    "frozen_tag": "e5_frozen",
+    "inner_validation_fold": 0,
+    "epoch_tie_decimals": 4,
+    "model_out": "work/models/e5_ft"
+  }
+}

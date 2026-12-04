@@ -1,0 +1,13 @@
+{
+  "source": "work/modal_gpu.log step timings and Modal app start/stop times (modal app list)",
+  "gpu": "NVIDIA L4 (23 GB), 8 CPU cores, 32 GiB per container",
+  "price_per_container_hour_usd": {"l4": 0.7416, "cpu_8_cores": 0.3773, "memory_32_gib": 0.2557, "total": 1.3746,
+                                    "source": "modal.com/pricing, read 2026-12-04: L4 $0.000206/s, CPU $0.0000131/core/s, memory $0.00000222/GiB/s"},
+  "steps_seconds": {
+    "dense3 (S8-S10, train+dev)": 1550,
+    "dense_ft_select (3 epochs + 3 fold-0 re-encodings)": 3446,
+    "dense_ft_final, first attempt (cancelled when the local client ran out of memory)": 500,
+    "dense_ft_finish (final training + S11 retrieval, app 17:58:39-18:30:12)": 1893
+  },
+  "note_cancelled": "The first dense_ft_final was cancelled after its first epoch because the local orchestrating process died (disk full, Windows commit limit). It saved nothing; dense_ft_finish redid it in a spawned call. The 500 s is an estimate from the app's total running time minus the other steps."
+}

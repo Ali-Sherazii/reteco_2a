@@ -278,5 +278,49 @@
         "sustainable_living": "d0b8c59fa5f89cbe418b2986f4243f2f3417f55024c3cbdac50a0b22139066a4"
       }
     }
+  },
+  {
+    "name": "S11_e5ft_current",
+    "scored_at": "2026-12-04T18:35:18",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "e12fe20af9343b38233de10640c32f3d93c903b71afdcf3684be9dbea39d988b",
+        "drones": "5ed9755fb3690af0757d114bb83798b4991cfb9ccfa84090726003eaf563833f",
+        "earth_science": "faa30ba7411aff8282804e01d373206e7851f31cdb28326e4772ecac7a83be31",
+        "economics": "9076170a5bf74c81f7dc4927dcc42cc7c50899224b42e00ae29627af8b59d806",
+        "hardware": "e62630b6f5582a2275fb78cb08f63815c45073a84f7252785efd6e974d6afb64",
+        "law": "1c73e706fca0c9189314520b25962c7cd8aee63508facd300cf804765765c5cd",
+        "medicalsciences": "c420753df0438a4443c9d68152b6e569edfde9765532659150669c1fa61fa12d",
+        "politics": "1e0d41d733fd7eaa3d5330adf6a7668d48bae0f13edd6b5da7569b5005c6bb33",
+        "psychology": "5a24f996a37d518ba54acbe446ed2236cc0c7e7ed001e73e555cfdb8f20e3e9c",
+        "robotics": "ac32e398809d7663176379954d6778c6b2461ad06ae95dc0cf29c2babab17b02",
+        "sustainable_living": "f672c4c2631707a5c0c0e79b3e7a868f4ab2e894f85b12a6b95f234604a0fe2a"
+      }
+    }
+  },
+  {
+    "name": "S11_e5ft_history",
+    "scored_at": "2026-12-04T18:35:38",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "e12fe20af9343b38233de10640c32f3d93c903b71afdcf3684be9dbea39d988b",
+        "drones": "5ed9755fb3690af0757d114bb83798b4991cfb9ccfa84090726003eaf563833f",
+        "earth_science": "faa30ba7411aff8282804e01d373206e7851f31cdb28326e4772ecac7a83be31",
+        "economics": "9076170a5bf74c81f7dc4927dcc42cc7c50899224b42e00ae29627af8b59d806",
+        "hardware": "e62630b6f5582a2275fb78cb08f63815c45073a84f7252785efd6e974d6afb64",
+        "law": "1c73e706fca0c9189314520b25962c7cd8aee63508facd300cf804765765c5cd",
+        "medicalsciences": "c420753df0438a4443c9d68152b6e569edfde9765532659150669c1fa61fa12d",
+        "politics": "1e0d41d733fd7eaa3d5330adf6a7668d48bae0f13edd6b5da7569b5005c6bb33",
+        "psychology": "5a24f996a37d518ba54acbe446ed2236cc0c7e7ed001e73e555cfdb8f20e3e9c",
+        "robotics": "ac32e398809d7663176379954d6778c6b2461ad06ae95dc0cf29c2babab17b02",
+        "sustainable_living": "f672c4c2631707a5c0c0e79b3e7a868f4ab2e894f85b12a6b95f234604a0fe2a"
+      }
+    }
   }
 ]

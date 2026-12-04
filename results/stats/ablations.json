@@ -146,7 +146,7 @@
       "macro_b": 0.3188387396113264,
       "candidate_recall_a": 0.8603780696787737,
       "candidate_recall_b": 0.7720689536027787,
-      "p_holm": 0.0008999100089991002,
+      "p_holm": 0.000999900009999,
       "outcome": "supported"
     },
     "A8_history_candidates": {
@@ -296,10 +296,20 @@
       }
     },
     "A10_frozen_vs_finetuned_e5": {
-      "status": "not run",
-      "missing": [
-        "S11_e5ft_history"
-      ]
+      "a": "S11_e5ft_history",
+      "b": "S8_e5_history",
+      "delta_a_minus_b": 0.1507801080818864,
+      "p_two_sided": 9.999000099990002e-05,
+      "ci95": [
+        0.11406633081055045,
+        0.18714403994727746
+      ],
+      "macro_a": 0.4435729218094267,
+      "macro_b": 0.29279281372754035,
+      "candidate_recall_a": 0.8667502439112383,
+      "candidate_recall_b": 0.7145189696373603,
+      "p_holm": 0.000999900009999,
+      "outcome": "supported"
     }
   }
 }

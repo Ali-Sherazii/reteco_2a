@@ -66,6 +66,25 @@ team has agreed to them; open questions are listed separately at the end.
 - **Effect:** the epoch choice rests on about a fifth of the training conversations, so it is
   noisier than a five-fold choice. Dev is not involved.
 
+### D5. Not run: S11 as a candidate source for Drift-PR (optional extra row)
+
+- **A3 plan said:** if the budget allows, union S11's top 100 with Eq. 1 and re-rank with Drift-PR,
+  as an extra row.
+- **Done:** not run.
+- **Why:** S11 was fine-tuned on all training conversations, so its candidates for training
+  turns are in-sample: it has seen their gold passages. Fitting Drift-PR, and choosing λ on the
+  training folds, over such candidates would leak labels into the candidate sets. A clean version
+  needs five cross-fitted fine-tunes (one per fold), which is outside the agreed GPU budget.
+- **Effect:** no claim is made about Drift-PR over dense candidates. S11 is reported as a
+  retriever only.
+
+### D6. Not run: LLM query rewriting and LLM re-ranking (A2 Table 8, step 5)
+
+- **A2 said:** evaluate self-contained query rewriting and an LLM re-ranker as separate
+  extensions.
+- **Done:** not run. The A3 plan keeps them off unless the team asks and provides an API budget.
+- **Effect:** they remain future work. No result in the paper uses a language model.
+
 ## Decisions on details the A2 protocol left open
 
 - **Tie-breaking.** As A2 specifies, exact score ties keep corpus row order, and runs are written
@@ -98,6 +117,15 @@ team has agreed to them; open questions are listed separately at the end.
   read from the qrels, so nothing changes (`results/data_audit.json`).
 
 ## Notes that are not deviations
+
+- **A cancelled GPU step was redone.** The first `dense_ft_final` was cancelled after one epoch,
+  when the local process that orchestrated the Modal chain died: the laptop's disk was full and
+  Windows hit its memory commit limit. That run saved nothing. The same step was re-run in a
+  spawned call (`dense_ft_finish`) with the same seed and the same epoch count read from
+  `select.json`. The GPU time includes the cancelled run (`results/gpu/modal_steps.json`).
+- **Manual error labels are drafts.** Claude Code filled `draft_label` and `draft_reason` in
+  `analysis/manual_sample.csv`. Agreement (Cohen's kappa) and the precision of the automatic tags
+  must be computed from two team members' independent labels, which are still empty.
 
 - **Cross-platform reproduction.** The A2 pilot ran on macOS ARM64; Phase 0 ran on Windows
   x86-64 with the same package versions. Every ranking, per-turn metric, seed summary and
