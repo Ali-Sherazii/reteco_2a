@@ -3,15 +3,174 @@
   "reference_system": "S7_drift_pr",
   "practical_threshold_ndcg": 0.01,
   "ablations": {
-    "A1_no_prior": {"hypothesis": "The previous-turn ranking adds information.", "control": "Remove prior and gated_prior; keep drift_match.", "expected_if_true": "Drift-PR > A1", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A2_no_drift": {"hypothesis": "Novelty conditioning helps beyond the raw prior.", "control": "Keep prior; remove gated_prior and drift_match.", "expected_if_true": "Drift-PR > A2", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A3_prior_no_gating": {"hypothesis": "Gating itself explains the benefit.", "control": "Remove gated_prior only.", "expected_if_true": "Drift-PR > A3", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A4_pairwise_base": {"hypothesis": "The three new features help together.", "control": "Same as S5: first 12 features, pairwise loss, same candidates.", "expected_if_true": "Drift-PR > A4", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A5_pointwise_all": {"hypothesis": "The pairwise objective helps.", "control": "Same as S6: all 15 features, pointwise loss.", "expected_if_true": "Drift-PR > A5", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A6_no_length": {"hypothesis": "doc_len_log is a shortcut.", "control": "Remove doc_len_log; report results by gold-length quartile.", "expected_if_true": "A6 close to Drift-PR overall, with the loss concentrated where gold passages are long", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A7_no_answers": {"hypothesis": "The gain comes from answer vocabulary.", "control": "Rebuild the history views from earlier questions only; report candidate recall too.", "expected_if_true": "Drift-PR > A7, with lower candidate recall in A7", "effect_type": "candidate and ordering", "observed": null},
-    "A8_history_candidates": {"hypothesis": "The current-only branch recovers changed-focus evidence.", "control": "Candidates = BM25-history top 100 only; compare on high-novelty turns.", "expected_if_true": "Drift-PR > A8 on high-novelty turns", "effect_type": "candidate", "observed": null},
-    "A9_unweighted_pairs": {"hypothesis": "Query/domain balancing matters.", "control": "Same sampled pairs, uniform weights; look at small domains and few-positive turns.", "expected_if_true": "Drift-PR > A9, mainly in small domains and few-positive turns", "effect_type": "ordering (candidates fixed)", "observed": null},
-    "A10_frozen_vs_finetuned_e5": {"hypothesis": "Adaptation fixes the query mismatch.", "control": "S8 (frozen E5) vs S11 (fine-tuned E5).", "expected_if_true": "S11 > S8", "effect_type": "different retriever", "observed": null}
+    "A1_no_prior": {
+      "hypothesis": "The previous-turn ranking adds information.",
+      "control": "Remove prior and gated_prior; keep drift_match.",
+      "expected_if_true": "Drift-PR > A1",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": 0.00012904551802125032,
+        "ci95": [
+          -0.0014525666758936414,
+          0.0015881095910646017
+        ],
+        "p_two_sided": 0.8767123287671232,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A2_no_drift": {
+      "hypothesis": "Novelty conditioning helps beyond the raw prior.",
+      "control": "Keep prior; remove gated_prior and drift_match.",
+      "expected_if_true": "Drift-PR > A2",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": -0.00024742804866444574,
+        "ci95": [
+          -0.0011824401111551744,
+          0.0005969948065287677
+        ],
+        "p_two_sided": 0.6217378262173783,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A3_prior_no_gating": {
+      "hypothesis": "Gating itself explains the benefit.",
+      "control": "Remove gated_prior only.",
+      "expected_if_true": "Drift-PR > A3",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": -0.00010203652280396854,
+        "ci95": [
+          -0.00090310651057267,
+          0.0005674786535890243
+        ],
+        "p_two_sided": 0.8153184681531847,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A4_pairwise_base": {
+      "hypothesis": "The three new features help together.",
+      "control": "Same as S5: first 12 features, pairwise loss, same candidates.",
+      "expected_if_true": "Drift-PR > A4",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": 0.00013328050159794368,
+        "ci95": [
+          -0.0014544730833537544,
+          0.0016443648947293897
+        ],
+        "p_two_sided": 0.8737126287371263,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A5_pointwise_all": {
+      "hypothesis": "The pairwise objective helps.",
+      "control": "Same as S6: all 15 features, pointwise loss.",
+      "expected_if_true": "Drift-PR > A5",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": 0.005902621725673623,
+        "ci95": [
+          0.0010079143696345438,
+          0.010762244573816119
+        ],
+        "p_two_sided": 0.027997200279972004,
+        "p_holm": 0.22397760223977603,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A6_no_length": {
+      "hypothesis": "doc_len_log is a shortcut.",
+      "control": "Remove doc_len_log; report results by gold-length quartile.",
+      "expected_if_true": "A6 close to Drift-PR overall, with the loss concentrated where gold passages are long",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": 0.001988002046060378,
+        "ci95": [
+          -0.0006050941573510496,
+          0.00442627460776944
+        ],
+        "p_two_sided": 0.18188181181881813,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A7_no_answers": {
+      "hypothesis": "The gain comes from answer vocabulary.",
+      "control": "Rebuild the history views from earlier questions only; report candidate recall too.",
+      "expected_if_true": "Drift-PR > A7, with lower candidate recall in A7",
+      "effect_type": "candidate and ordering",
+      "observed": {
+        "delta_a_minus_b": 0.1423044780835399,
+        "ci95": [
+          0.11735628780321333,
+          0.16778652691122906
+        ],
+        "p_two_sided": 9.999000099990002e-05,
+        "p_holm": 0.0008999100089991002,
+        "outcome": "supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.7720689536027787
+      }
+    },
+    "A8_history_candidates": {
+      "hypothesis": "The current-only branch recovers changed-focus evidence.",
+      "control": "Candidates = BM25-history top 100 only; compare on high-novelty turns.",
+      "expected_if_true": "Drift-PR > A8 on high-novelty turns",
+      "effect_type": "candidate",
+      "observed": {
+        "delta_a_minus_b": 0.003850822919670813,
+        "ci95": [
+          0.00022559321967663887,
+          0.007445678873060171
+        ],
+        "p_two_sided": 0.044995500449955005,
+        "p_holm": 0.31496850314968505,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8437113446638752
+      }
+    },
+    "A9_unweighted_pairs": {
+      "hypothesis": "Query/domain balancing matters.",
+      "control": "Same sampled pairs, uniform weights; look at small domains and few-positive turns.",
+      "expected_if_true": "Drift-PR > A9, mainly in small domains and few-positive turns",
+      "effect_type": "ordering (candidates fixed)",
+      "observed": {
+        "delta_a_minus_b": 0.001160183022217962,
+        "ci95": [
+          -0.0025410550425557753,
+          0.004621907843342637
+        ],
+        "p_two_sided": 0.5794420557944205,
+        "p_holm": 1.0,
+        "outcome": "not supported",
+        "candidate_recall_a": 0.8603780696787737,
+        "candidate_recall_b": 0.8603780696787737
+      }
+    },
+    "A10_frozen_vs_finetuned_e5": {
+      "hypothesis": "Adaptation fixes the query mismatch.",
+      "control": "S8 (frozen E5) vs S11 (fine-tuned E5).",
+      "expected_if_true": "S11 > S8",
+      "effect_type": "different retriever",
+      "observed": null
+    }
   }
 }

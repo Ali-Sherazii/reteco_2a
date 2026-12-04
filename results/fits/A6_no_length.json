@@ -1,0 +1,33 @@
+{
+  "name": "A6_no_length",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 63,
+      "training_seconds": 7.041728500043973,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.3955215079672307
+    },
+    "42": {
+      "converged": true,
+      "iterations": 63,
+      "training_seconds": 7.670713200001046,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39565916360116465
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 65,
+      "training_seconds": 9.412894699955359,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.3953057944386671
+    }
+  }
+}

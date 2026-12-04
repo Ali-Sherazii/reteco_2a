@@ -1,0 +1,33 @@
+{
+  "name": "A7_no_answers",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 64,
+      "training_seconds": 6.7981075999559835,
+      "eligible_queries": 1823,
+      "excluded_queries": 290,
+      "training_instances": 132400,
+      "objective_final": 0.5039683376541659
+    },
+    "42": {
+      "converged": true,
+      "iterations": 68,
+      "training_seconds": 7.358315199962817,
+      "eligible_queries": 1823,
+      "excluded_queries": 290,
+      "training_instances": 132400,
+      "objective_final": 0.5043735379404788
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 64,
+      "training_seconds": 8.401410499936901,
+      "eligible_queries": 1823,
+      "excluded_queries": 290,
+      "training_instances": 132400,
+      "objective_final": 0.5043777270443807
+    }
+  }
+}

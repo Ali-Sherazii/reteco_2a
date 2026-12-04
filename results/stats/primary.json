@@ -1,0 +1,141 @@
+{
+  "threshold_practically_negligible": 0.01,
+  "draws": 10000,
+  "seed": 13,
+  "unit": "conversation, resampled within domain; domain-macro statistic",
+  "note": "share_le_zero is descriptive, not a calibrated p-value",
+  "comparisons": {
+    "P1": {
+      "a": "S7_drift_pr",
+      "b": "S2_bm25_history",
+      "delta": 0.00598279415339135,
+      "ci95": [
+        0.001467233452264372,
+        0.010459732877061376
+      ],
+      "share_le_zero": 0.0052,
+      "draws": 10000,
+      "seed": 13,
+      "domains": 11,
+      "conversations": 211,
+      "turns": 858,
+      "practically_negligible": true,
+      "ci_excludes_zero": true,
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.455160423541475,
+      "per_seed": [
+        {
+          "seed": 13,
+          "delta": 0.005982042140276548
+        },
+        {
+          "seed": 42,
+          "delta": 0.0060774551089906
+        },
+        {
+          "seed": 2026,
+          "delta": 0.005888885210906906
+        }
+      ],
+      "secondary_metric_deltas": {
+        "ndcg10": 0.00598279415339135,
+        "recall10": 0.012511872707192168,
+        "recall100": 0.000297048905408516,
+        "mrr10": 0.0060001579990304026
+      },
+      "turns_better_tied_worse": [
+        140,
+        595,
+        123
+      ]
+    },
+    "P2": {
+      "a": "S7_drift_pr",
+      "b": "S4_classical_lr",
+      "delta": 0.003322171406635183,
+      "ci95": [
+        -0.0010848752668509677,
+        0.007597634582849807
+      ],
+      "share_le_zero": 0.072,
+      "draws": 10000,
+      "seed": 13,
+      "domains": 11,
+      "conversations": 211,
+      "turns": 858,
+      "practically_negligible": true,
+      "ci_excludes_zero": false,
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4578210462882312,
+      "per_seed": [
+        {
+          "seed": 13,
+          "delta": 0.003321419393520378
+        },
+        {
+          "seed": 42,
+          "delta": 0.003416832362234432
+        },
+        {
+          "seed": 2026,
+          "delta": 0.0032282624641507373
+        }
+      ],
+      "secondary_metric_deltas": {
+        "ndcg10": 0.003322171406635182,
+        "recall10": 0.005531978193444109,
+        "recall100": -0.004333285363916922,
+        "mrr10": 0.004569230106052176
+      },
+      "turns_better_tied_worse": [
+        129,
+        609,
+        120
+      ]
+    },
+    "P3": {
+      "a": "S7_drift_pr",
+      "b": "S5_pairwise_base",
+      "delta": 0.00013328050159794368,
+      "ci95": [
+        -0.0014544730833537544,
+        0.0016443648947293897
+      ],
+      "share_le_zero": 0.4187,
+      "draws": 10000,
+      "seed": 13,
+      "domains": 11,
+      "conversations": 211,
+      "turns": 858,
+      "practically_negligible": true,
+      "ci_excludes_zero": false,
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4610099371932684,
+      "per_seed": [
+        {
+          "seed": 13,
+          "delta": 0.00011261573951296976
+        },
+        {
+          "seed": 42,
+          "delta": 0.00032795487903977325
+        },
+        {
+          "seed": 2026,
+          "delta": -4.0729113758912056e-05
+        }
+      ],
+      "secondary_metric_deltas": {
+        "ndcg10": 0.00013328050159794368,
+        "recall10": -0.0013122330019563221,
+        "recall100": -0.0005444276039241712,
+        "mrr10": 0.0002925112405021006
+      },
+      "turns_better_tied_worse": [
+        45,
+        769,
+        44
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "a": "S7_drift_pr",
+  "b": "S4_classical_lr",
+  "unit": "seed-averaged per-turn nDCG@10",
+  "overall": {
+    "turns": 858,
+    "better": 129,
+    "tied": 609,
+    "worse": 120,
+    "mean_delta": 0.002124073743349088
+  },
+  "by_novelty": {
+    "[0,0.25)": {
+      "turns": 25,
+      "better": 5,
+      "tied": 17,
+      "worse": 3,
+      "mean_delta": -0.002476593543498751
+    },
+    "[0.25,0.5)": {
+      "turns": 181,
+      "better": 31,
+      "tied": 129,
+      "worse": 21,
+      "mean_delta": 0.0027745362383454074
+    },
+    "[0.5,0.75)": {
+      "turns": 332,
+      "better": 51,
+      "tied": 229,
+      "worse": 52,
+      "mean_delta": 0.001637776407253179
+    },
+    "[0.75,1]": {
+      "turns": 320,
+      "better": 42,
+      "tied": 234,
+      "worse": 44,
+      "mean_delta": 0.002620116512601288
+    }
+  },
+  "by_depth": {
+    "1": {
+      "turns": 211,
+      "better": 26,
+      "tied": 159,
+      "worse": 26,
+      "mean_delta": 0.003711864338400588
+    },
+    "2": {
+      "turns": 211,
+      "better": 28,
+      "tied": 149,
+      "worse": 34,
+      "mean_delta": -0.002540097129447144
+    },
+    "3": {
+      "turns": 211,
+      "better": 32,
+      "tied": 147,
+      "worse": 32,
+      "mean_delta": 0.005219128299786197
+    },
+    "4": {
+      "turns": 121,
+      "better": 26,
+      "tied": 82,
+      "worse": 13,
+      "mean_delta": -0.0009354249188171552
+    },
+    "5+": {
+      "turns": 104,
+      "better": 17,
+      "tied": 72,
+      "worse": 15,
+      "mean_delta": 0.005645795525253165
+    }
+  },
+  "by_source": {
+    "BRIGHT": {
+      "turns": 598,
+      "better": 67,
+      "tied": 445,
+      "worse": 86,
+      "mean_delta": -0.001520140253285838
+    },
+    "StackExchange": {
+      "turns": 260,
+      "better": 62,
+      "tied": 164,
+      "worse": 34,
+      "mean_delta": 0.01050576593560942
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "permutations": 1000,
+  "seed": 13,
+  "unit": "conversation labels permuted within domain",
+  "systems": {
+    "S10_ce_minilm": {
+      "gap_train_minus_dev": 0.03727471388145042,
+      "perm_p_two_sided": 0.079,
+      "domains_positive": 9
+    },
+    "S1_bm25_current": {
+      "gap_train_minus_dev": 0.0025207096457797516,
+      "perm_p_two_sided": 0.882,
+      "domains_positive": 5
+    },
+    "S2_bm25_history": {
+      "gap_train_minus_dev": 0.008366321757871891,
+      "perm_p_two_sided": 0.659,
+      "domains_positive": 7
+    },
+    "S3_bm25_prev_questions": {
+      "gap_train_minus_dev": 0.007979414811414287,
+      "perm_p_two_sided": 0.736,
+      "domains_positive": 5
+    },
+    "S8_e5_current": {
+      "gap_train_minus_dev": 0.0284672456164741,
+      "perm_p_two_sided": 0.045,
+      "domains_positive": 7
+    },
+    "S8_e5_history": {
+      "gap_train_minus_dev": 0.061004616159516016,
+      "perm_p_two_sided": 0.009,
+      "domains_positive": 10
+    },
+    "S9_rrf_bm25_e5": {
+      "gap_train_minus_dev": 0.028761053044982984,
+      "perm_p_two_sided": 0.209,
+      "domains_positive": 8
+    }
+  }
+}

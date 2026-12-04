@@ -1,0 +1,33 @@
+{
+  "name": "A3_prior_no_gating",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 59,
+      "training_seconds": 9.221851799986325,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39506312947462213
+    },
+    "42": {
+      "converged": true,
+      "iterations": 57,
+      "training_seconds": 8.183113600010984,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39523565968917107
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 57,
+      "training_seconds": 8.807938100071624,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.3948688495831369
+    }
+  }
+}

@@ -92,5 +92,191 @@
       "42": "47cf1a9b92491168dbc772fa837639407a2f320e14bcc6da308eb3a8ce2ef715",
       "2026": "f1d19ffa15bc50aaefa4ca05f99d7250ba8d9cb74c9a73b4723e08d7affd452c"
     }
+  },
+  {
+    "name": "A1_no_prior",
+    "scored_at": "2026-12-04T15:50:05",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "f82d0c3dc47f4ae76dbbf31bda82a4e55ac9c05eb59200fc286ad1b3e4062dd2",
+      "42": "66ea1c219f1d2dfebae8c1706285b68cd00242c9ff434401a62c1270ec4ac7b5",
+      "2026": "97eca8774037ba9c9c152756d3508665c149616aeddb1301796fa2d8ec7394c9"
+    }
+  },
+  {
+    "name": "A2_no_drift",
+    "scored_at": "2026-12-04T15:50:28",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "a22b56a469c9b8126670a0eb01018e1affc6997507df077371315e8f529dcc2f",
+      "42": "95066042f9d5b3a7ea989ba086b466f127a4e070ffce0978abf64acc100fc13b",
+      "2026": "803f76137babfee8eac727fe91f55b6fd8e6ecd0f38a95deb69df7ca2b99e387"
+    }
+  },
+  {
+    "name": "A3_prior_no_gating",
+    "scored_at": "2026-12-04T15:50:53",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "7614edcf8f9bf532d71dd4b3a7e622a988d20d5e868a057c33715ed34015efa1",
+      "42": "e64b10306ab8feb77890361cfad32724542c8746c7f2ba41811d8ba9297f1ab8",
+      "2026": "7a5972e3f59e356a46cccfc710069881f6694d1150d050ea1f45fa2b2390fe4e"
+    }
+  },
+  {
+    "name": "A6_no_length",
+    "scored_at": "2026-12-04T15:51:10",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "4f28a5cb56feddb70d1757a2d51bd66b51f5b5d57addeab6eea6af77e793add7",
+      "42": "01f3f88ebae368661a64eef4d491d6de2ffa7a6c322f0b4a19fcf2baa36e28fe",
+      "2026": "395f33947031fc9642121bf48b57c2762ff14f27ad6be78269c718ba44c89eed"
+    }
+  },
+  {
+    "name": "A7_no_answers",
+    "scored_at": "2026-12-04T15:51:25",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "1a55841522377c87dffc3c2475ab32e778cdbbecc4efe346e08f8811fb181e90",
+      "42": "6bd3cb35626e571d67f8cd064a51665c22d424ba644ca0e7f2bb2451daa4be57",
+      "2026": "0aeec7122e0f5ef96fc8ac10fe9ceb5488308d7bdca5399207d786598331941d"
+    }
+  },
+  {
+    "name": "A8_history_candidates",
+    "scored_at": "2026-12-04T15:51:39",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "ae3ceef22ad04900bfbd6a7ae43cb1f861bc62143403c0ed801f83ecff198e20",
+      "42": "ba7ecc551ee07aedf2535f8603f54c500f7a5b0cdaaa0cd383a586dce15b2d1a",
+      "2026": "a41067a721a43ffb8f5cc378b5d15b6ccbfd2a653d371477d1d423b0ed7b2584"
+    }
+  },
+  {
+    "name": "A9_unweighted_pairs",
+    "scored_at": "2026-12-04T15:51:53",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "4fc6107d170ae135c2abb8b844179abe8c88d34d5d35902e24fe44dc61c47a93",
+      "42": "b5cd5531df1bc688be139b533368da58b0a77ffbbcd13e9f6bbcfbcbb8914493",
+      "2026": "101444057dd334cc7b2c1d79863a3430d8d4eb77906bc792725dc1832f0ceda5"
+    }
+  },
+  {
+    "name": "S8_e5_current",
+    "scored_at": "2026-12-04T18:04:18",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "aa62155639c5eaeb6b66b7b1f5d0d24d727a3a714987f1ee22773350bc86d6ab",
+        "drones": "e4113cd22f1885a863c609bcbb60765a612377b375dac4e0e3ca55b698d5d77c",
+        "earth_science": "c29ed6ad3d4671881340a6e48f07a072a401d70f635eec2e81e67ff51727510f",
+        "economics": "6736f3fa741fd08598bcb9706889677adfc0b794df0f9cccae7f087b46a4d6eb",
+        "hardware": "5dc6f3aa519f382b80bd984d2895a8f28f8ca4a3d939ccaa5782eff6a9622698",
+        "law": "5b268c81a465d91e8f96da040e8cac72ee08fb5b7efee4c39040eff242101e78",
+        "medicalsciences": "99eb295a51d6cea9f298967e56d9fe3a4506ea793d88ee331da40e6d5466a2ee",
+        "politics": "0277f93636fb3865426cffbdf82961e0932ee327ac3a2c3a3ac294f8b7776f4d",
+        "psychology": "3fc12f49309ad3ff61a60007c1b59929ea1e49542b0b29a6794bcff1b1352007",
+        "robotics": "385a695e3976404cb7780d53233480996a08c11c63f84d775c434e7f6691998b",
+        "sustainable_living": "d0b8c59fa5f89cbe418b2986f4243f2f3417f55024c3cbdac50a0b22139066a4"
+      }
+    }
+  },
+  {
+    "name": "S8_e5_history",
+    "scored_at": "2026-12-04T18:04:28",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "aa62155639c5eaeb6b66b7b1f5d0d24d727a3a714987f1ee22773350bc86d6ab",
+        "drones": "e4113cd22f1885a863c609bcbb60765a612377b375dac4e0e3ca55b698d5d77c",
+        "earth_science": "c29ed6ad3d4671881340a6e48f07a072a401d70f635eec2e81e67ff51727510f",
+        "economics": "6736f3fa741fd08598bcb9706889677adfc0b794df0f9cccae7f087b46a4d6eb",
+        "hardware": "5dc6f3aa519f382b80bd984d2895a8f28f8ca4a3d939ccaa5782eff6a9622698",
+        "law": "5b268c81a465d91e8f96da040e8cac72ee08fb5b7efee4c39040eff242101e78",
+        "medicalsciences": "99eb295a51d6cea9f298967e56d9fe3a4506ea793d88ee331da40e6d5466a2ee",
+        "politics": "0277f93636fb3865426cffbdf82961e0932ee327ac3a2c3a3ac294f8b7776f4d",
+        "psychology": "3fc12f49309ad3ff61a60007c1b59929ea1e49542b0b29a6794bcff1b1352007",
+        "robotics": "385a695e3976404cb7780d53233480996a08c11c63f84d775c434e7f6691998b",
+        "sustainable_living": "d0b8c59fa5f89cbe418b2986f4243f2f3417f55024c3cbdac50a0b22139066a4"
+      }
+    }
+  },
+  {
+    "name": "S9_rrf_bm25_e5",
+    "scored_at": "2026-12-04T18:04:39",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "aa62155639c5eaeb6b66b7b1f5d0d24d727a3a714987f1ee22773350bc86d6ab",
+        "drones": "e4113cd22f1885a863c609bcbb60765a612377b375dac4e0e3ca55b698d5d77c",
+        "earth_science": "c29ed6ad3d4671881340a6e48f07a072a401d70f635eec2e81e67ff51727510f",
+        "economics": "6736f3fa741fd08598bcb9706889677adfc0b794df0f9cccae7f087b46a4d6eb",
+        "hardware": "5dc6f3aa519f382b80bd984d2895a8f28f8ca4a3d939ccaa5782eff6a9622698",
+        "law": "5b268c81a465d91e8f96da040e8cac72ee08fb5b7efee4c39040eff242101e78",
+        "medicalsciences": "99eb295a51d6cea9f298967e56d9fe3a4506ea793d88ee331da40e6d5466a2ee",
+        "politics": "0277f93636fb3865426cffbdf82961e0932ee327ac3a2c3a3ac294f8b7776f4d",
+        "psychology": "3fc12f49309ad3ff61a60007c1b59929ea1e49542b0b29a6794bcff1b1352007",
+        "robotics": "385a695e3976404cb7780d53233480996a08c11c63f84d775c434e7f6691998b",
+        "sustainable_living": "d0b8c59fa5f89cbe418b2986f4243f2f3417f55024c3cbdac50a0b22139066a4"
+      }
+    }
+  },
+  {
+    "name": "S10_ce_minilm",
+    "scored_at": "2026-12-04T18:04:49",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {
+      "lists": {
+        "biology": "aa62155639c5eaeb6b66b7b1f5d0d24d727a3a714987f1ee22773350bc86d6ab",
+        "drones": "e4113cd22f1885a863c609bcbb60765a612377b375dac4e0e3ca55b698d5d77c",
+        "earth_science": "c29ed6ad3d4671881340a6e48f07a072a401d70f635eec2e81e67ff51727510f",
+        "economics": "6736f3fa741fd08598bcb9706889677adfc0b794df0f9cccae7f087b46a4d6eb",
+        "hardware": "5dc6f3aa519f382b80bd984d2895a8f28f8ca4a3d939ccaa5782eff6a9622698",
+        "law": "5b268c81a465d91e8f96da040e8cac72ee08fb5b7efee4c39040eff242101e78",
+        "medicalsciences": "99eb295a51d6cea9f298967e56d9fe3a4506ea793d88ee331da40e6d5466a2ee",
+        "politics": "0277f93636fb3865426cffbdf82961e0932ee327ac3a2c3a3ac294f8b7776f4d",
+        "psychology": "3fc12f49309ad3ff61a60007c1b59929ea1e49542b0b29a6794bcff1b1352007",
+        "robotics": "385a695e3976404cb7780d53233480996a08c11c63f84d775c434e7f6691998b",
+        "sustainable_living": "d0b8c59fa5f89cbe418b2986f4243f2f3417f55024c3cbdac50a0b22139066a4"
+      }
+    }
   }
 ]

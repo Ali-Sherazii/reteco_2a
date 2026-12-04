@@ -1,0 +1,33 @@
+{
+  "name": "A8_history_candidates",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 67,
+      "training_seconds": 6.798412100062706,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 144400,
+      "objective_final": 0.3891692587326715
+    },
+    "42": {
+      "converged": true,
+      "iterations": 66,
+      "training_seconds": 7.038301500026137,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 144400,
+      "objective_final": 0.3891103824033553
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 62,
+      "training_seconds": 6.902395999990404,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 144400,
+      "objective_final": 0.38923572677180446
+    }
+  }
+}

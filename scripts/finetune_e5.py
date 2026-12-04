@@ -77,6 +77,7 @@ def train(model, examples, corpora, cfg, epochs, on_epoch_end=None):
     """The learning-rate schedule always spans max_epochs, so a final run stopped after the chosen
     epoch count follows the same schedule as the selected checkpoint."""
     import torch
+    from sentence_transformers.util import batch_to_device
     from transformers import get_linear_schedule_with_warmup
     rng = np.random.default_rng(cfg["ft_seed"])
     torch.manual_seed(cfg["ft_seed"])
@@ -93,7 +94,7 @@ def train(model, examples, corpora, cfg, epochs, on_epoch_end=None):
             negs = [int(rng.choice(e["turn"]["pool"])) if e["turn"]["pool"] else None for e in batch]
             docs = [(e["domain"], e["gold"]) for e in batch] + [(e["domain"], n) for e, n in zip(batch, negs) if n is not None]
             def embed(texts):
-                feats = {k: v.to(dev) for k, v in model.tokenize(texts).items()}
+                feats = batch_to_device(model.tokenize(texts), dev)   # tokenize() may return non-tensors too
                 return torch.nn.functional.normalize(model(feats)["sentence_embedding"], dim=-1)
             q = embed([e["turn"]["query"] for e in batch])
             d = embed([P + corpora[dm]["texts"][j] for dm, j in docs])
@@ -109,7 +110,7 @@ def train(model, examples, corpora, cfg, epochs, on_epoch_end=None):
             opt.step()
             sched.step()
             opt.zero_grad()
-            losses.append(float(loss))
+            losses.append(float(loss.detach()))
         entry = {"epoch": epoch, "mean_loss": float(np.mean(losses)), "steps": len(losses),
                  "train_seconds": time.perf_counter() - t0}
         if on_epoch_end:

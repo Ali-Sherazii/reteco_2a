@@ -65,7 +65,8 @@ A3_STEPS = {
                            "--model-path", f"{A3}/models/e5_ft", "--no-ce",
                            "--features-dir", f"{A3}/features/main", "--out", f"{A3}/dense"]],
 }
-A3_GPU = {"dense3", "dense_ft_select", "dense_ft_final", "dense_ft_retrieve"}
+A3_STEPS["dense_ft_finish"] = A3_STEPS["dense_ft_final"] + A3_STEPS["dense_ft_retrieve"]
+A3_GPU = {"dense3", "dense_ft_select", "dense_ft_final", "dense_ft_retrieve", "dense_ft_finish"}
 
 
 def _a3(step: str):
@@ -119,11 +120,15 @@ def gpu_step(step: str, dense_model: str, rerank: bool, rerank_model: str, ce_na
 def main(step: str = "all", gpu: str = "L4", no_rerank: bool = False,
          dense_model: str = "intfloat/e5-small-v2",
          rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
-         ce_name: str = "ce_rerank", ce_query: str = "hist_tail", a3: str = ""):
+         ce_name: str = "ce_rerank", ce_query: str = "hist_tail", a3: str = "", spawn: bool = False):
     if a3:   # Assignment 3: modal run modal_app.py --a3 <step>   (use -d for GPU steps)
         for s in a3.split(","):
             print(f"\n===== a3/{s} =====", flush=True)
-            (a3_gpu if s in A3_GPU else a3_cpu).remote(s)
+            fn = a3_gpu if s in A3_GPU else a3_cpu
+            if spawn:   # with -d the step runs to completion even if this local process exits
+                print("spawned", fn.spawn(s).object_id, flush=True)
+            else:
+                fn.remote(s)
         return
     import pipeline  # local import only for the step list
     steps = ["smoke"] + pipeline.STEPS if step == "all" else [step]

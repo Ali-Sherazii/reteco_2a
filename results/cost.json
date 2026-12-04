@@ -1,0 +1,372 @@
+{
+  "hardware_local": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.11.16",
+    "logical_cpus": 8,
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "ram_gb": 15.8
+  },
+  "cpu": {
+    "index_seconds_total": 232.919457500102,
+    "feature_seconds_total": 73.9147009003209,
+    "turns": 2971,
+    "peak_rss_gb_candidate_build": 0.68731689453125,
+    "note": "feature extraction includes the S3 list and the depth-1000 history list kept for the cache"
+  },
+  "fit_seconds_per_head": {
+    "A1_no_prior": {
+      "median": 6.13125019997824,
+      "lambda": 0.001
+    },
+    "A2_no_drift": {
+      "median": 6.007536599994637,
+      "lambda": 0.001
+    },
+    "A3_prior_no_gating": {
+      "median": 8.807938100071624,
+      "lambda": 0.001
+    },
+    "A6_no_length": {
+      "median": 7.670713200001046,
+      "lambda": 0.001
+    },
+    "A7_no_answers": {
+      "median": 7.358315199962817,
+      "lambda": 0.001
+    },
+    "A8_history_candidates": {
+      "median": 6.902395999990404,
+      "lambda": 0.001
+    },
+    "A9_unweighted_pairs": {
+      "median": 9.95465209998656,
+      "lambda": 0.001
+    },
+    "S4_classical_lr": {
+      "median": 5.392287200083956,
+      "lambda": 0.01
+    },
+    "S4b_classical_lr_hist100": {
+      "median": 3.679997600032948,
+      "lambda": 0.001
+    },
+    "S5_pairwise_base": {
+      "median": 4.992070900043473,
+      "lambda": 0.001
+    },
+    "S6_pointwise_all": {
+      "median": 6.198475200100802,
+      "lambda": 0.001
+    },
+    "S7_drift_pr": {
+      "median": 5.718942599953152,
+      "lambda": 0.001
+    }
+  },
+  "latency": {
+    "drift_pr_features": {
+      "median_ms": 15.88119997177273,
+      "p95_ms": 28.963309997925535,
+      "n": 858
+    },
+    "drift_pr_scoring": {
+      "median_ms": 0.08785002864897251,
+      "p95_ms": 0.1380400033667683,
+      "n": 858
+    },
+    "drift_pr_total": {
+      "median_ms": 15.98370005376637,
+      "p95_ms": 29.05446999357082,
+      "n": 858
+    },
+    "bm25_history": {
+      "median_ms": 5.785549990832806,
+      "p95_ms": 12.40840498358011,
+      "n": 858
+    },
+    "turns": 858,
+    "split": "dev",
+    "peak_rss_gb": 0.6814193725585938
+  },
+  "gpu": {
+    "dense_e5_frozen": {
+      "tag": "e5_frozen",
+      "config": {
+        "data_root": "work/reteco_data",
+        "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+        "bm25": "a1",
+        "candidate_k": 100,
+        "history_depth": 1000,
+        "history_mode": "full",
+        "cache_dir": "work/features/main",
+        "folds": "splits/folds.json",
+        "seeds": [
+          13,
+          42,
+          2026
+        ],
+        "fold_seed": 42,
+        "lambda_grid": [
+          0.001,
+          0.01,
+          0.1
+        ],
+        "lambda_tie_decimals": 4,
+        "cv_seed": 42,
+        "hard_negatives": 20,
+        "random_negatives": 20,
+        "max_iterations": 200,
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 13,
+        "practical_threshold": 0.01,
+        "_config_file": "configs/dense.json",
+        "description": "S8-S10 as in A1 (final v2 run), through the merged code. Revisions are resolved and recorded at run time.",
+        "dense_model": "intfloat/e5-small-v2",
+        "max_seq_len": 512,
+        "dense_batch_size": 256,
+        "dense_depth": 1000,
+        "rrf_k": 60,
+        "rrf_depth": 1000,
+        "ce_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "ce_k": 50,
+        "ce_query": "hist_tail",
+        "ce_query_tokens": 160,
+        "ce_batch_size": 64,
+        "dense_out": "work/dense"
+      },
+      "models": {
+        "dense": {
+          "model": "intfloat/e5-small-v2",
+          "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52"
+        },
+        "ce": {
+          "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+        }
+      },
+      "hardware": {
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+        "machine": "x86_64",
+        "python": "3.11.12",
+        "logical_cpus": 21,
+        "processor": "",
+        "ram_gb": 163.1
+      },
+      "domains": {
+        "biology": {
+          "passages": 57359,
+          "encode_corpus_seconds": 61.900161126,
+          "splits": {
+            "train": {
+              "turns": 247,
+              "dense_seconds": 3.7028788669999955,
+              "ce_seconds": 34.02784617799999
+            },
+            "dev": {
+              "turns": 115,
+              "dense_seconds": 2.216614843000002,
+              "ce_seconds": 15.326620570999992
+            }
+          },
+          "seconds": 118.02580437700001,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.3368358612060547
+        },
+        "drones": {
+          "passages": 16381,
+          "encode_corpus_seconds": 44.605608640000014,
+          "splits": {
+            "train": {
+              "turns": 104,
+              "dense_seconds": 1.6444606550000174,
+              "ce_seconds": 16.747739257000006
+            },
+            "dev": {
+              "turns": 38,
+              "dense_seconds": 0.9608540259999927,
+              "ce_seconds": 6.022460193000001
+            }
+          },
+          "seconds": 70.338694498,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "earth_science": {
+          "passages": 121249,
+          "encode_corpus_seconds": 237.58562544800003,
+          "splits": {
+            "train": {
+              "turns": 321,
+              "dense_seconds": 4.930639159999998,
+              "ce_seconds": 65.61391062399997
+            },
+            "dev": {
+              "turns": 133,
+              "dense_seconds": 1.9211619130000486,
+              "ce_seconds": 25.84096273
+            }
+          },
+          "seconds": 337.06545167,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "economics": {
+          "passages": 50220,
+          "encode_corpus_seconds": 79.26792382899998,
+          "splits": {
+            "train": {
+              "turns": 196,
+              "dense_seconds": 3.0421831449999672,
+              "ce_seconds": 35.100781213000005
+            },
+            "dev": {
+              "turns": 92,
+              "dense_seconds": 1.7881770530000267,
+              "ce_seconds": 16.68901840400008
+            }
+          },
+          "seconds": 136.60400770800004,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "hardware": {
+          "passages": 26308,
+          "encode_corpus_seconds": 73.27979906799999,
+          "splits": {
+            "train": {
+              "turns": 130,
+              "dense_seconds": 1.9526990250000154,
+              "ce_seconds": 21.90549507600008
+            },
+            "dev": {
+              "turns": 58,
+              "dense_seconds": 0.957129268000017,
+              "ce_seconds": 9.65300356199998
+            }
+          },
+          "seconds": 108.23237003600002,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "law": {
+          "passages": 20027,
+          "encode_corpus_seconds": 66.40417775600008,
+          "splits": {
+            "train": {
+              "turns": 164,
+              "dense_seconds": 2.612180624999951,
+              "ce_seconds": 27.614445989999922
+            },
+            "dev": {
+              "turns": 66,
+              "dense_seconds": 1.3467728499999794,
+              "ce_seconds": 11.103416503000062
+            }
+          },
+          "seconds": 109.65463409000006,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "medicalsciences": {
+          "passages": 23297,
+          "encode_corpus_seconds": 81.484965085,
+          "splits": {
+            "train": {
+              "turns": 139,
+              "dense_seconds": 2.360368452999978,
+              "ce_seconds": 23.468498225000076
+            },
+            "dev": {
+              "turns": 44,
+              "dense_seconds": 1.0496419769999648,
+              "ce_seconds": 7.288625940999964
+            }
+          },
+          "seconds": 116.13371305499993,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "politics": {
+          "passages": 16712,
+          "encode_corpus_seconds": 62.53087785899993,
+          "splits": {
+            "train": {
+              "turns": 159,
+              "dense_seconds": 2.615332085000091,
+              "ce_seconds": 27.97990766299995
+            },
+            "dev": {
+              "turns": 54,
+              "dense_seconds": 1.0071863380001105,
+              "ce_seconds": 9.289693790000001
+            }
+          },
+          "seconds": 103.95675091700014,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "psychology": {
+          "passages": 52835,
+          "encode_corpus_seconds": 81.03050218499993,
+          "splits": {
+            "train": {
+              "turns": 234,
+              "dense_seconds": 3.395654625999896,
+              "ce_seconds": 47.832066238999914
+            },
+            "dev": {
+              "turns": 99,
+              "dense_seconds": 1.5028100980000545,
+              "ce_seconds": 20.767863027999965
+            }
+          },
+          "seconds": 155.36764580999989,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "robotics": {
+          "passages": 61961,
+          "encode_corpus_seconds": 75.81281811500003,
+          "splits": {
+            "train": {
+              "turns": 184,
+              "dense_seconds": 2.33987418300012,
+              "ce_seconds": 29.894814461000124
+            },
+            "dev": {
+              "turns": 75,
+              "dense_seconds": 1.4860316649999277,
+              "ce_seconds": 12.114635660999966
+            }
+          },
+          "seconds": 122.3257459649999,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        },
+        "sustainable_living": {
+          "passages": 60792,
+          "encode_corpus_seconds": 95.96010027200009,
+          "splits": {
+            "train": {
+              "turns": 235,
+              "dense_seconds": 3.56009909699992,
+              "ce_seconds": 41.770285263000005
+            },
+            "dev": {
+              "turns": 84,
+              "dense_seconds": 1.4681309229999897,
+              "ce_seconds": 14.743108076999988
+            }
+          },
+          "seconds": 158.3044341709999,
+          "gpu": "NVIDIA L4",
+          "peak_gpu_memory_gb": 2.5276317596435547
+        }
+      },
+      "peak_rss_gb": 5.162265777587891,
+      "gpu": "NVIDIA L4",
+      "peak_gpu_memory_gb": 2.5276317596435547
+    }
+  }
+}

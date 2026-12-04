@@ -11,6 +11,7 @@ so labels can never shape either.
 from __future__ import annotations
 
 import math
+import time
 
 import numpy as np
 
@@ -91,7 +92,8 @@ def _norm(a):
 
 
 def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_unscored: bool = False,
-                  history_mode: str = "full", extended: bool = False, history_depth: int = 1000):
+                  history_mode: str = "full", extended: bool = False, history_depth: int = 1000,
+                  timings: list = None):
     """Records for the turns of one domain, processed per conversation in turn order.
 
     rows: load_turns() rows of ONE domain (any split mix; conversations never interleave).
@@ -108,6 +110,7 @@ def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_
     n_docs = len(index.ids)
     records, prev, prevquestions = [], {}, {}
     for r in sorted(rows, key=lambda r: (r["conv_id"], r["turn_id"])):
+        t_start = time.perf_counter()
         cid, q = r["conv_id"], r["query"]
         if history_mode == "questions_only":
             h = "\n".join(prevquestions.get(cid, []))
@@ -155,6 +158,8 @@ def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_
                        prevq_rows=rank(s3, 100).astype(np.int32))
         prev[cid] = {j: 1 / i for i, j in enumerate(rh[:100], 1)}
         prevquestions.setdefault(cid, []).append(q)
+        if timings is not None:
+            timings.append(time.perf_counter() - t_start)
         if gold or keep_unscored:
             records.append(rec)
     return records

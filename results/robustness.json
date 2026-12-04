@@ -1,0 +1,378 @@
+{
+  "aggregation": {
+    "seed": "domain-macro per seed",
+    "source": "domain-macro within the source",
+    "depth": "mean over the turns in the cell",
+    "novelty": "mean over the turns in the cell",
+    "metric": "domain-macro, seed-averaged"
+  },
+  "novelty_definition": "share of the question's analysed terms absent from the supplied history (Eq. 2)",
+  "comparisons": {
+    "P1": {
+      "seed": {
+        "13": {
+          "delta": 0.005982042140276548,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "42": {
+          "delta": 0.0060774551089906,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "2026": {
+          "delta": 0.005888885210906906,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "source": {
+        "BRIGHT": {
+          "delta": 0.0017268413576216272,
+          "sign": 1,
+          "n_turns": 598,
+          "descriptive_only": false
+        },
+        "StackExchange": {
+          "delta": 0.01108993750831502,
+          "sign": 1,
+          "n_turns": 260,
+          "descriptive_only": false
+        }
+      },
+      "depth": {
+        "1": {
+          "delta": 0.008084263311994721,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "2": {
+          "delta": 0.004489401428810944,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "3": {
+          "delta": 0.005204558965560026,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "4": {
+          "delta": 0.00124226615765739,
+          "sign": 1,
+          "n_turns": 121,
+          "descriptive_only": false
+        },
+        "5+": {
+          "delta": 0.009289444946717774,
+          "sign": 1,
+          "n_turns": 104,
+          "descriptive_only": false
+        }
+      },
+      "novelty": {
+        "[0,0.25)": {
+          "delta": 0.005776489556799737,
+          "sign": 1,
+          "n_turns": 25,
+          "descriptive_only": true
+        },
+        "[0.25,0.5)": {
+          "delta": 0.007212254121127859,
+          "sign": 1,
+          "n_turns": 181,
+          "descriptive_only": false
+        },
+        "[0.5,0.75)": {
+          "delta": 0.004551611858692028,
+          "sign": 1,
+          "n_turns": 332,
+          "descriptive_only": false
+        },
+        "[0.75,1]": {
+          "delta": 0.005958300967651451,
+          "sign": 1,
+          "n_turns": 320,
+          "descriptive_only": false
+        }
+      },
+      "metric": {
+        "ndcg10": {
+          "delta": 0.00598279415339135,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall10": {
+          "delta": 0.012511872707192168,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall100": {
+          "delta": 0.000297048905408516,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "mrr10": {
+          "delta": 0.0060001579990304026,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "cells_positive": 18,
+      "cells_total": 18
+    },
+    "P2": {
+      "seed": {
+        "13": {
+          "delta": 0.003321419393520378,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "42": {
+          "delta": 0.003416832362234432,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "2026": {
+          "delta": 0.0032282624641507373,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "source": {
+        "BRIGHT": {
+          "delta": -0.0019096941468969844,
+          "sign": -1,
+          "n_turns": 598,
+          "descriptive_only": false
+        },
+        "StackExchange": {
+          "delta": 0.009600410070873783,
+          "sign": 1,
+          "n_turns": 260,
+          "descriptive_only": false
+        }
+      },
+      "depth": {
+        "1": {
+          "delta": 0.003711864338400588,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "2": {
+          "delta": -0.002540097129447144,
+          "sign": -1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "3": {
+          "delta": 0.005219128299786197,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "4": {
+          "delta": -0.0009354249188171552,
+          "sign": -1,
+          "n_turns": 121,
+          "descriptive_only": false
+        },
+        "5+": {
+          "delta": 0.005645795525253165,
+          "sign": 1,
+          "n_turns": 104,
+          "descriptive_only": false
+        }
+      },
+      "novelty": {
+        "[0,0.25)": {
+          "delta": -0.002476593543498751,
+          "sign": -1,
+          "n_turns": 25,
+          "descriptive_only": true
+        },
+        "[0.25,0.5)": {
+          "delta": 0.0027745362383454074,
+          "sign": 1,
+          "n_turns": 181,
+          "descriptive_only": false
+        },
+        "[0.5,0.75)": {
+          "delta": 0.001637776407253179,
+          "sign": 1,
+          "n_turns": 332,
+          "descriptive_only": false
+        },
+        "[0.75,1]": {
+          "delta": 0.002620116512601288,
+          "sign": 1,
+          "n_turns": 320,
+          "descriptive_only": false
+        }
+      },
+      "metric": {
+        "ndcg10": {
+          "delta": 0.003322171406635182,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall10": {
+          "delta": 0.005531978193444109,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall100": {
+          "delta": -0.004333285363916922,
+          "sign": -1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "mrr10": {
+          "delta": 0.004569230106052176,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "cells_positive": 13,
+      "cells_total": 18
+    },
+    "P3": {
+      "seed": {
+        "13": {
+          "delta": 0.00011261573951296976,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "42": {
+          "delta": 0.00032795487903977325,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "2026": {
+          "delta": -4.0729113758912056e-05,
+          "sign": -1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "source": {
+        "BRIGHT": {
+          "delta": -0.0006470227031591055,
+          "sign": -1,
+          "n_turns": 598,
+          "descriptive_only": false
+        },
+        "StackExchange": {
+          "delta": 0.0010696443473064026,
+          "sign": 1,
+          "n_turns": 260,
+          "descriptive_only": false
+        }
+      },
+      "depth": {
+        "1": {
+          "delta": 0.0005462907683252512,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "2": {
+          "delta": -0.003405455123644968,
+          "sign": -1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "3": {
+          "delta": 0.0025220821323117017,
+          "sign": 1,
+          "n_turns": 211,
+          "descriptive_only": false
+        },
+        "4": {
+          "delta": -0.0015212099255440354,
+          "sign": -1,
+          "n_turns": 121,
+          "descriptive_only": false
+        },
+        "5+": {
+          "delta": 0.004186344003725809,
+          "sign": 1,
+          "n_turns": 104,
+          "descriptive_only": false
+        }
+      },
+      "novelty": {
+        "[0,0.25)": {
+          "delta": -0.002796016623038344,
+          "sign": -1,
+          "n_turns": 25,
+          "descriptive_only": true
+        },
+        "[0.25,0.5)": {
+          "delta": 0.0008125451983252756,
+          "sign": 1,
+          "n_turns": 181,
+          "descriptive_only": false
+        },
+        "[0.5,0.75)": {
+          "delta": 0.0007425776413694367,
+          "sign": 1,
+          "n_turns": 332,
+          "descriptive_only": false
+        },
+        "[0.75,1]": {
+          "delta": -0.00044849067473001476,
+          "sign": -1,
+          "n_turns": 320,
+          "descriptive_only": false
+        }
+      },
+      "metric": {
+        "ndcg10": {
+          "delta": 0.00013328050159794368,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall10": {
+          "delta": -0.0013122330019563221,
+          "sign": -1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "recall100": {
+          "delta": -0.0005444276039241712,
+          "sign": -1,
+          "n_turns": 858,
+          "descriptive_only": false
+        },
+        "mrr10": {
+          "delta": 0.0002925112405021006,
+          "sign": 1,
+          "n_turns": 858,
+          "descriptive_only": false
+        }
+      },
+      "cells_positive": 10,
+      "cells_total": 18
+    }
+  }
+}

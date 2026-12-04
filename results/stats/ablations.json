@@ -1,0 +1,305 @@
+{
+  "test": "paired sign-flip randomisation, conversations, stratified by domain",
+  "permutations": 10000,
+  "seed": 13,
+  "alpha": 0.05,
+  "correction": "Holm-Bonferroni over the available family",
+  "threshold_practically_negligible": 0.01,
+  "results": {
+    "A1_no_prior": {
+      "a": "S7_drift_pr",
+      "b": "A1_no_prior",
+      "delta_a_minus_b": 0.00012904551802125032,
+      "p_two_sided": 0.8767123287671232,
+      "ci95": [
+        -0.0014525666758936414,
+        0.0015881095910646017
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.46101417217684515,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported"
+    },
+    "A2_no_drift": {
+      "a": "S7_drift_pr",
+      "b": "A2_no_drift",
+      "delta_a_minus_b": -0.00024742804866444574,
+      "p_two_sided": 0.6217378262173783,
+      "ci95": [
+        -0.0011824401111551744,
+        0.0005969948065287677
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4613906457435309,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported"
+    },
+    "A3_prior_no_gating": {
+      "a": "S7_drift_pr",
+      "b": "A3_prior_no_gating",
+      "delta_a_minus_b": -0.00010203652280396854,
+      "p_two_sided": 0.8153184681531847,
+      "ci95": [
+        -0.00090310651057267,
+        0.0005674786535890243
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4612452542176703,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported"
+    },
+    "A4_pairwise_base": {
+      "a": "S7_drift_pr",
+      "b": "S5_pairwise_base",
+      "delta_a_minus_b": 0.00013328050159794368,
+      "p_two_sided": 0.8737126287371263,
+      "ci95": [
+        -0.0014544730833537544,
+        0.0016443648947293897
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4610099371932684,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported"
+    },
+    "A5_pointwise_all": {
+      "a": "S7_drift_pr",
+      "b": "S6_pointwise_all",
+      "delta_a_minus_b": 0.005902621725673623,
+      "p_two_sided": 0.027997200279972004,
+      "ci95": [
+        0.0010079143696345438,
+        0.010762244573816119
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4552405959691928,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 0.22397760223977603,
+      "outcome": "not supported"
+    },
+    "A6_no_length": {
+      "a": "S7_drift_pr",
+      "b": "A6_no_length",
+      "delta_a_minus_b": 0.001988002046060378,
+      "p_two_sided": 0.18188181181881813,
+      "ci95": [
+        -0.0006050941573510496,
+        0.00442627460776944
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.459155215648806,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported",
+      "by_gold_length_quartile": {
+        "train_quartile_bounds_words": [
+          141.0,
+          223.0,
+          429.0
+        ],
+        "Q1": {
+          "delta": 0.004993277008002812,
+          "sign": 1,
+          "n_turns": 196,
+          "descriptive_only": false
+        },
+        "Q2": {
+          "delta": 0.0057905383930929545,
+          "sign": 1,
+          "n_turns": 195,
+          "descriptive_only": false
+        },
+        "Q3": {
+          "delta": -0.001121137172988167,
+          "sign": -1,
+          "n_turns": 250,
+          "descriptive_only": false
+        },
+        "Q4": {
+          "delta": -0.0069454427878304845,
+          "sign": -1,
+          "n_turns": 217,
+          "descriptive_only": false
+        }
+      }
+    },
+    "A7_no_answers": {
+      "a": "S7_drift_pr",
+      "b": "A7_no_answers",
+      "delta_a_minus_b": 0.1423044780835399,
+      "p_two_sided": 9.999000099990002e-05,
+      "ci95": [
+        0.11735628780321333,
+        0.16778652691122906
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.3188387396113264,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.7720689536027787,
+      "p_holm": 0.0008999100089991002,
+      "outcome": "supported"
+    },
+    "A8_history_candidates": {
+      "a": "S7_drift_pr",
+      "b": "A8_history_candidates",
+      "delta_a_minus_b": 0.003850822919670813,
+      "p_two_sided": 0.044995500449955005,
+      "ci95": [
+        0.00022559321967663887,
+        0.007445678873060171
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.4572923947751956,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8437113446638752,
+      "p_holm": 0.31496850314968505,
+      "outcome": "not supported",
+      "by_novelty_bin": {
+        "[0,0.25)": {
+          "delta": 0.001459524299550674,
+          "sign": 1,
+          "n_turns": 25,
+          "descriptive_only": true
+        },
+        "[0.25,0.5)": {
+          "delta": 0.005070872163773502,
+          "sign": 1,
+          "n_turns": 181,
+          "descriptive_only": false
+        },
+        "[0.5,0.75)": {
+          "delta": 0.01037352741581924,
+          "sign": 1,
+          "n_turns": 332,
+          "descriptive_only": false
+        },
+        "[0.75,1]": {
+          "delta": 0.002642771021559008,
+          "sign": 1,
+          "n_turns": 320,
+          "descriptive_only": false
+        }
+      }
+    },
+    "A9_unweighted_pairs": {
+      "a": "S7_drift_pr",
+      "b": "A9_unweighted_pairs",
+      "delta_a_minus_b": 0.001160183022217962,
+      "p_two_sided": 0.5794420557944205,
+      "ci95": [
+        -0.0025410550425557753,
+        0.004621907843342637
+      ],
+      "macro_a": 0.4611432176948664,
+      "macro_b": 0.45998303467264845,
+      "candidate_recall_a": 0.8603780696787737,
+      "candidate_recall_b": 0.8603780696787737,
+      "p_holm": 1.0,
+      "outcome": "not supported",
+      "by_domain_smallest_first": {
+        "drones": {
+          "delta": 0.0025034697340239084,
+          "sign": 1,
+          "n_turns": 38,
+          "descriptive_only": false
+        },
+        "medicalsciences": {
+          "delta": 0.0012443498891752127,
+          "sign": 1,
+          "n_turns": 44,
+          "descriptive_only": false
+        },
+        "politics": {
+          "delta": 0.01005100815483814,
+          "sign": 1,
+          "n_turns": 54,
+          "descriptive_only": false
+        },
+        "hardware": {
+          "delta": 0.012353021289172187,
+          "sign": 1,
+          "n_turns": 58,
+          "descriptive_only": false
+        },
+        "law": {
+          "delta": 0.029370551404017533,
+          "sign": 1,
+          "n_turns": 66,
+          "descriptive_only": false
+        },
+        "robotics": {
+          "delta": -0.013070751196102274,
+          "sign": -1,
+          "n_turns": 75,
+          "descriptive_only": false
+        },
+        "sustainable_living": {
+          "delta": -0.006536128758898716,
+          "sign": -1,
+          "n_turns": 84,
+          "descriptive_only": false
+        },
+        "economics": {
+          "delta": -0.005968281780464256,
+          "sign": -1,
+          "n_turns": 92,
+          "descriptive_only": false
+        },
+        "psychology": {
+          "delta": 7.819916166944036e-06,
+          "sign": 1,
+          "n_turns": 99,
+          "descriptive_only": false
+        },
+        "biology": {
+          "delta": -0.006060475117407005,
+          "sign": -1,
+          "n_turns": 115,
+          "descriptive_only": false
+        },
+        "earth_science": {
+          "delta": -0.011132570290124088,
+          "sign": -1,
+          "n_turns": 133,
+          "descriptive_only": false
+        }
+      },
+      "by_n_gold": {
+        "1": {
+          "delta": -0.002787067361506918,
+          "sign": -1,
+          "n_turns": 487,
+          "descriptive_only": false
+        },
+        "2": {
+          "delta": 0.0006216411693840641,
+          "sign": 1,
+          "n_turns": 167,
+          "descriptive_only": false
+        },
+        "3+": {
+          "delta": 0.0016952041565494876,
+          "sign": 1,
+          "n_turns": 204,
+          "descriptive_only": false
+        }
+      }
+    },
+    "A10_frozen_vs_finetuned_e5": {
+      "status": "not run",
+      "missing": [
+        "S11_e5ft_history"
+      ]
+    }
+  }
+}
