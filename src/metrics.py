@@ -43,11 +43,78 @@ def recall_at_k(ranked: List[str], rels: Dict[str, int], k: int) -> float:
     return len(pos & set(ranked[:k])) / len(pos) if pos else 0.0
 
 
-def rr(ranked: List[str], rels: Dict[str, int]) -> float:
-    for i, d in enumerate(ranked):
+def rr(ranked: List[str], rels: Dict[str, int], k: Optional[int] = None) -> float:
+    """Reciprocal rank of the first relevant passage; with k, zero if none is in the top k
+    (MRR@k). Assignment 1 reported the uncut version."""
+    for i, d in enumerate(ranked if k is None else ranked[:k]):
         if rels.get(d, 0) > 0:
             return 1.0 / (i + 1)
     return 0.0
+
+
+def dedup(seq: Iterable[str]) -> List[str]:
+    seen, out = set(), []
+    for x in seq:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+
+def query_metrics(ranked: List[str], rels: Dict[str, int]) -> dict:
+    """Every per-turn number reported from Assignment 2 on. `ranked` is best-first; repeated
+    IDs are dropped. All metrics use the ranking as given (no re-sorting by score)."""
+    ranked = dedup(ranked)
+    n_rel = sum(1 for r in rels.values() if r > 0)
+    hits10 = [1 if rels.get(d, 0) > 0 else 0 for d in ranked[:10]]
+    ap, seen = 0.0, 0
+    for i, h in enumerate(hits10):
+        if h:
+            seen += 1
+            ap += seen / (i + 1)
+    return {
+        "n_gold": n_rel,
+        "ndcg10": ndcg_at_k(ranked, rels, 10),
+        "recall10": recall_at_k(ranked, rels, 10),
+        "recall100": recall_at_k(ranked, rels, 100),
+        "mrr10": rr(ranked, rels, 10),
+        "ap10": ap / n_rel if n_rel else 0.0,
+        "first_gold_rank": next((i + 1 for i, d in enumerate(ranked[:100]) if rels.get(d, 0) > 0), -1),
+    }
+
+
+def pytrec_ndcg10_lists(run: Dict[str, List[str]], qrels: Qrels) -> Dict[str, float]:
+    """pytrec_eval nDCG@10 for best-first ID lists, scored with strictly decreasing values so
+    that pytrec_eval sees exactly the given order."""
+    import pytrec_eval
+    scored = {q: {d: float(len(ds) - i) for i, d in enumerate(dedup(ds))} for q, ds in run.items()}
+    ev = pytrec_eval.RelevanceEvaluator({q: r for q, r in qrels.items() if r}, {"ndcg_cut.10"})
+    res = ev.evaluate({q: scored.get(q, {}) for q in qrels if qrels[q]})
+    return {q: v["ndcg_cut_10"] for q, v in res.items()}
+
+
+def conversation_bootstrap(a: Dict[str, float], b: Dict[str, float], groups, n: int, seed: int) -> dict:
+    """Paired cluster bootstrap of the domain-macro difference mean(a) - mean(b).
+
+    groups: {domain: {conversation_id: [qid, ...]}}. Each draw resamples whole conversations
+    with replacement within every domain, averages the per-turn differences within the
+    domain, then averages over domains. The tail share is descriptive, not a p-value.
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    obs = float(np.mean([np.mean([a[q] - b[q] for g in gg.values() for q in g]) for gg in groups.values()]))
+    diffs = []
+    for _ in range(n):
+        dom = []
+        for gg in groups.values():
+            keys = sorted(gg)
+            picked = rng.choice(keys, len(keys), replace=True)
+            dom.append(np.mean([a[q] - b[q] for g in picked for q in gg[g]]))
+        diffs.append(np.mean(dom))
+    lo, hi = np.quantile(diffs, [.025, .975]).tolist()
+    return {"delta": obs, "ci95": [lo, hi], "share_le_zero": float(np.mean(np.asarray(diffs) <= 0)),
+            "draws": n, "seed": seed, "unit": "conversation, resampled within domain",
+            "average": "macro over domains"}
 
 
 def per_topic(run: Run, qrels: Qrels, k_list=(10,), recall_k=(10, 100)) -> Dict[str, dict]:

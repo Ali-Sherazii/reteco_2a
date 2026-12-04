@@ -1,0 +1,91 @@
+{
+  "reproduced": true,
+  "criterion": "identical top-100 order for every topic and identical per-turn nDCG@10",
+  "note": "Below rank 100 a few documents whose A1 float32 scores differ by one unit in the last place swap order, because the merged index multiplies by (k1+1) in a different arithmetic order. No A3 system or metric reads below rank 100.",
+  "bm25_config": {
+    "analyzer": "a1",
+    "official_query_weighting": true,
+    "history_sep": "\n\nConversation History:\n"
+  },
+  "a1_runs": "A1 results archive reteco_2a_results.zip, runs/t2",
+  "checks": {
+    "drones/train/bm25_cur": {
+      "topics": 104,
+      "topics_same_top100_order": 104,
+      "topics_same_top1000_order": 99,
+      "shallowest_top1000_difference_rank": 634,
+      "score_ratio_min_max": [
+        1.899999553997075,
+        1.9000003429456918
+      ],
+      "ndcg10_new": 0.14271918943884734,
+      "ndcg10_a1": 0.14271918943884734,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "drones/train/bm25_hist": {
+      "topics": 104,
+      "topics_same_top100_order": 104,
+      "topics_same_top1000_order": 96,
+      "shallowest_top1000_difference_rank": 634,
+      "score_ratio_min_max": [
+        1.8999992425697867,
+        1.9000006397119673
+      ],
+      "ndcg10_new": 0.3335114562179512,
+      "ndcg10_a1": 0.3335114562179512,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "drones/train/bm25_prevq": {
+      "topics": 104,
+      "topics_same_top100_order": 104,
+      "topics_same_top1000_order": 95,
+      "shallowest_top1000_difference_rank": 165,
+      "score_ratio_min_max": [
+        1.8999995244201024,
+        1.9000004286936365
+      ],
+      "ndcg10_new": 0.17408494946307404,
+      "ndcg10_a1": 0.17408494946307404,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "drones/dev/bm25_cur": {
+      "topics": 38,
+      "topics_same_top100_order": 38,
+      "topics_same_top1000_order": 37,
+      "shallowest_top1000_difference_rank": 1000,
+      "score_ratio_min_max": [
+        1.899999644731804,
+        1.9000003443370994
+      ],
+      "ndcg10_new": 0.16300851878083897,
+      "ndcg10_a1": 0.16300851878083897,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "drones/dev/bm25_hist": {
+      "topics": 38,
+      "topics_same_top100_order": 38,
+      "topics_same_top1000_order": 36,
+      "shallowest_top1000_difference_rank": 736,
+      "score_ratio_min_max": [
+        1.8999994088287862,
+        1.900000449215078
+      ],
+      "ndcg10_new": 0.30743019104602615,
+      "ndcg10_a1": 0.30743019104602615,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "drones/dev/bm25_prevq": {
+      "topics": 38,
+      "topics_same_top100_order": 38,
+      "topics_same_top1000_order": 37,
+      "shallowest_top1000_difference_rank": 1000,
+      "score_ratio_min_max": [
+        1.899999596592312,
+        1.9000004229030978
+      ],
+      "ndcg10_new": 0.25671761300915746,
+      "ndcg10_a1": 0.25671761300915746,
+      "max_abs_turn_ndcg_diff": 0.0
+    }
+  }
+}

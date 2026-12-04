@@ -31,14 +31,12 @@ WORK = "/vol"                      # pipeline work dir: /vol/reteco_data, /vol/o
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
-    .pip_install(
-        "numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "scikit-learn>=1.4", "matplotlib>=3.8",
-        "nltk>=3.8", "pytrec-eval-terrier>=0.5.6", "huggingface_hub>=0.24",
-        "sentence-transformers>=3.0", "torch>=2.1",
-    )
+    .pip_install_from_requirements(os.path.join(HERE, "requirements.txt"))
     .env({"HF_HOME": f"{WORK}/hf_cache", "PYTHONUNBUFFERED": "1", "TOKENIZERS_PARALLELISM": "false",
           "USE_TF": "0", "TRANSFORMERS_NO_TF": "1", "PYTHONIOENCODING": "utf-8"})
     .add_local_dir(os.path.join(HERE, "src"), f"{PROJ}/src")
+    .add_local_dir(os.path.join(HERE, "scripts"), f"{PROJ}/scripts")
+    .add_local_dir(os.path.join(HERE, "configs"), f"{PROJ}/configs")
     .add_local_dir(os.path.join(HERE, "tests"), f"{PROJ}/tests")
     .add_local_file(os.path.join(HERE, "pipeline.py"), f"{PROJ}/pipeline.py")
 )

@@ -1,10 +1,20 @@
-numpy>=1.26
-scipy>=1.11
-pandas>=2.1
-scikit-learn>=1.4
-matplotlib>=3.8
-nltk>=3.8
-pytrec-eval-terrier>=0.5.6
+# Python 3.11. Used for local runs and installed into the Modal image (modal_app.py).
+# CPU stack: exact versions that reproduced the Assignment 2 pilot in Phase 0.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+nltk==3.10.4
+pytrec-eval-terrier==0.5.11
+pandas==3.1.2
+matplotlib==3.11.2
+joblib==1.6.0
+threadpoolctl==3.8.0
+regex==2026.11.9
+click==8.5.1
+tqdm==4.70.1
+pytest==9.2.0
 huggingface_hub>=0.24
+# GPU stack (S8-S11). Assignment 1 ran sentence-transformers 6.1 with PyTorch 2.14; the
+# exact versions are pinned at Checkpoint 1, before any GPU run.
 sentence-transformers>=3.0
 torch>=2.1

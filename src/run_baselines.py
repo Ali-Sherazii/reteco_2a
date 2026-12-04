@@ -32,8 +32,12 @@ import glob
 import json
 import os
 import pickle
-import resource
 import time
+
+try:
+    import resource
+except ImportError:  # Windows: no getrusage; peak RAM is then reported as NaN
+    resource = None
 from collections import defaultdict
 
 import numpy as np
@@ -154,6 +158,8 @@ class Runner:
 
     @staticmethod
     def peak_rss_gb():
+        if resource is None:
+            return float("nan")
         return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024
 
     # -------------------------------------------------------------- domain --

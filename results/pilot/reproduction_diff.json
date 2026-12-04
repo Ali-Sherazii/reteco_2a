@@ -1,0 +1,148 @@
+{
+  "reference": "docs/a2_pilot_reference",
+  "new": "results/pilot",
+  "data_identical": true,
+  "systems_compared": 20,
+  "systems_with_metric_differences": {},
+  "seed_summary_identical": true,
+  "table6": {
+    "classical_lr": {
+      "reference_mean": 0.37154729232098777,
+      "new_mean": 0.37154729232098777,
+      "reference_sd": 0.0,
+      "new_sd": 0.0
+    },
+    "pairwise_base": {
+      "reference_mean": 0.36430368588743867,
+      "new_mean": 0.36430368588743867,
+      "reference_sd": 0.002804928953719169,
+      "new_sd": 0.002804928953719169
+    },
+    "no_prior": {
+      "reference_mean": 0.36395870853412826,
+      "new_mean": 0.36395870853412826,
+      "reference_sd": 0.003086569872088136,
+      "new_sd": 0.003086569872088136
+    },
+    "no_drift": {
+      "reference_mean": 0.37048903661466226,
+      "new_mean": 0.37048903661466226,
+      "reference_sd": 0.007645634112495788,
+      "new_sd": 0.007645634112495788
+    },
+    "pointwise_all": {
+      "reference_mean": 0.3732595037162946,
+      "new_mean": 0.3732595037162946,
+      "reference_sd": 0.0,
+      "new_sd": 0.0
+    },
+    "proposed": {
+      "reference_mean": 0.37243224630155886,
+      "new_mean": 0.37243224630155886,
+      "reference_sd": 0.0034742551771376508,
+      "new_sd": 0.0034742551771376508
+    },
+    "bm25_current": {
+      "reference": 0.13654875163962343,
+      "new": 0.13654875163962343
+    },
+    "bm25_history": {
+      "reference": 0.3013016216358458,
+      "new": 0.3013016216358458
+    }
+  },
+  "bootstrap": {
+    "reference_ci95": [
+      -0.03061338534911225,
+      0.2020026674820606
+    ],
+    "new_ci95": [
+      -0.03061338534911225,
+      0.2020026674820606
+    ],
+    "reference_difference": 0.07200279471790955,
+    "new_difference": 0.07200279471790955,
+    "ci_identical": true,
+    "difference_identical": true
+  },
+  "trec_files": {
+    "compared": 20,
+    "rankings_identical": 20,
+    "bytes_identical": 20,
+    "not_identical": []
+  },
+  "checkpoints": {
+    "compared": 18,
+    "max_abs_weight_diff": 3.7946002268141044e-07,
+    "max_abs_scale_diff": 1.9116973248856084e-07,
+    "all_same_keep_iterations_instances": true,
+    "all_converged": true
+  },
+  "features": {
+    "turns": 19,
+    "shapes_identical": true,
+    "max_abs_diff_by_feature": {
+      "bm25": 3.0517578125e-05,
+      "bm25_norm": 1.7881393432617188e-07,
+      "recip_rank": 0.0,
+      "idf_cov": 3.530767150872194e-09,
+      "bm25_cur_norm": 1.1920928955078125e-07,
+      "term_cov": 0.0,
+      "bm25_prevq_norm": 1.1920928955078125e-07,
+      "hist_match_log": 0.0,
+      "doc_len_log": 0.0,
+      "ana_x_cur": 1.1920928955078125e-07,
+      "ana_x_hist": 0.0,
+      "depth_x_cur": 1.309647904568223e-07,
+      "prior": 0.0,
+      "gated_prior": 0.0,
+      "drift_match": 0.0
+    },
+    "bit_identical_features": [
+      "recip_rank",
+      "term_cov",
+      "hist_match_log",
+      "doc_len_log",
+      "ana_x_hist",
+      "prior",
+      "gated_prior",
+      "drift_match"
+    ]
+  },
+  "meta_identical": {
+    "row": true,
+    "ids": true,
+    "qrels": true,
+    "bm25_current": true,
+    "bm25_history": true,
+    "novelty": true
+  },
+  "scorer_max_difference": 0.0,
+  "environment": {
+    "reference": {
+      "python": "3.11.15",
+      "platform": "macOS-26.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "nltk": "3.10.4",
+        "pytrec-eval-terrier": "0.5.11"
+      }
+    },
+    "new": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "machine": "AMD64",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "nltk": "3.10.4",
+        "pytrec-eval-terrier": "0.5.11"
+      }
+    }
+  },
+  "reproduced": true
+}

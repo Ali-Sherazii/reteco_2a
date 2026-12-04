@@ -3,3 +3,6 @@ results_v2/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+# Course PDFs stay local until the team decides whether the public repo should carry them
+docs/*.pdf

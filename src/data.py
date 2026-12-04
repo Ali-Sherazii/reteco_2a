@@ -59,11 +59,24 @@ def write_run(path: str, run: Dict[str, Dict[str, float]], tag: str = "run",
               top_k: int = 1000) -> None:
     """TREC run format: `qid Q0 docid rank score tag`."""
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         for qid in run:
             ranked = sorted(run[qid].items(), key=lambda x: (-x[1], x[0]))[:top_k]
             for r, (did, s) in enumerate(ranked, 1):
                 f.write(f"{qid} Q0 {did} {r} {s:.9g} {tag}\n")
+
+
+def write_ranked_run(path: str, run: Dict[str, List[str]], tag: str, k: int = 100) -> None:
+    """TREC run from best-first ID lists. Repeated IDs are dropped, at most k are kept, and the
+    score is k + 1 - rank, so scores strictly decrease and any evaluator reproduces our order
+    (no tie-breaking by document ID). LF line endings on every platform."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        for qid, docs in run.items():
+            seen = set()
+            ranked = [d for d in docs if not (d in seen or seen.add(d))][:k]
+            for r, did in enumerate(ranked, 1):
+                f.write(f"{qid} Q0 {did} {r} {k + 1 - r} {tag}\n")
 
 
 def read_run(path: str) -> Dict[str, Dict[str, float]]:
@@ -77,13 +90,72 @@ def read_run(path: str) -> Dict[str, Dict[str, float]]:
 
 
 # ----------------------------------------------------------------- corpus ---
+def load_documents(path: str, normalize: bool = True) -> tuple[Dict[str, str], int]:
+    """{doc_id: text} in file order, and the number of passages whose lower-cased,
+    whitespace-normalised text repeats an earlier passage. Duplicate IDs are an error.
+    Physical JSONL lines are read (str.splitlines would also split on U+2028)."""
+    import hashlib
+    docs: Dict[str, str] = {}
+    seen, duplicate_texts = set(), 0
+    with open(path, encoding="utf-8") as source:
+        for line in source:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            raw_id = r.get("id", r.get("doc_id"))
+            if raw_id is None:
+                raise ValueError("Document has neither id nor doc_id")
+            did = str(raw_id)
+            if did in docs:
+                raise ValueError(f"Duplicate document ID: {did}")
+            text = r.get("content", r.get("text", "")) or ""
+            norm = " ".join(text.split())
+            docs[did] = norm if normalize else text
+            sig = hashlib.sha256(norm.lower().encode()).hexdigest()
+            duplicate_texts += sig in seen
+            seen.add(sig)
+    return docs, duplicate_texts
+
+
 def load_corpus(domain_dir: str) -> tuple[list[str], list[str]]:
-    """Return (doc_ids, texts). Track 1 uses `id`, Track 2 uses `doc_id`."""
-    ids, texts = [], []
-    for d in iter_jsonl(os.path.join(domain_dir, "documents.jsonl")):
-        ids.append(str(d.get("id", d.get("doc_id"))))
-        texts.append(d.get("content") or "")
-    return ids, texts
+    """Return (doc_ids, texts) with the raw passage text. Track 1 uses `id`, Track 2 `doc_id`."""
+    docs, _ = load_documents(os.path.join(domain_dir, "documents.jsonl"), normalize=False)
+    return list(docs), list(docs.values())
+
+
+def read_qrels_positive(path: str) -> Dict[str, Dict[str, int]]:
+    """Official qrels file, positive judgements only."""
+    return {q: {d: r for d, r in g.items() if r > 0} for q, g in read_qrels(path).items()
+            if any(r > 0 for r in g.values())}
+
+
+def load_turns(data_root: str, domain: str, split: str):
+    """Every turn of every Track 2 conversation, including turns without gold, because the
+    previous-ranking prior and the previous-question features follow the whole conversation.
+
+    Returns (rows, qrels). qid is "<domain>|<conv>_turn_<t>" (raw ids repeat across domains);
+    raw_qid is the official topic id. Gold comes from the official qrels file; a turn absent
+    from it falls back to its gold_doc_ids. The current turn's answer is not loaded.
+    """
+    ddir = domain_dir(data_root, 2, domain)
+    qrels = {f"{domain}|{q}": g for q, g in read_qrels_positive(os.path.join(ddir, f"qrels_{split}.txt")).items()}
+    with open(os.path.join(ddir, f"benchmark_{split}.json"), encoding="utf-8") as f:
+        convs = json.load(f)
+    rows = []
+    for c in convs:
+        cid = str(c.get("id"))
+        for t in c.get("turns", []):
+            tid = int(t.get("turn_id"))
+            raw = f"{cid}_turn_{tid}"
+            qid = f"{domain}|{raw}"
+            gold = [str(g) for g in t.get("gold_doc_ids", []) or []]
+            h = t.get("conversation_history")
+            rows.append(dict(track="t2", split=split, domain=domain, qid=qid, raw_qid=raw,
+                             query=t.get("query", ""), history=h if isinstance(h, str) else "" if h is None else str(h),
+                             turn_id=tid, conv_id=cid, gold_ids=gold))
+            if qid not in qrels and gold:
+                qrels[qid] = {g: 1 for g in gold}
+    return rows, qrels
 
 
 def list_domains(data_root: str, track: int) -> List[str]:

@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Sequence
 import numpy as np
 import scipy.sparse as sp
 
-from .text_utils import analyze, batched
+from .text_utils import ANALYZERS, analyze, batched
 
 
 def _cache_key(*parts: str) -> str:
@@ -28,18 +28,31 @@ def topk(scores: np.ndarray, k: int):
 
 
 # ------------------------------------------------------------------ BM25 ----
+# Named configurations. "a1" is the Assignment 1 baseline (larger stop list, gensim/Lucene
+# query weighting, history appended after "Conversation History:"). "a2" is the
+# Assignment 2 protocol (Lucene stop list, raw query term frequency, history appended
+# after a space). Both run through the same index and scoring code below.
+BM25_CONFIGS = {
+    "a1": {"analyzer": "a1", "official_query_weighting": True, "history_sep": "\n\nConversation History:\n"},
+    "a2": {"analyzer": "a2", "official_query_weighting": False, "history_sep": " "},
+}
+
+
 class BM25Index:
     def __init__(self, doc_ids: Sequence[str], texts: Sequence[str],
                  k1: float = 0.9, b: float = 0.4, cache_dir: Optional[str] = None,
-                 name: str = "", official_query_weighting: bool = True):
+                 name: str = "", official_query_weighting: bool = True, analyzer: str = "a1"):
         """official_query_weighting: the official baseline (gensim
         LuceneBM25Model) also passes the *query* bag-of-words through the BM25
         transform, so each query term is weighted by idf * qtf/(qtf + k1*(1-b+b*|q|/avgdl)).
-        True reproduces that; False gives textbook BM25 (raw query tf)."""
+        True reproduces that; False gives textbook BM25 (raw query tf).
+        analyzer: key of text_utils.ANALYZERS ("a1" or "a2")."""
         self.doc_ids = list(doc_ids)
         self.official_qw = official_query_weighting
+        self.analyzer_name = analyzer
+        self.analyze = ANALYZERS[analyzer]
         self.k1, self.b = k1, b
-        tf, vocab = self._load_or_build(texts, cache_dir, name)
+        tf, vocab = self._load_or_build(texts, cache_dir, name, analyzer)
         self.vocab = vocab
         self.tf = tf  # csr, docs x terms, raw counts
         N = tf.shape[0]
@@ -50,20 +63,24 @@ class BM25Index:
         df = np.bincount(tf.indices, minlength=tf.shape[1]).astype(np.float32)
         self.df = df
         self.idf = np.log(1.0 + (N - df + 0.5) / (df + 0.5)).astype(np.float32)
-        # term weight w(t,d) = idf(t) * tf / (tf + k1 * (1 - b + b * dl/avgdl))
+        # w(t,d) = tf*(k1+1) / (tf + k1*(1 - b + b*dl/avgdl)) * idf(t), evaluated in float32 in
+        # exactly this order so A2 pilot features are bit-identical. The (k1+1) factor is a
+        # constant scale and does not change any ranking.
         tf_coo = tf.tocoo()
-        norm = k1 * (1 - b + b * dl[tf_coo.row] / avgdl)
         data = tf_coo.data.astype(np.float32)
-        w = self.idf[tf_coo.col] * data / (data + norm)
+        denom = data + k1 * (1 - b + b * dl[tf_coo.row] / avgdl)
+        w = data * (k1 + 1) / denom * self.idf[tf_coo.col]
         self.W = sp.csc_matrix((w, (tf_coo.row, tf_coo.col)), shape=tf.shape,
                                dtype=np.float32)
 
     @staticmethod
-    def _load_or_build(texts, cache_dir, name):
+    def _load_or_build(texts, cache_dir, name, analyzer="a1"):
+        analyze_fn = ANALYZERS[analyzer]
         path = None
         if cache_dir and name:
             os.makedirs(cache_dir, exist_ok=True)
-            path = os.path.join(cache_dir, f"bm25tf_{name}")
+            # a1 keeps the Assignment 1 cache name so existing volume caches stay valid
+            path = os.path.join(cache_dir, f"bm25tf_{name}" + ("" if analyzer == "a1" else f"_{analyzer}"))
             if os.path.exists(path + ".npz") and os.path.exists(path + ".vocab"):
                 tf = sp.load_npz(path + ".npz").tocsr()
                 with open(path + ".vocab", encoding="utf-8") as f:
@@ -73,7 +90,7 @@ class BM25Index:
         indptr, indices, data = [0], [], []
         for t in texts:
             counts: Dict[int, int] = {}
-            for tok in analyze(t):
+            for tok in analyze_fn(t):
                 j = vocab.setdefault(tok, len(vocab))
                 counts[j] = counts.get(j, 0) + 1
             indices.extend(counts.keys())
@@ -92,7 +109,7 @@ class BM25Index:
 
     def query_vec(self, text: str):
         vals = {}
-        toks = analyze(text)
+        toks = self.analyze(text)
         for tok in toks:
             j = self.vocab.get(tok)
             if j is not None:

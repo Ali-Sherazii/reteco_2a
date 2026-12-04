@@ -1,0 +1,18 @@
+{
+  "data": "data/track2_recor/drones",
+  "output": "outputs/pilot",
+  "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+  "split_seed": 42,
+  "validation_fraction": 0.2,
+  "seeds": [
+    13,
+    42,
+    2026
+  ],
+  "candidate_k": 100,
+  "hard_negatives": 20,
+  "random_negatives": 20,
+  "l2": 0.01,
+  "max_iterations": 200,
+  "bootstrap_samples": 2000
+}

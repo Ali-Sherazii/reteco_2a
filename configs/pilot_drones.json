@@ -1,0 +1,28 @@
+{
+  "description": "Assignment 2 pilot: Drones training conversations only, fixed 20% conversation holdout. Must reproduce A2 Table 6.",
+  "data_root": "work/reteco_data",
+  "domain": "drones",
+  "split": "train",
+  "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+  "bm25": "a2",
+  "split_seed": 42,
+  "validation_fraction": 0.2,
+  "seeds": [13, 42, 2026],
+  "candidate_k": 100,
+  "hard_negatives": 20,
+  "random_negatives": 20,
+  "l2": 0.01,
+  "max_iterations": 200,
+  "bootstrap_samples": 2000,
+  "out_results": "results/pilot",
+  "out_runs": "runs/pilot",
+  "out_checkpoints": "checkpoints/pilot",
+  "systems": {
+    "classical_lr":  {"kind": "pointwise", "features": "base"},
+    "pairwise_base": {"kind": "pairwise",  "features": "base"},
+    "no_prior":      {"kind": "pairwise",  "features": ["base", "drift_match"]},
+    "no_drift":      {"kind": "pairwise",  "features": ["base", "prior"]},
+    "pointwise_all": {"kind": "pointwise", "features": "all"},
+    "proposed":      {"kind": "pairwise",  "features": "all"}
+  }
+}

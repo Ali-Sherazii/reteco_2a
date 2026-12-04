@@ -1,0 +1,46 @@
+{
+  "split": "train",
+  "domains": [
+    "drones"
+  ],
+  "configs": {
+    "a1": {
+      "analyzer": "a1",
+      "official_query_weighting": true,
+      "history_sep": "\n\nConversation History:\n"
+    },
+    "a2": {
+      "analyzer": "a2",
+      "official_query_weighting": false,
+      "history_sep": " "
+    }
+  },
+  "macro_ndcg10": {
+    "a1": {
+      "S1_current": 0.14271918943884732,
+      "S2_history": 0.3335114562179512,
+      "S3_prev_questions": 0.174084949463074
+    },
+    "a2": {
+      "S1_current": 0.13204972948256724,
+      "S2_history": 0.2606361682361647,
+      "S3_prev_questions": 0.13535317689412335
+    }
+  },
+  "per_domain": {
+    "drones": {
+      "a1": {
+        "S1_current": 0.14271918943884732,
+        "S2_history": 0.3335114562179512,
+        "S3_prev_questions": 0.174084949463074,
+        "turns": 104
+      },
+      "a2": {
+        "S1_current": 0.13204972948256724,
+        "S2_history": 0.2606361682361647,
+        "S3_prev_questions": 0.13535317689412335,
+        "turns": 104
+      }
+    }
+  }
+}

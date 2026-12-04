@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "ndcg_hand_case": true,
+    "recall_ignores_repeats": true,
+    "groups_disjoint": true,
+    "all_heads_converged": true,
+    "pytrec_eval_agreement": true,
+    "checkpoint_replay_all": true,
+    "first_turn_prior_zero_novelty_one": true,
+    "fixed_seed_refit_identical": true
+  },
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checkpoints_replayed": 18,
+  "first_turns_checked": 6,
+  "metric_agreement_max_abs_diff": 0.0
+}

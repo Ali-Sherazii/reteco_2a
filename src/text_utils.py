@@ -70,6 +70,31 @@ def analyze(text: str) -> List[str]:
     return [stem(t) for t in raw_tokens(text) if t not in STOPWORDS and len(t) > 1]
 
 
+# Assignment 2 analyser: Lucene's 33-word English stop list only, plain [a-z0-9]+ tokens,
+# single letters dropped but single digits kept. Drift-PR features and the A2 pilot use it.
+LUCENE_STOP = frozenset(
+    "a an and are as at be but by for if in into is it no not of on or such "
+    "that the their then there these they this to was will with".split())
+_TOKEN_RE_A2 = re.compile(r"[a-z0-9]+")
+
+
+def raw_tokens_a2(text: str) -> List[str]:
+    return _TOKEN_RE_A2.findall((text or "").lower())
+
+
+def analyze_a2(text: str) -> List[str]:
+    return [stem(t) for t in raw_tokens_a2(text)
+            if t not in LUCENE_STOP and not (len(t) == 1 and not t.isdigit())]
+
+
+ANALYZERS = {"a1": analyze, "a2": analyze_a2}
+
+# A2 pronoun/demonstrative cue (a noisy word list, not a coreference detector).
+PRONOUNS = frozenset(
+    "it its they them their theirs this that these those he him his she her hers "
+    "there here such".split())
+
+
 def content_set(text: str) -> Set[str]:
     return set(analyze(text))
 
