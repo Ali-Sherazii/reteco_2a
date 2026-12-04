@@ -1,0 +1,96 @@
+[
+  {
+    "name": "S1_bm25_current",
+    "scored_at": "2026-12-04T15:17:05",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {}
+  },
+  {
+    "name": "S2_bm25_history",
+    "scored_at": "2026-12-04T15:17:16",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {}
+  },
+  {
+    "name": "S3_bm25_prev_questions",
+    "scored_at": "2026-12-04T15:17:26",
+    "seeds": [
+      0
+    ],
+    "checkpoint_sha256": {}
+  },
+  {
+    "name": "S4_classical_lr",
+    "scored_at": "2026-12-04T15:17:40",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "d80a0c18440bb2f0f8c4d6c473619c00860b1353d61b980302ca65556b987bf0",
+      "42": "d51e3a2b72739309fbddeac7cafc0b43ec0ebdaff79e1c94689ecdf8493591b6",
+      "2026": "65f728d2debf5d3095482fc90174511db439f5a536a5b19b5ba54aafed0f4670"
+    }
+  },
+  {
+    "name": "S4b_classical_lr_hist100",
+    "scored_at": "2026-12-04T15:17:54",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "e4631ebedf6c56a25b0df30e2631218b59bd61f447d384ad68c0dcaaef56345d",
+      "42": "6b4f2ece9e153250f43a94b25ea2f3b6f7d702af89c3755f5d375162203c9148",
+      "2026": "ecfb0b27e720bd055a0271f9e6b5839c86b54e7855bc9aca2a1b95238e96afb0"
+    }
+  },
+  {
+    "name": "S5_pairwise_base",
+    "scored_at": "2026-12-04T15:18:08",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "ef4d8ebda2fb2abe8008bb5d7544eeba186ad8b7576ae92e2d174f3986530200",
+      "42": "b09f3e0ee4e4a72080cf8aaace2a7d81818077751b13b44203186548fe8666ff",
+      "2026": "ee422a66dfe6423636580cdf50e347f7cb4f6d64de435b9d8f5b8501953ef17b"
+    }
+  },
+  {
+    "name": "S6_pointwise_all",
+    "scored_at": "2026-12-04T15:18:22",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "648cf80c4fcd2787b4d0bb48ca02a648daf4a9ec28214f3ac1f18d47c5d06296",
+      "42": "4fe309eed1fabb0f6a581740148a034890a5c25ffab3b3d1cba60bbb7a11ff6a",
+      "2026": "3e2f8f6d92f21c669b2c1c79bb0dc2f0491a400906db782c753f62b7dde5b6eb"
+    }
+  },
+  {
+    "name": "S7_drift_pr",
+    "scored_at": "2026-12-04T15:18:38",
+    "seeds": [
+      13,
+      42,
+      2026
+    ],
+    "checkpoint_sha256": {
+      "13": "55a614ace2328f34eceb03c250abd7f00d83c551b68324ae6051f9086ebf9a90",
+      "42": "47cf1a9b92491168dbc772fa837639407a2f320e14bcc6da308eb3a8ce2ef715",
+      "2026": "f1d19ffa15bc50aaefa4ca05f99d7250ba8d9cb74c9a73b4723e08d7affd452c"
+    }
+  }
+]

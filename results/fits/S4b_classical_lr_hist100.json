@@ -1,0 +1,33 @@
+{
+  "name": "S4b_classical_lr_hist100",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 24,
+      "training_seconds": 3.5619484999915585,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 194200,
+      "objective_final": 0.41528702591446276
+    },
+    "42": {
+      "converged": true,
+      "iterations": 28,
+      "training_seconds": 5.770887599908747,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 194200,
+      "objective_final": 0.4152870235808417
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 25,
+      "training_seconds": 3.679997600032948,
+      "eligible_queries": 1942,
+      "excluded_queries": 171,
+      "training_instances": 194200,
+      "objective_final": 0.4152870254551355
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "S4_classical_lr",
+  "lambda": 0.01,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 23,
+      "training_seconds": 5.287190999952145,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.38366510363263934
+    },
+    "42": {
+      "converged": true,
+      "iterations": 23,
+      "training_seconds": 6.330575300031342,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.38366510403370885
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 23,
+      "training_seconds": 5.392287200083956,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.3836651033110094
+    }
+  }
+}

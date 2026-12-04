@@ -1,0 +1,33 @@
+{
+  "name": "S6_pointwise_all",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 35,
+      "training_seconds": 5.692766699939966,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.37664032470196723
+    },
+    "42": {
+      "converged": true,
+      "iterations": 37,
+      "training_seconds": 6.198475200100802,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.3766403230900053
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 38,
+      "training_seconds": 7.247859700000845,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 314054,
+      "objective_final": 0.3766403243374308
+    }
+  }
+}

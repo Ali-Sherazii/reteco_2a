@@ -1,0 +1,33 @@
+{
+  "name": "S5_pairwise_base",
+  "lambda": 0.001,
+  "seeds": {
+    "13": {
+      "converged": true,
+      "iterations": 38,
+      "training_seconds": 4.48728089989163,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39528850767899265
+    },
+    "42": {
+      "converged": true,
+      "iterations": 43,
+      "training_seconds": 4.992070900043473,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39547886965990475
+    },
+    "2026": {
+      "converged": true,
+      "iterations": 43,
+      "training_seconds": 5.5001989000011235,
+      "eligible_queries": 1958,
+      "excluded_queries": 155,
+      "training_instances": 147200,
+      "objective_final": 0.39509578058237815
+    }
+  }
+}

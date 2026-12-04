@@ -13,11 +13,12 @@ regex==2026.11.9
 click==8.5.1
 tqdm==4.70.1
 pytest==9.2.0
-huggingface_hub==1.3.4
-# GPU stack (S8-S11). Assignment 1 ran sentence-transformers 6.1 with PyTorch 2.14; the
-# exact versions are pinned at Checkpoint 1, before any GPU run.
-sentence-transformers>=3.0
-torch>=2.1
-
-# psutil: peak-memory measurements on Windows
 psutil==7.2.2
+huggingface_hub==2.5.0
+# GPU stack (S8-S11): the versions the Modal image resolved for the CPU smoke test of the GPU
+# pipeline (Phase 1), pinned at Checkpoint 1 before any GPU run.
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+tokenizers==0.23.3
+safetensors==0.8.0
