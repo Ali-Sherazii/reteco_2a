@@ -1,0 +1,16 @@
+{
+  "description": "S11: E5-small-v2 fine-tuned with InfoNCE (A2 Table 8 step 4). Epoch count chosen on training fold 0, then retrained on all training conversations.",
+  "extends": "configs/dense.json",
+  "lr": 2e-5,
+  "batch_size": 16,
+  "max_epochs": 3,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "ft_seed": 42,
+  "scale": 20.0,
+  "hard_negatives_from": {"S2_bm25_history": 10, "S8_e5_history": 10},
+  "frozen_tag": "e5_frozen",
+  "inner_validation_fold": 0,
+  "epoch_tie_decimals": 4,
+  "model_out": "work/models/e5_ft"
+}

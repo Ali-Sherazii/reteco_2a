@@ -33,16 +33,45 @@ team has agreed to them; open questions are listed separately at the end.
 - **Effect:** none observed. On the pilot, all 15 features are bit-identical to A2's code on the
   same machine.
 
-## Open questions (awaiting team decision)
+## Agreed entries (Phase 1)
 
-### Q1. Which BM25 configuration do the A3 systems use?
+### D3. BM25 configuration chosen on training turns: `a1` instead of the A2 protocol's `a2`
 
-The A2 protocol specifies the `a2` configuration (raw query term frequency). On Drones training
-turns, it is clearly weaker than A1's configuration for history queries
-(`results/bm25_config_train_drones.json`; train split only, no dev data read). Proposal: before
-any other Phase 1 run, score both configurations on the training turns of all 11 domains. Use
-the one with the higher training domain-macro nDCG@10 for BM25 + history (S2) everywhere: S1 to
-S3, the candidate union, the 15 features and the prior. If agreed, this becomes deviation D3.
+- **A2 said:** raw query term frequency and A2's analyser (A2 §1.2), that is, configuration `a2`.
+- **Done:** a rule agreed with the team before any Phase 1 run: score both configurations on the
+  training turns of all 11 domains and keep the one with the higher training domain-macro nDCG@10
+  for BM25 + history. `a1` won: 0.4635 against 0.4152, higher in all 11 domains and for all three
+  query types (`results/bm25_config_train.json`). `a1` is now used for S1 to S3, the candidate
+  union, the 15 features, the novelty and the prior (`configs/main.json`). No dev turn was scored
+  for the choice; `a2` was never run on dev.
+- **Why:** a first stage that is weaker than Assignment 1's BM25 would make the main baseline (S2)
+  and Drift-PR's candidates both worse than necessary, and P1 would then compare against a weak
+  baseline.
+- **Effect:** S1 to S3 now match A1's systems (A1's dev numbers reproduce exactly through this
+  code, `results/a1_reproduction/bm25_check.json`). The Drones pilot numbers (configuration `a2`)
+  are not comparable with the A3 numbers. Feature term sets now use A1's analyser. That analyser
+  keeps possessives attached ("drone's" becomes "drone'"), so a few query-passage term matches are
+  lost; this is the same behaviour as A1's BM25.
+
+## Decisions on details the A2 protocol left open
+
+- **Tie-breaking.** As A2 specifies, exact score ties keep corpus row order, and runs are written
+  with strictly decreasing scores. A1's evaluation broke ties by document ID instead, the
+  trec_eval convention. The two differ only where scores tie exactly; that is common in the BRIGHT
+  domains, which repeat passage texts. On training turns, S2 per domain equals A1's archived values
+  to four decimals in all five StackExchange domains and in economics, psychology and sustainable
+  living. It differs in the third or fourth decimal in biology, earth science and robotics
+  (`results/bm25_config_train.json` against the A1 archive).
+- **Lambda search seed and ties.** The fold fits for the lambda search use seed 42. Fold means
+  that are equal at 4 decimals count as a tie and go to the larger lambda (`configs/main.json`).
+- **Folds.** Each domain uses a fresh `numpy.random.default_rng(42)`, so a domain's folds do not
+  depend on which other domains are loaded (`splits/folds.json`, `src/folds.py`).
+- **S3 query.** The current question followed by every earlier user question of the conversation
+  (A1's `bm25_prevq`). This differs from the `bm25_prevq_norm` feature, which uses only the two
+  most recent earlier questions and no current question (A2 Table 1).
+- **Missing gold identifiers.** The official qrels contain no missing IDs. The benchmark JSON names
+  3 distinct passages absent from the corpus, in 7 (turn, ID) occurrences: A1's "seven". Gold is
+  read from the qrels, so nothing changes (`results/data_audit.json`).
 
 ## Notes that are not deviations
 

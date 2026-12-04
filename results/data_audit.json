@@ -1,0 +1,685 @@
+{
+  "definition_duplicate": "passage whose lower-cased, whitespace-normalised text repeats an earlier passage",
+  "history_words_per_512_tokens": 380,
+  "totals": {
+    "train_conversations": 496,
+    "train_turns": 2113,
+    "train_scored_turns": 2113,
+    "train_turns_without_remaining_gold": 0,
+    "train_empty_questions": 0,
+    "train_missing_gold_ids_in_qrels": 0,
+    "train_missing_gold_ids_in_benchmark": 2,
+    "train_missing_gold_occurrences_in_benchmark": 4,
+    "dev_conversations": 211,
+    "dev_turns": 858,
+    "dev_scored_turns": 858,
+    "dev_turns_without_remaining_gold": 0,
+    "dev_empty_questions": 0,
+    "dev_missing_gold_ids_in_qrels": 0,
+    "dev_missing_gold_ids_in_benchmark": 1,
+    "dev_missing_gold_occurrences_in_benchmark": 3,
+    "passages": 507141,
+    "duplicate_texts": 63421,
+    "gold_in_both_train_and_dev": 1
+  },
+  "duplicate_share_total": 0.125055950909116,
+  "history_words_by_depth": {
+    "train": {
+      "2": {
+        "n": 496,
+        "median": 90.0,
+        "p90": 108.5,
+        "share_over_512_tokens": 0.0
+      },
+      "3": {
+        "n": 496,
+        "median": 176.0,
+        "p90": 208.0,
+        "share_over_512_tokens": 0.0
+      },
+      "4": {
+        "n": 290,
+        "median": 267.0,
+        "p90": 309.0,
+        "share_over_512_tokens": 0.0
+      },
+      "5+": {
+        "n": 335,
+        "median": 357.0,
+        "p90": 472.80000000000007,
+        "share_over_512_tokens": 0.3641791044776119
+      }
+    },
+    "dev": {
+      "2": {
+        "n": 211,
+        "median": 88.0,
+        "p90": 111.0,
+        "share_over_512_tokens": 0.0
+      },
+      "3": {
+        "n": 211,
+        "median": 175.0,
+        "p90": 210.0,
+        "share_over_512_tokens": 0.0
+      },
+      "4": {
+        "n": 121,
+        "median": 265.0,
+        "p90": 306.0,
+        "share_over_512_tokens": 0.0
+      },
+      "5+": {
+        "n": 104,
+        "median": 364.0,
+        "p90": 461.8,
+        "share_over_512_tokens": 0.36538461538461536
+      }
+    }
+  },
+  "consecutive_gold_jaccard_all": {
+    "train": {
+      "pairs": 1617,
+      "mean": 0.5734033960610955,
+      "identical_share": 0.396413110698825,
+      "disjoint_share": 0.19851576994434136
+    },
+    "dev": {
+      "pairs": 647,
+      "mean": 0.5832806425928528,
+      "identical_share": 0.41112828438948995,
+      "disjoint_share": 0.19319938176197837
+    }
+  },
+  "domains": {
+    "biology": {
+      "source": "BRIGHT",
+      "passages": 57359,
+      "duplicate_texts": 8036,
+      "duplicate_share": 0.1401000714796283,
+      "empty_passages": 0,
+      "passage_words_median": 40.0,
+      "splits": {
+        "train": {
+          "conversations": 59,
+          "turns": 247,
+          "scored_turns": 247,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.4898785425101215,
+          "distinct_gold_passages": 154,
+          "gold_passages_with_duplicate_text": 18,
+          "scored_turns_with_a_duplicated_gold": 23,
+          "consecutive_gold_jaccard": {
+            "pairs": 188,
+            "mean": 0.6154255319148937,
+            "identical_share": 0.4521276595744681,
+            "disjoint_share": 0.18617021276595744
+          }
+        },
+        "dev": {
+          "conversations": 26,
+          "turns": 115,
+          "scored_turns": 115,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.7043478260869565,
+          "distinct_gold_passages": 78,
+          "gold_passages_with_duplicate_text": 3,
+          "scored_turns_with_a_duplicated_gold": 6,
+          "consecutive_gold_jaccard": {
+            "pairs": 89,
+            "mean": 0.6436730872124131,
+            "identical_share": 0.449438202247191,
+            "disjoint_share": 0.11235955056179775
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "drones": {
+      "source": "StackExchange",
+      "passages": 16381,
+      "duplicate_texts": 0,
+      "duplicate_share": 0.0,
+      "empty_passages": 0,
+      "passage_words_median": 84.0,
+      "splits": {
+        "train": {
+          "conversations": 26,
+          "turns": 104,
+          "scored_turns": 104,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [
+            "drones_ex_2913_doc_3"
+          ],
+          "missing_gold_occurrences_in_benchmark": 1,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.1826923076923075,
+          "distinct_gold_passages": 98,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 78,
+            "mean": 0.39978632478632475,
+            "identical_share": 0.15384615384615385,
+            "disjoint_share": 0.3717948717948718
+          }
+        },
+        "dev": {
+          "conversations": 11,
+          "turns": 38,
+          "scored_turns": 38,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.8157894736842106,
+          "distinct_gold_passages": 48,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 27,
+            "mean": 0.5340388007054674,
+            "identical_share": 0.2222222222222222,
+            "disjoint_share": 0.1111111111111111
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "earth_science": {
+      "source": "BRIGHT",
+      "passages": 121249,
+      "duplicate_texts": 3738,
+      "duplicate_share": 0.03082912024016693,
+      "empty_passages": 0,
+      "passage_words_median": 15.0,
+      "splits": {
+        "train": {
+          "conversations": 69,
+          "turns": 321,
+          "scored_turns": 321,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.6697819314641744,
+          "distinct_gold_passages": 187,
+          "gold_passages_with_duplicate_text": 2,
+          "scored_turns_with_a_duplicated_gold": 5,
+          "consecutive_gold_jaccard": {
+            "pairs": 252,
+            "mean": 0.6655234315948602,
+            "identical_share": 0.5396825396825397,
+            "disjoint_share": 0.17857142857142858
+          }
+        },
+        "dev": {
+          "conversations": 29,
+          "turns": 133,
+          "scored_turns": 133,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.3609022556390977,
+          "distinct_gold_passages": 66,
+          "gold_passages_with_duplicate_text": 2,
+          "scored_turns_with_a_duplicated_gold": 6,
+          "consecutive_gold_jaccard": {
+            "pairs": 104,
+            "mean": 0.7423076923076923,
+            "identical_share": 0.6346153846153846,
+            "disjoint_share": 0.1346153846153846
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "economics": {
+      "source": "BRIGHT",
+      "passages": 50220,
+      "duplicate_texts": 9773,
+      "duplicate_share": 0.1946037435284747,
+      "empty_passages": 0,
+      "passage_words_median": 12.0,
+      "splits": {
+        "train": {
+          "conversations": 52,
+          "turns": 196,
+          "scored_turns": 196,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.5306122448979593,
+          "distinct_gold_passages": 250,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 144,
+            "mean": 0.6067054280595947,
+            "identical_share": 0.4791666666666667,
+            "disjoint_share": 0.1736111111111111
+          }
+        },
+        "dev": {
+          "conversations": 22,
+          "turns": 92,
+          "scored_turns": 92,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.7282608695652173,
+          "distinct_gold_passages": 70,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 70,
+            "mean": 0.6023809523809525,
+            "identical_share": 0.42857142857142855,
+            "disjoint_share": 0.21428571428571427
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "hardware": {
+      "source": "StackExchange",
+      "passages": 26308,
+      "duplicate_texts": 0,
+      "duplicate_share": 0.0,
+      "empty_passages": 0,
+      "passage_words_median": 74.0,
+      "splits": {
+        "train": {
+          "conversations": 32,
+          "turns": 130,
+          "scored_turns": 130,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.1615384615384614,
+          "distinct_gold_passages": 129,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 98,
+            "mean": 0.4102040816326531,
+            "identical_share": 0.1836734693877551,
+            "disjoint_share": 0.32653061224489793
+          }
+        },
+        "dev": {
+          "conversations": 14,
+          "turns": 58,
+          "scored_turns": 58,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.9655172413793103,
+          "distinct_gold_passages": 52,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 44,
+            "mean": 0.41666666666666663,
+            "identical_share": 0.20454545454545456,
+            "disjoint_share": 0.3181818181818182
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "law": {
+      "source": "StackExchange",
+      "passages": 20027,
+      "duplicate_texts": 0,
+      "duplicate_share": 0.0,
+      "empty_passages": 0,
+      "passage_words_median": 123.0,
+      "splits": {
+        "train": {
+          "conversations": 35,
+          "turns": 164,
+          "scored_turns": 164,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.6890243902439024,
+          "distinct_gold_passages": 152,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 129,
+            "mean": 0.5094868955334071,
+            "identical_share": 0.23255813953488372,
+            "disjoint_share": 0.16279069767441862
+          }
+        },
+        "dev": {
+          "conversations": 15,
+          "turns": 66,
+          "scored_turns": 66,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.196969696969697,
+          "distinct_gold_passages": 61,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 51,
+            "mean": 0.4549019607843137,
+            "identical_share": 0.23529411764705882,
+            "disjoint_share": 0.3137254901960784
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "medicalsciences": {
+      "source": "StackExchange",
+      "passages": 23297,
+      "duplicate_texts": 0,
+      "duplicate_share": 0.0,
+      "empty_passages": 0,
+      "passage_words_median": 125.0,
+      "splits": {
+        "train": {
+          "conversations": 31,
+          "turns": 139,
+          "scored_turns": 139,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [
+            "medicalsciences_ex_34468_doc_2"
+          ],
+          "missing_gold_occurrences_in_benchmark": 3,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.194244604316547,
+          "distinct_gold_passages": 121,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 108,
+            "mean": 0.46558641975308646,
+            "identical_share": 0.21296296296296297,
+            "disjoint_share": 0.24074074074074073
+          }
+        },
+        "dev": {
+          "conversations": 13,
+          "turns": 44,
+          "scored_turns": 44,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.2954545454545454,
+          "distinct_gold_passages": 49,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 31,
+            "mean": 0.3446236559139785,
+            "identical_share": 0.0967741935483871,
+            "disjoint_share": 0.25806451612903225
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "politics": {
+      "source": "StackExchange",
+      "passages": 16712,
+      "duplicate_texts": 0,
+      "duplicate_share": 0.0,
+      "empty_passages": 0,
+      "passage_words_median": 142.0,
+      "splits": {
+        "train": {
+          "conversations": 30,
+          "turns": 159,
+          "scored_turns": 159,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.4213836477987423,
+          "distinct_gold_passages": 128,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 129,
+            "mean": 0.4693798449612403,
+            "identical_share": 0.1937984496124031,
+            "disjoint_share": 0.16279069767441862
+          }
+        },
+        "dev": {
+          "conversations": 13,
+          "turns": 54,
+          "scored_turns": 54,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [
+            "politics_ex_88512_doc_3"
+          ],
+          "missing_gold_occurrences_in_benchmark": 3,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.6296296296296298,
+          "distinct_gold_passages": 63,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 41,
+            "mean": 0.45691056910569106,
+            "identical_share": 0.17073170731707318,
+            "disjoint_share": 0.12195121951219512
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "psychology": {
+      "source": "BRIGHT",
+      "passages": 52835,
+      "duplicate_texts": 9239,
+      "duplicate_share": 0.17486514620989874,
+      "empty_passages": 0,
+      "passage_words_median": 12.0,
+      "splits": {
+        "train": {
+          "conversations": 59,
+          "turns": 234,
+          "scored_turns": 234,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.2564102564102564,
+          "distinct_gold_passages": 226,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 175,
+            "mean": 0.586897570683285,
+            "identical_share": 0.42857142857142855,
+            "disjoint_share": 0.18285714285714286
+          }
+        },
+        "dev": {
+          "conversations": 25,
+          "turns": 99,
+          "scored_turns": 99,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.9292929292929293,
+          "distinct_gold_passages": 85,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 74,
+            "mean": 0.7377252252252252,
+            "identical_share": 0.6351351351351351,
+            "disjoint_share": 0.10810810810810811
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 1
+    },
+    "robotics": {
+      "source": "BRIGHT",
+      "passages": 61961,
+      "duplicate_texts": 21618,
+      "duplicate_share": 0.34889688675134356,
+      "empty_passages": 0,
+      "passage_words_median": 8.0,
+      "splits": {
+        "train": {
+          "conversations": 48,
+          "turns": 184,
+          "scored_turns": 184,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.684782608695652,
+          "distinct_gold_passages": 130,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 136,
+            "mean": 0.7554330065359478,
+            "identical_share": 0.6397058823529411,
+            "disjoint_share": 0.08088235294117647
+          }
+        },
+        "dev": {
+          "conversations": 20,
+          "turns": 75,
+          "scored_turns": 75,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.96,
+          "distinct_gold_passages": 69,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 55,
+            "mean": 0.6257575757575758,
+            "identical_share": 0.4909090909090909,
+            "disjoint_share": 0.18181818181818182
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    },
+    "sustainable_living": {
+      "source": "BRIGHT",
+      "passages": 60792,
+      "duplicate_texts": 11017,
+      "duplicate_share": 0.18122450322410844,
+      "empty_passages": 0,
+      "passage_words_median": 11.0,
+      "splits": {
+        "train": {
+          "conversations": 55,
+          "turns": 235,
+          "scored_turns": 235,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 1.7829787234042553,
+          "distinct_gold_passages": 192,
+          "gold_passages_with_duplicate_text": 5,
+          "scored_turns_with_a_duplicated_gold": 2,
+          "consecutive_gold_jaccard": {
+            "pairs": 180,
+            "mean": 0.5723853615520282,
+            "identical_share": 0.45,
+            "disjoint_share": 0.24444444444444444
+          }
+        },
+        "dev": {
+          "conversations": 23,
+          "turns": 84,
+          "scored_turns": 84,
+          "turns_without_remaining_gold": 0,
+          "empty_questions": 0,
+          "missing_gold_ids_in_qrels": [],
+          "missing_gold_ids_in_benchmark": [],
+          "missing_gold_occurrences_in_benchmark": 0,
+          "turns_where_qrels_differ_from_benchmark_gold_after_corpus_filter": 0,
+          "gold_per_scored_turn_mean": 2.1666666666666665,
+          "distinct_gold_passages": 99,
+          "gold_passages_with_duplicate_text": 0,
+          "scored_turns_with_a_duplicated_gold": 0,
+          "consecutive_gold_jaccard": {
+            "pairs": 61,
+            "mean": 0.43199382584628493,
+            "identical_share": 0.3114754098360656,
+            "disjoint_share": 0.36065573770491804
+          }
+        }
+      },
+      "gold_in_both_train_and_dev": 0
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "split": "train",
+  "domains": [
+    "biology",
+    "drones",
+    "earth_science",
+    "economics",
+    "hardware",
+    "law",
+    "medicalsciences",
+    "politics",
+    "psychology",
+    "robotics",
+    "sustainable_living"
+  ],
+  "configs": {
+    "a1": {
+      "analyzer": "a1",
+      "official_query_weighting": true,
+      "history_sep": "\n\nConversation History:\n"
+    },
+    "a2": {
+      "analyzer": "a2",
+      "official_query_weighting": false,
+      "history_sep": " "
+    }
+  },
+  "macro_ndcg10": {
+    "a1": {
+      "S1_current": 0.18821218390733563,
+      "S2_history": 0.4635267452993469,
+      "S3_prev_questions": 0.31196770190538065
+    },
+    "a2": {
+      "S1_current": 0.17207639915123105,
+      "S2_history": 0.41516273111214086,
+      "S3_prev_questions": 0.2743961896540468
+    }
+  },
+  "per_domain": {
+    "biology": {
+      "a1": {
+        "S1_current": 0.21984941411162767,
+        "S2_history": 0.6272072483280428,
+        "S3_prev_questions": 0.39520897834103386,
+        "turns": 247
+      },
+      "a2": {
+        "S1_current": 0.20323042696452617,
+        "S2_history": 0.599925845321833,
+        "S3_prev_questions": 0.367337230540097,
+        "turns": 247
+      }
+    },
+    "drones": {
+      "a1": {
+        "S1_current": 0.14271918943884732,
+        "S2_history": 0.3335114562179512,
+        "S3_prev_questions": 0.174084949463074,
+        "turns": 104
+      },
+      "a2": {
+        "S1_current": 0.13204972948256724,
+        "S2_history": 0.2606361682361647,
+        "S3_prev_questions": 0.13535317689412335,
+        "turns": 104
+      }
+    },
+    "earth_science": {
+      "a1": {
+        "S1_current": 0.2789821683282728,
+        "S2_history": 0.6367937975386389,
+        "S3_prev_questions": 0.4892426190798083,
+        "turns": 321
+      },
+      "a2": {
+        "S1_current": 0.2538643481137966,
+        "S2_history": 0.6161136810375417,
+        "S3_prev_questions": 0.4738971240424461,
+        "turns": 321
+      }
+    },
+    "economics": {
+      "a1": {
+        "S1_current": 0.16221311385305087,
+        "S2_history": 0.485746637972546,
+        "S3_prev_questions": 0.28603594674734667,
+        "turns": 196
+      },
+      "a2": {
+        "S1_current": 0.1499806321287688,
+        "S2_history": 0.4318411666787569,
+        "S3_prev_questions": 0.2572388883039743,
+        "turns": 196
+      }
+    },
+    "hardware": {
+      "a1": {
+        "S1_current": 0.14232647803880083,
+        "S2_history": 0.30099906310844016,
+        "S3_prev_questions": 0.1702994007841889,
+        "turns": 130
+      },
+      "a2": {
+        "S1_current": 0.11292709012167595,
+        "S2_history": 0.2357632566610949,
+        "S3_prev_questions": 0.1389951534255137,
+        "turns": 130
+      }
+    },
+    "law": {
+      "a1": {
+        "S1_current": 0.1050006942389431,
+        "S2_history": 0.27995675130597203,
+        "S3_prev_questions": 0.15542802020367757,
+        "turns": 164
+      },
+      "a2": {
+        "S1_current": 0.10260431762846928,
+        "S2_history": 0.2600908832129948,
+        "S3_prev_questions": 0.15124616003881272,
+        "turns": 164
+      }
+    },
+    "medicalsciences": {
+      "a1": {
+        "S1_current": 0.12741661152379832,
+        "S2_history": 0.24295185797193591,
+        "S3_prev_questions": 0.17088445661387228,
+        "turns": 139
+      },
+      "a2": {
+        "S1_current": 0.10937826810912858,
+        "S2_history": 0.20239544918264882,
+        "S3_prev_questions": 0.12687363792190734,
+        "turns": 139
+      }
+    },
+    "politics": {
+      "a1": {
+        "S1_current": 0.1611862173110609,
+        "S2_history": 0.4351299449808905,
+        "S3_prev_questions": 0.3358505010118851,
+        "turns": 159
+      },
+      "a2": {
+        "S1_current": 0.16358644129826505,
+        "S2_history": 0.40357963099122174,
+        "S3_prev_questions": 0.2758684403655169,
+        "turns": 159
+      }
+    },
+    "psychology": {
+      "a1": {
+        "S1_current": 0.22956837574005692,
+        "S2_history": 0.576858222433391,
+        "S3_prev_questions": 0.40013950901143197,
+        "turns": 234
+      },
+      "a2": {
+        "S1_current": 0.19376309461737903,
+        "S2_history": 0.45526967834011756,
+        "S3_prev_questions": 0.2688181578714571,
+        "turns": 234
+      }
+    },
+    "robotics": {
+      "a1": {
+        "S1_current": 0.2274252335106827,
+        "S2_history": 0.5898962493248019,
+        "S3_prev_questions": 0.4035176335824817,
+        "turns": 184
+      },
+      "a2": {
+        "S1_current": 0.20951549392691238,
+        "S2_history": 0.5363930264091105,
+        "S3_prev_questions": 0.39284583455658856,
+        "turns": 184
+      }
+    },
+    "sustainable_living": {
+      "a1": {
+        "S1_current": 0.27364652688555047,
+        "S2_history": 0.5897429691102055,
+        "S3_prev_questions": 0.4509527061203868,
+        "turns": 235
+      },
+      "a2": {
+        "S1_current": 0.2619405482720522,
+        "S2_history": 0.5647812561620635,
+        "S3_prev_questions": 0.4298842822340776,
+        "turns": 235
+      }
+    }
+  }
+}

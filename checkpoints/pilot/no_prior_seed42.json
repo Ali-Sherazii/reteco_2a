@@ -83,6 +83,7 @@
   ],
   "seed": 42,
   "l2": 0.01,
+  "weighting": "balanced",
   "objective_initial": 0.6847211324531352,
   "objective_final": 0.29640182137838866,
   "converged": true,
@@ -91,5 +92,5 @@
   "training_instances": 6400,
   "eligible_queries": 79,
   "excluded_queries": 6,
-  "training_seconds": 0.2552839999552816
+  "training_seconds": 0.17152640002314
 }

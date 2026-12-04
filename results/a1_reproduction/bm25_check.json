@@ -1,7 +1,33 @@
 {
   "reproduced": true,
-  "criterion": "identical top-100 order for every topic and identical per-turn nDCG@10",
-  "note": "Below rank 100 a few documents whose A1 float32 scores differ by one unit in the last place swap order, because the merged index multiplies by (k1+1) in a different arithmetic order. No A3 system or metric reads below rank 100.",
+  "criterion": "identical per-turn nDCG@10 for every turn; any top-100 order difference must be a swap of non-gold documents within the same top-100 set whose A1 scores differ by at most 2.5e-07 (relative)",
+  "macro_ndcg10": {
+    "dev/bm25_cur": {
+      "new": 0.18578998293161494,
+      "a1": 0.18578998293161494
+    },
+    "dev/bm25_hist": {
+      "new": 0.4542760825094588,
+      "a1": 0.4542760825094588
+    },
+    "dev/bm25_prevq": {
+      "new": 0.3040397647019004,
+      "a1": 0.3040397647019004
+    },
+    "train/bm25_cur": {
+      "new": 0.1880949839976843,
+      "a1": 0.1880949839976843
+    },
+    "train/bm25_hist": {
+      "new": 0.4633997045635017,
+      "a1": 0.4633997045635017
+    },
+    "train/bm25_prevq": {
+      "new": 0.31179122678592824,
+      "a1": 0.31179122678592824
+    }
+  },
+  "note": "Documents whose A1 float32 scores differ by about one unit in the last place can swap order, because the merged index multiplies by (k1+1) in a different arithmetic order.",
   "bm25_config": {
     "analyzer": "a1",
     "official_query_weighting": true,
@@ -9,9 +35,94 @@
   },
   "a1_runs": "A1 results archive reteco_2a_results.zip, runs/t2",
   "checks": {
+    "biology/train/bm25_cur": {
+      "topics": 247,
+      "topics_same_top100_order": 247,
+      "top100_differences": [],
+      "topics_same_top1000_order": 135,
+      "shallowest_top1000_difference_rank": 249,
+      "score_ratio_min_max": [
+        1.899999576550695,
+        1.9000004084508706
+      ],
+      "ndcg10_new": 0.21906076346525702,
+      "ndcg10_a1": 0.21906076346525702,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "biology/train/bm25_hist": {
+      "topics": 247,
+      "topics_same_top100_order": 247,
+      "top100_differences": [],
+      "topics_same_top1000_order": 198,
+      "shallowest_top1000_difference_rank": 267,
+      "score_ratio_min_max": [
+        1.8999992226000166,
+        1.9000006162255654
+      ],
+      "ndcg10_new": 0.6297446732790728,
+      "ndcg10_a1": 0.6297446732790728,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "biology/train/bm25_prevq": {
+      "topics": 247,
+      "topics_same_top100_order": 247,
+      "top100_differences": [],
+      "topics_same_top1000_order": 194,
+      "shallowest_top1000_difference_rank": 267,
+      "score_ratio_min_max": [
+        1.8999993815108829,
+        1.9000004361916942
+      ],
+      "ndcg10_new": 0.3953249653031024,
+      "ndcg10_a1": 0.3953249653031024,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "biology/dev/bm25_cur": {
+      "topics": 115,
+      "topics_same_top100_order": 115,
+      "top100_differences": [],
+      "topics_same_top1000_order": 72,
+      "shallowest_top1000_difference_rank": 136,
+      "score_ratio_min_max": [
+        1.8999995663736227,
+        1.9000003642605277
+      ],
+      "ndcg10_new": 0.19838429220851572,
+      "ndcg10_a1": 0.19838429220851572,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "biology/dev/bm25_hist": {
+      "topics": 115,
+      "topics_same_top100_order": 115,
+      "top100_differences": [],
+      "topics_same_top1000_order": 94,
+      "shallowest_top1000_difference_rank": 313,
+      "score_ratio_min_max": [
+        1.89999903926918,
+        1.9000006548991344
+      ],
+      "ndcg10_new": 0.6135477067990666,
+      "ndcg10_a1": 0.6135477067990666,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "biology/dev/bm25_prevq": {
+      "topics": 115,
+      "topics_same_top100_order": 115,
+      "top100_differences": [],
+      "topics_same_top1000_order": 91,
+      "shallowest_top1000_difference_rank": 419,
+      "score_ratio_min_max": [
+        1.8999995663736227,
+        1.900000450356077
+      ],
+      "ndcg10_new": 0.3980844166218709,
+      "ndcg10_a1": 0.3980844166218709,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
     "drones/train/bm25_cur": {
       "topics": 104,
       "topics_same_top100_order": 104,
+      "top100_differences": [],
       "topics_same_top1000_order": 99,
       "shallowest_top1000_difference_rank": 634,
       "score_ratio_min_max": [
@@ -25,6 +136,7 @@
     "drones/train/bm25_hist": {
       "topics": 104,
       "topics_same_top100_order": 104,
+      "top100_differences": [],
       "topics_same_top1000_order": 96,
       "shallowest_top1000_difference_rank": 634,
       "score_ratio_min_max": [
@@ -38,6 +150,7 @@
     "drones/train/bm25_prevq": {
       "topics": 104,
       "topics_same_top100_order": 104,
+      "top100_differences": [],
       "topics_same_top1000_order": 95,
       "shallowest_top1000_difference_rank": 165,
       "score_ratio_min_max": [
@@ -51,6 +164,7 @@
     "drones/dev/bm25_cur": {
       "topics": 38,
       "topics_same_top100_order": 38,
+      "top100_differences": [],
       "topics_same_top1000_order": 37,
       "shallowest_top1000_difference_rank": 1000,
       "score_ratio_min_max": [
@@ -64,6 +178,7 @@
     "drones/dev/bm25_hist": {
       "topics": 38,
       "topics_same_top100_order": 38,
+      "top100_differences": [],
       "topics_same_top1000_order": 36,
       "shallowest_top1000_difference_rank": 736,
       "score_ratio_min_max": [
@@ -77,6 +192,7 @@
     "drones/dev/bm25_prevq": {
       "topics": 38,
       "topics_same_top100_order": 38,
+      "top100_differences": [],
       "topics_same_top1000_order": 37,
       "shallowest_top1000_difference_rank": 1000,
       "score_ratio_min_max": [
@@ -85,6 +201,914 @@
       ],
       "ndcg10_new": 0.25671761300915746,
       "ndcg10_a1": 0.25671761300915746,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/train/bm25_cur": {
+      "topics": 321,
+      "topics_same_top100_order": 321,
+      "top100_differences": [],
+      "topics_same_top1000_order": 158,
+      "shallowest_top1000_difference_rank": 207,
+      "score_ratio_min_max": [
+        1.8999995702475232,
+        1.9000004013014697
+      ],
+      "ndcg10_new": 0.27848161996847887,
+      "ndcg10_a1": 0.27848161996847887,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/train/bm25_hist": {
+      "topics": 321,
+      "topics_same_top100_order": 320,
+      "top100_differences": [
+        {
+          "topic": "76_turn_3",
+          "ranks": [
+            52,
+            53
+          ],
+          "max_relative_a1_score_gap": 0.0,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 273,
+      "shallowest_top1000_difference_rank": 52,
+      "score_ratio_min_max": [
+        1.8999989847480097,
+        1.9000012344075337
+      ],
+      "ndcg10_new": 0.6342820739886537,
+      "ndcg10_a1": 0.6342820739886537,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/train/bm25_prevq": {
+      "topics": 321,
+      "topics_same_top100_order": 321,
+      "top100_differences": [],
+      "topics_same_top1000_order": 259,
+      "shallowest_top1000_difference_rank": 166,
+      "score_ratio_min_max": [
+        1.8999994248825685,
+        1.9000005629968322
+      ],
+      "ndcg10_new": 0.4871854058037637,
+      "ndcg10_a1": 0.4871854058037637,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/dev/bm25_cur": {
+      "topics": 133,
+      "topics_same_top100_order": 133,
+      "top100_differences": [],
+      "topics_same_top1000_order": 73,
+      "shallowest_top1000_difference_rank": 977,
+      "score_ratio_min_max": [
+        1.8999995777851875,
+        1.900000336100739
+      ],
+      "ndcg10_new": 0.2353599074491345,
+      "ndcg10_a1": 0.2353599074491345,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/dev/bm25_hist": {
+      "topics": 133,
+      "topics_same_top100_order": 133,
+      "top100_differences": [],
+      "topics_same_top1000_order": 112,
+      "shallowest_top1000_difference_rank": 198,
+      "score_ratio_min_max": [
+        1.8999992803368708,
+        1.9000008444659502
+      ],
+      "ndcg10_new": 0.6304692969996116,
+      "ndcg10_a1": 0.6304692969996116,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "earth_science/dev/bm25_prevq": {
+      "topics": 133,
+      "topics_same_top100_order": 133,
+      "top100_differences": [],
+      "topics_same_top1000_order": 99,
+      "shallowest_top1000_difference_rank": 138,
+      "score_ratio_min_max": [
+        1.899999433929857,
+        1.9000004706297817
+      ],
+      "ndcg10_new": 0.46326827584290287,
+      "ndcg10_a1": 0.46326827584290287,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/train/bm25_cur": {
+      "topics": 196,
+      "topics_same_top100_order": 196,
+      "top100_differences": [],
+      "topics_same_top1000_order": 149,
+      "shallowest_top1000_difference_rank": 163,
+      "score_ratio_min_max": [
+        1.8999995247232255,
+        1.9000004745076375
+      ],
+      "ndcg10_new": 0.1622131138530509,
+      "ndcg10_a1": 0.1622131138530509,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/train/bm25_hist": {
+      "topics": 196,
+      "topics_same_top100_order": 194,
+      "top100_differences": [
+        {
+          "topic": "102_turn_3",
+          "ranks": [
+            57,
+            58
+          ],
+          "max_relative_a1_score_gap": 8.401378733694684e-08,
+          "gold_involved": false,
+          "same_set": true
+        },
+        {
+          "topic": "102_turn_6",
+          "ranks": [
+            58,
+            59
+          ],
+          "max_relative_a1_score_gap": 1.2069465573966766e-07,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 172,
+      "shallowest_top1000_difference_rank": 57,
+      "score_ratio_min_max": [
+        1.8999990873351755,
+        1.9000007656935916
+      ],
+      "ndcg10_new": 0.4857466379725459,
+      "ndcg10_a1": 0.4857466379725459,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/train/bm25_prevq": {
+      "topics": 196,
+      "topics_same_top100_order": 196,
+      "top100_differences": [],
+      "topics_same_top1000_order": 168,
+      "shallowest_top1000_difference_rank": 414,
+      "score_ratio_min_max": [
+        1.899999495861418,
+        1.9000005095131058
+      ],
+      "ndcg10_new": 0.28603594674734656,
+      "ndcg10_a1": 0.28603594674734656,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/dev/bm25_cur": {
+      "topics": 92,
+      "topics_same_top100_order": 92,
+      "top100_differences": [],
+      "topics_same_top1000_order": 80,
+      "shallowest_top1000_difference_rank": 993,
+      "score_ratio_min_max": [
+        1.8999996147065494,
+        1.9000003387293734
+      ],
+      "ndcg10_new": 0.19417160480140624,
+      "ndcg10_a1": 0.19417160480140624,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/dev/bm25_hist": {
+      "topics": 92,
+      "topics_same_top100_order": 92,
+      "top100_differences": [],
+      "topics_same_top1000_order": 81,
+      "shallowest_top1000_difference_rank": 203,
+      "score_ratio_min_max": [
+        1.8999992258062497,
+        1.900000716682863
+      ],
+      "ndcg10_new": 0.5408517026974745,
+      "ndcg10_a1": 0.5408517026974745,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "economics/dev/bm25_prevq": {
+      "topics": 92,
+      "topics_same_top100_order": 92,
+      "top100_differences": [],
+      "topics_same_top1000_order": 86,
+      "shallowest_top1000_difference_rank": 648,
+      "score_ratio_min_max": [
+        1.8999995629809654,
+        1.9000004060366924
+      ],
+      "ndcg10_new": 0.2930402279120733,
+      "ndcg10_a1": 0.2930402279120733,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/train/bm25_cur": {
+      "topics": 130,
+      "topics_same_top100_order": 130,
+      "top100_differences": [],
+      "topics_same_top1000_order": 118,
+      "shallowest_top1000_difference_rank": 502,
+      "score_ratio_min_max": [
+        1.8999995373998833,
+        1.9000004076927082
+      ],
+      "ndcg10_new": 0.14232647803880083,
+      "ndcg10_a1": 0.14232647803880083,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/train/bm25_hist": {
+      "topics": 130,
+      "topics_same_top100_order": 130,
+      "top100_differences": [],
+      "topics_same_top1000_order": 115,
+      "shallowest_top1000_difference_rank": 260,
+      "score_ratio_min_max": [
+        1.8999992516947248,
+        1.9000006492068777
+      ],
+      "ndcg10_new": 0.3009990631084402,
+      "ndcg10_a1": 0.3009990631084402,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/train/bm25_prevq": {
+      "topics": 130,
+      "topics_same_top100_order": 130,
+      "top100_differences": [],
+      "topics_same_top1000_order": 118,
+      "shallowest_top1000_difference_rank": 101,
+      "score_ratio_min_max": [
+        1.8999994606008734,
+        1.900000732296608
+      ],
+      "ndcg10_new": 0.17029940078418887,
+      "ndcg10_a1": 0.17029940078418887,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/dev/bm25_cur": {
+      "topics": 58,
+      "topics_same_top100_order": 58,
+      "top100_differences": [],
+      "topics_same_top1000_order": 57,
+      "shallowest_top1000_difference_rank": 1000,
+      "score_ratio_min_max": [
+        1.8999994145581032,
+        1.9000004011332652
+      ],
+      "ndcg10_new": 0.15131335931133544,
+      "ndcg10_a1": 0.15131335931133544,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/dev/bm25_hist": {
+      "topics": 58,
+      "topics_same_top100_order": 58,
+      "top100_differences": [],
+      "topics_same_top1000_order": 56,
+      "shallowest_top1000_difference_rank": 124,
+      "score_ratio_min_max": [
+        1.8999993646921196,
+        1.9000006372352807
+      ],
+      "ndcg10_new": 0.3603943533235132,
+      "ndcg10_a1": 0.3603943533235132,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "hardware/dev/bm25_prevq": {
+      "topics": 58,
+      "topics_same_top100_order": 58,
+      "top100_differences": [],
+      "topics_same_top1000_order": 53,
+      "shallowest_top1000_difference_rank": 165,
+      "score_ratio_min_max": [
+        1.8999994145581032,
+        1.9000004463175022
+      ],
+      "ndcg10_new": 0.23123003982083587,
+      "ndcg10_a1": 0.23123003982083587,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/train/bm25_cur": {
+      "topics": 164,
+      "topics_same_top100_order": 164,
+      "top100_differences": [],
+      "topics_same_top1000_order": 148,
+      "shallowest_top1000_difference_rank": 185,
+      "score_ratio_min_max": [
+        1.8999995549384998,
+        1.9000004598362035
+      ],
+      "ndcg10_new": 0.10500069423894312,
+      "ndcg10_a1": 0.10500069423894312,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/train/bm25_hist": {
+      "topics": 164,
+      "topics_same_top100_order": 164,
+      "top100_differences": [],
+      "topics_same_top1000_order": 156,
+      "shallowest_top1000_difference_rank": 131,
+      "score_ratio_min_max": [
+        1.8999992584585035,
+        1.9000008060401898
+      ],
+      "ndcg10_new": 0.2799567513059719,
+      "ndcg10_a1": 0.2799567513059719,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/train/bm25_prevq": {
+      "topics": 164,
+      "topics_same_top100_order": 163,
+      "top100_differences": [
+        {
+          "topic": "ex_109957_turn_4",
+          "ranks": [
+            82,
+            83
+          ],
+          "max_relative_a1_score_gap": 0.0,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 159,
+      "shallowest_top1000_difference_rank": 82,
+      "score_ratio_min_max": [
+        1.8999994296121043,
+        1.900000419035447
+      ],
+      "ndcg10_new": 0.15542802020367757,
+      "ndcg10_a1": 0.15542802020367757,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/dev/bm25_cur": {
+      "topics": 66,
+      "topics_same_top100_order": 66,
+      "top100_differences": [],
+      "topics_same_top1000_order": 59,
+      "shallowest_top1000_difference_rank": 490,
+      "score_ratio_min_max": [
+        1.8999995548435382,
+        1.9000003230642124
+      ],
+      "ndcg10_new": 0.11648792772827113,
+      "ndcg10_a1": 0.11648792772827113,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/dev/bm25_hist": {
+      "topics": 66,
+      "topics_same_top100_order": 66,
+      "top100_differences": [],
+      "topics_same_top1000_order": 62,
+      "shallowest_top1000_difference_rank": 529,
+      "score_ratio_min_max": [
+        1.8999992074397354,
+        1.9000006371621112
+      ],
+      "ndcg10_new": 0.34984530713692924,
+      "ndcg10_a1": 0.34984530713692924,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "law/dev/bm25_prevq": {
+      "topics": 66,
+      "topics_same_top100_order": 66,
+      "top100_differences": [],
+      "topics_same_top1000_order": 61,
+      "shallowest_top1000_difference_rank": 238,
+      "score_ratio_min_max": [
+        1.8999994390892871,
+        1.900000407654705
+      ],
+      "ndcg10_new": 0.2073201524904368,
+      "ndcg10_a1": 0.2073201524904368,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/train/bm25_cur": {
+      "topics": 139,
+      "topics_same_top100_order": 139,
+      "top100_differences": [],
+      "topics_same_top1000_order": 127,
+      "shallowest_top1000_difference_rank": 159,
+      "score_ratio_min_max": [
+        1.8999995205161686,
+        1.9000003862827657
+      ],
+      "ndcg10_new": 0.1274166115237983,
+      "ndcg10_a1": 0.1274166115237983,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/train/bm25_hist": {
+      "topics": 139,
+      "topics_same_top100_order": 139,
+      "top100_differences": [],
+      "topics_same_top1000_order": 130,
+      "shallowest_top1000_difference_rank": 232,
+      "score_ratio_min_max": [
+        1.899999363630761,
+        1.900000636559101
+      ],
+      "ndcg10_new": 0.24295185797193597,
+      "ndcg10_a1": 0.24295185797193597,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/train/bm25_prevq": {
+      "topics": 139,
+      "topics_same_top100_order": 138,
+      "top100_differences": [
+        {
+          "topic": "ex_34072_turn_3",
+          "ranks": [
+            69,
+            70
+          ],
+          "max_relative_a1_score_gap": 0.0,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 133,
+      "shallowest_top1000_difference_rank": 69,
+      "score_ratio_min_max": [
+        1.8999994799805109,
+        1.9000005731012792
+      ],
+      "ndcg10_new": 0.17088445661387233,
+      "ndcg10_a1": 0.17088445661387233,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/dev/bm25_cur": {
+      "topics": 44,
+      "topics_same_top100_order": 44,
+      "top100_differences": [],
+      "topics_same_top1000_order": 37,
+      "shallowest_top1000_difference_rank": 420,
+      "score_ratio_min_max": [
+        1.899999640217138,
+        1.9000002880111575
+      ],
+      "ndcg10_new": 0.10633117243501368,
+      "ndcg10_a1": 0.10633117243501368,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/dev/bm25_hist": {
+      "topics": 44,
+      "topics_same_top100_order": 44,
+      "top100_differences": [],
+      "topics_same_top1000_order": 40,
+      "shallowest_top1000_difference_rank": 274,
+      "score_ratio_min_max": [
+        1.8999994617301281,
+        1.9000005656031076
+      ],
+      "ndcg10_new": 0.16755449091535538,
+      "ndcg10_a1": 0.16755449091535538,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "medicalsciences/dev/bm25_prevq": {
+      "topics": 44,
+      "topics_same_top100_order": 44,
+      "top100_differences": [],
+      "topics_same_top1000_order": 42,
+      "shallowest_top1000_difference_rank": 882,
+      "score_ratio_min_max": [
+        1.899999640217138,
+        1.9000003329082547
+      ],
+      "ndcg10_new": 0.10819947124882051,
+      "ndcg10_a1": 0.10819947124882051,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/train/bm25_cur": {
+      "topics": 159,
+      "topics_same_top100_order": 159,
+      "top100_differences": [],
+      "topics_same_top1000_order": 147,
+      "shallowest_top1000_difference_rank": 475,
+      "score_ratio_min_max": [
+        1.8999995869262414,
+        1.900000397656487
+      ],
+      "ndcg10_new": 0.16118621731106086,
+      "ndcg10_a1": 0.16118621731106086,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/train/bm25_hist": {
+      "topics": 159,
+      "topics_same_top100_order": 159,
+      "top100_differences": [],
+      "topics_same_top1000_order": 149,
+      "shallowest_top1000_difference_rank": 453,
+      "score_ratio_min_max": [
+        1.8999992262304475,
+        1.9000008606100947
+      ],
+      "ndcg10_new": 0.4351299449808906,
+      "ndcg10_a1": 0.4351299449808906,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/train/bm25_prevq": {
+      "topics": 159,
+      "topics_same_top100_order": 158,
+      "top100_differences": [
+        {
+          "topic": "ex_93729_turn_6",
+          "ranks": [
+            14,
+            15
+          ],
+          "max_relative_a1_score_gap": 1.0550048968347178e-07,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 152,
+      "shallowest_top1000_difference_rank": 14,
+      "score_ratio_min_max": [
+        1.899999498666745,
+        1.9000005154886992
+      ],
+      "ndcg10_new": 0.3358505010118852,
+      "ndcg10_a1": 0.3358505010118852,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/dev/bm25_cur": {
+      "topics": 54,
+      "topics_same_top100_order": 54,
+      "top100_differences": [],
+      "topics_same_top1000_order": 51,
+      "shallowest_top1000_difference_rank": 1000,
+      "score_ratio_min_max": [
+        1.8999995419637763,
+        1.900000348013166
+      ],
+      "ndcg10_new": 0.15846606824082687,
+      "ndcg10_a1": 0.15846606824082687,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/dev/bm25_hist": {
+      "topics": 54,
+      "topics_same_top100_order": 54,
+      "top100_differences": [],
+      "topics_same_top1000_order": 49,
+      "shallowest_top1000_difference_rank": 520,
+      "score_ratio_min_max": [
+        1.8999993593048126,
+        1.9000006618253973
+      ],
+      "ndcg10_new": 0.3666757016693026,
+      "ndcg10_a1": 0.3666757016693026,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "politics/dev/bm25_prevq": {
+      "topics": 54,
+      "topics_same_top100_order": 54,
+      "top100_differences": [],
+      "topics_same_top1000_order": 50,
+      "shallowest_top1000_difference_rank": 518,
+      "score_ratio_min_max": [
+        1.8999995419637763,
+        1.9000004528134748
+      ],
+      "ndcg10_new": 0.24200385856008363,
+      "ndcg10_a1": 0.24200385856008363,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/train/bm25_cur": {
+      "topics": 234,
+      "topics_same_top100_order": 233,
+      "top100_differences": [
+        {
+          "topic": "90_turn_1",
+          "ranks": [
+            55,
+            56
+          ],
+          "max_relative_a1_score_gap": 9.193500627414645e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 170,
+      "shallowest_top1000_difference_rank": 55,
+      "score_ratio_min_max": [
+        1.8999995454883607,
+        1.9000003980871392
+      ],
+      "ndcg10_new": 0.22956837574005698,
+      "ndcg10_a1": 0.22956837574005698,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/train/bm25_hist": {
+      "topics": 234,
+      "topics_same_top100_order": 233,
+      "top100_differences": [
+        {
+          "topic": "90_turn_1",
+          "ranks": [
+            55,
+            56
+          ],
+          "max_relative_a1_score_gap": 9.193500627414645e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 207,
+      "shallowest_top1000_difference_rank": 55,
+      "score_ratio_min_max": [
+        1.8999993219350635,
+        1.900000782124294
+      ],
+      "ndcg10_new": 0.576858222433391,
+      "ndcg10_a1": 0.576858222433391,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/train/bm25_prevq": {
+      "topics": 234,
+      "topics_same_top100_order": 233,
+      "top100_differences": [
+        {
+          "topic": "90_turn_1",
+          "ranks": [
+            55,
+            56
+          ],
+          "max_relative_a1_score_gap": 9.193500627414645e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 197,
+      "shallowest_top1000_difference_rank": 55,
+      "score_ratio_min_max": [
+        1.89999953075654,
+        1.9000005125677146
+      ],
+      "ndcg10_new": 0.40013950901143175,
+      "ndcg10_a1": 0.40013950901143175,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/dev/bm25_cur": {
+      "topics": 99,
+      "topics_same_top100_order": 99,
+      "top100_differences": [],
+      "topics_same_top1000_order": 67,
+      "shallowest_top1000_difference_rank": 972,
+      "score_ratio_min_max": [
+        1.8999996415235754,
+        1.9000003714009623
+      ],
+      "ndcg10_new": 0.2883196660059421,
+      "ndcg10_a1": 0.2883196660059421,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/dev/bm25_hist": {
+      "topics": 99,
+      "topics_same_top100_order": 99,
+      "top100_differences": [],
+      "topics_same_top1000_order": 90,
+      "shallowest_top1000_difference_rank": 497,
+      "score_ratio_min_max": [
+        1.899999045848698,
+        1.9000010395375517
+      ],
+      "ndcg10_new": 0.6007324396425223,
+      "ndcg10_a1": 0.6007324396425223,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "psychology/dev/bm25_prevq": {
+      "topics": 99,
+      "topics_same_top100_order": 99,
+      "top100_differences": [],
+      "topics_same_top1000_order": 84,
+      "shallowest_top1000_difference_rank": 178,
+      "score_ratio_min_max": [
+        1.8999992655039406,
+        1.9000005288075785
+      ],
+      "ndcg10_new": 0.4366750425668725,
+      "ndcg10_a1": 0.4366750425668725,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/train/bm25_cur": {
+      "topics": 184,
+      "topics_same_top100_order": 183,
+      "top100_differences": [
+        {
+          "topic": "44_turn_3",
+          "ranks": [
+            60,
+            61
+          ],
+          "max_relative_a1_score_gap": 0.0,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 115,
+      "shallowest_top1000_difference_rank": 60,
+      "score_ratio_min_max": [
+        1.899999561174317,
+        1.9000003940379844
+      ],
+      "ndcg10_new": 0.2274252335106826,
+      "ndcg10_a1": 0.2274252335106826,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/train/bm25_hist": {
+      "topics": 184,
+      "topics_same_top100_order": 183,
+      "top100_differences": [
+        {
+          "topic": "78_turn_3",
+          "ranks": [
+            45,
+            46
+          ],
+          "max_relative_a1_score_gap": 9.238099316754392e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 151,
+      "shallowest_top1000_difference_rank": 45,
+      "score_ratio_min_max": [
+        1.899999367591647,
+        1.9000005351787947
+      ],
+      "ndcg10_new": 0.5884730998294597,
+      "ndcg10_a1": 0.5884730998294597,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/train/bm25_prevq": {
+      "topics": 184,
+      "topics_same_top100_order": 182,
+      "top100_differences": [
+        {
+          "topic": "24_turn_2",
+          "ranks": [
+            43,
+            44
+          ],
+          "max_relative_a1_score_gap": 0.0,
+          "gold_involved": false,
+          "same_set": true
+        },
+        {
+          "topic": "78_turn_3",
+          "ranks": [
+            99,
+            100
+          ],
+          "max_relative_a1_score_gap": 7.689370051446111e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 146,
+      "shallowest_top1000_difference_rank": 43,
+      "score_ratio_min_max": [
+        1.8999995379611425,
+        1.9000004204941723
+      ],
+      "ndcg10_new": 0.4035176335824818,
+      "ndcg10_a1": 0.4035176335824818,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/dev/bm25_cur": {
+      "topics": 75,
+      "topics_same_top100_order": 75,
+      "top100_differences": [],
+      "topics_same_top1000_order": 49,
+      "shallowest_top1000_difference_rank": 486,
+      "score_ratio_min_max": [
+        1.8999996441738212,
+        1.9000003420349763
+      ],
+      "ndcg10_new": 0.1355526828628603,
+      "ndcg10_a1": 0.1355526828628603,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/dev/bm25_hist": {
+      "topics": 75,
+      "topics_same_top100_order": 75,
+      "top100_differences": [],
+      "topics_same_top1000_order": 68,
+      "shallowest_top1000_difference_rank": 493,
+      "score_ratio_min_max": [
+        1.8999990697142823,
+        1.900000507263149
+      ],
+      "ndcg10_new": 0.5155758804699543,
+      "ndcg10_a1": 0.5155758804699543,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "robotics/dev/bm25_prevq": {
+      "topics": 75,
+      "topics_same_top100_order": 75,
+      "top100_differences": [],
+      "topics_same_top1000_order": 60,
+      "shallowest_top1000_difference_rank": 335,
+      "score_ratio_min_max": [
+        1.8999995775993654,
+        1.900000359887249
+      ],
+      "ndcg10_new": 0.31406411955455815,
+      "ndcg10_a1": 0.31406411955455815,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/train/bm25_cur": {
+      "topics": 235,
+      "topics_same_top100_order": 235,
+      "top100_differences": [],
+      "topics_same_top1000_order": 179,
+      "shallowest_top1000_difference_rank": 374,
+      "score_ratio_min_max": [
+        1.899999518725046,
+        1.9000004075922985
+      ],
+      "ndcg10_new": 0.27364652688555047,
+      "ndcg10_a1": 0.27364652688555047,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/train/bm25_hist": {
+      "topics": 235,
+      "topics_same_top100_order": 235,
+      "top100_differences": [],
+      "topics_same_top1000_order": 209,
+      "shallowest_top1000_difference_rank": 298,
+      "score_ratio_min_max": [
+        1.899999253490681,
+        1.9000009738578114
+      ],
+      "ndcg10_new": 0.5897429691102053,
+      "ndcg10_a1": 0.5897429691102053,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/train/bm25_prevq": {
+      "topics": 235,
+      "topics_same_top100_order": 234,
+      "top100_differences": [
+        {
+          "topic": "6_turn_4",
+          "ranks": [
+            6,
+            7
+          ],
+          "max_relative_a1_score_gap": 6.254190791761633e-08,
+          "gold_involved": false,
+          "same_set": true
+        }
+      ],
+      "topics_same_top1000_order": 199,
+      "shallowest_top1000_difference_rank": 6,
+      "score_ratio_min_max": [
+        1.8999994124575739,
+        1.9000005515353668
+      ],
+      "ndcg10_new": 0.45095270612038657,
+      "ndcg10_a1": 0.45095270612038657,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/dev/bm25_cur": {
+      "topics": 84,
+      "topics_same_top100_order": 84,
+      "top100_differences": [],
+      "topics_same_top1000_order": 67,
+      "shallowest_top1000_difference_rank": 146,
+      "score_ratio_min_max": [
+        1.8999995774755418,
+        1.9000002930421462
+      ],
+      "ndcg10_new": 0.2962946124236189,
+      "ndcg10_a1": 0.2962946124236189,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/dev/bm25_hist": {
+      "topics": 84,
+      "topics_same_top100_order": 84,
+      "top100_differences": [],
+      "topics_same_top1000_order": 73,
+      "shallowest_top1000_difference_rank": 376,
+      "score_ratio_min_max": [
+        1.8999993182875814,
+        1.9000006089708417
+      ],
+      "ndcg10_new": 0.5439598369042906,
+      "ndcg10_a1": 0.5439598369042906,
+      "max_abs_turn_ndcg_diff": 0.0
+    },
+    "sustainable_living/dev/bm25_prevq": {
+      "topics": 84,
+      "topics_same_top100_order": 84,
+      "top100_differences": [],
+      "topics_same_top1000_order": 75,
+      "shallowest_top1000_difference_rank": 620,
+      "score_ratio_min_max": [
+        1.8999995774755418,
+        1.9000004569371969
+      ],
+      "ndcg10_new": 0.39383419409329273,
+      "ndcg10_a1": 0.39383419409329273,
       "max_abs_turn_ndcg_diff": 0.0
     }
   }

@@ -1,0 +1,247 @@
+{
+  "repository": "DataScience-UIBK/RETECO-SemEval2027",
+  "revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+  "domains": [
+    "biology",
+    "drones",
+    "earth_science",
+    "economics",
+    "hardware",
+    "law",
+    "medicalsciences",
+    "politics",
+    "psychology",
+    "robotics",
+    "sustainable_living"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 15239,
+      "sha256": "2c4dafd138764c7f572bd073bf7d836b093452c87fe9ff4a59550b1777c0fe08"
+    },
+    "split_manifest.json": {
+      "bytes": 62901,
+      "sha256": "58962531202376e5e06ccb62186ec74ce9ae78f3969ca10445939e4de76a5ad8"
+    },
+    "track2_recor/biology/benchmark_dev.json": {
+      "bytes": 365125,
+      "sha256": "f01a17660c2c45948fbbc93e5091f321cb679a8307cf6615ef3d7d764260217a"
+    },
+    "track2_recor/biology/benchmark_train.json": {
+      "bytes": 762371,
+      "sha256": "ed04117c0b316bfa7005172634659866ec3ffec4f39bd124d61c21f3b199e5c9"
+    },
+    "track2_recor/biology/documents.jsonl": {
+      "bytes": 23420982,
+      "sha256": "6c57f950e804ee13ca89475fffe35966808ddf7450836e7f7125ad9a3776c9d6"
+    },
+    "track2_recor/biology/qrels_dev.txt": {
+      "bytes": 11804,
+      "sha256": "b09e055449c1d7b449e2aa53a8daae7aa26ac2e92864548d1b5121e41b174984"
+    },
+    "track2_recor/biology/qrels_train.txt": {
+      "bytes": 20948,
+      "sha256": "583a80120f11eb876cb46135bedf5f457d9a97a10d829539bf14967cad9e4ee0"
+    },
+    "track2_recor/drones/benchmark_dev.json": {
+      "bytes": 103115,
+      "sha256": "7f20f18a8ceaf44dc8d9f639da423671da78dd1ac5359d864066bcc8b65bd09e"
+    },
+    "track2_recor/drones/benchmark_train.json": {
+      "bytes": 284026,
+      "sha256": "3fd545b0fab68486a25924cc87b94861b54645ea4bfbbc9a5de63d8bf0903104"
+    },
+    "track2_recor/drones/documents.jsonl": {
+      "bytes": 13692217,
+      "sha256": "4aacf077cf9f2ec550df30340dbd398abd7e0e90982b80b0d4414cd22b320aed"
+    },
+    "track2_recor/drones/qrels_dev.txt": {
+      "bytes": 4280,
+      "sha256": "c9a08d8a32e4b070a9625b9c3f8e70acd3e5ffbc3877414731752b7a09f51f0a"
+    },
+    "track2_recor/drones/qrels_train.txt": {
+      "bytes": 9080,
+      "sha256": "a58097de09e2decaeda6428b229c2503e847a0caadb1b772b58d042d67b9b25d"
+    },
+    "track2_recor/earth_science/benchmark_dev.json": {
+      "bytes": 401727,
+      "sha256": "9a456a4d24812bd1b7ad040ab51b1d663945b144909296afeaf8947dc8cc7218"
+    },
+    "track2_recor/earth_science/benchmark_train.json": {
+      "bytes": 988688,
+      "sha256": "8403fc2bf42b4f810986eef70d1df35df52db208d38ae939e5894c9a1b6bbb75"
+    },
+    "track2_recor/earth_science/documents.jsonl": {
+      "bytes": 51391141,
+      "sha256": "7c1a8920045c7680ba315a8708d40e01ac39fcbc64f97ffbe62156deb2cbb23b"
+    },
+    "track2_recor/earth_science/qrels_dev.txt": {
+      "bytes": 10209,
+      "sha256": "a1991c53954afc9f1cd2afd10dd291440339ee570d0eaafeef3dd5fe5ad4f045"
+    },
+    "track2_recor/earth_science/qrels_train.txt": {
+      "bytes": 29889,
+      "sha256": "671b69bfe69793efdcc45503cd482b9be834bee4cb414574ca3f2b6690d683e5"
+    },
+    "track2_recor/economics/benchmark_dev.json": {
+      "bytes": 307851,
+      "sha256": "a5e0c188e63145270e998b5e62a1d4705eb29fcb7e59dce2da74a7bdddda6c90"
+    },
+    "track2_recor/economics/benchmark_train.json": {
+      "bytes": 638072,
+      "sha256": "7bf6e31e6dc5e8fce5bc7f49d19a51b8b65364d8543b508cf4a9b956793bd238"
+    },
+    "track2_recor/economics/documents.jsonl": {
+      "bytes": 24277768,
+      "sha256": "4f218ae61e65567d8fb739a2551ce0bbfddb07a85d59472d0a8de1b8fac6f5e1"
+    },
+    "track2_recor/economics/qrels_dev.txt": {
+      "bytes": 9150,
+      "sha256": "a4cf7c2e8268ca7d40c69cccbc934e93e1a217c504bba434bd8ea75059694355"
+    },
+    "track2_recor/economics/qrels_train.txt": {
+      "bytes": 27809,
+      "sha256": "592a83f4d7018ce27bf4306d26ef2f39f21f936e3afda33f613ce4797f960652"
+    },
+    "track2_recor/hardware/benchmark_dev.json": {
+      "bytes": 187238,
+      "sha256": "ca2b300a2728cdea9aacf77971d621fa5f82bd1966d99f607f2f83457d983de7"
+    },
+    "track2_recor/hardware/benchmark_train.json": {
+      "bytes": 415213,
+      "sha256": "8593dc53a4688c344cbeadf5df77f76e61bd60b1d06622b0911b27c68fbf009c"
+    },
+    "track2_recor/hardware/documents.jsonl": {
+      "bytes": 20480635,
+      "sha256": "b7be030e2f0475ffa40cf59943a49a9aa6978b1415cf721aa664391c2171bbc5"
+    },
+    "track2_recor/hardware/qrels_dev.txt": {
+      "bytes": 5452,
+      "sha256": "ae19f1a23e3f5d1c9ff16e516fe3604b829e3d362dea7b57df1e197be7749b72"
+    },
+    "track2_recor/hardware/qrels_train.txt": {
+      "bytes": 13382,
+      "sha256": "37db7308d2cfb5eae653742528f895dc3965b5a1555fee4fc2e959919795df10"
+    },
+    "track2_recor/law/benchmark_dev.json": {
+      "bytes": 250975,
+      "sha256": "7cbe2ebcb38fc4e94d675b79d5fabd686ba70f33209112ad2d7615ffc346e277"
+    },
+    "track2_recor/law/benchmark_train.json": {
+      "bytes": 616017,
+      "sha256": "47f943461a52ca6a27c17660087495cf57e5f6e5bfe7218763c53548f6f7cb69"
+    },
+    "track2_recor/law/documents.jsonl": {
+      "bytes": 21263407,
+      "sha256": "7fe99a05101b130ccbd66bb43a3dad75c03a0dde4df9c1fd7fcee40728cbaa0b"
+    },
+    "track2_recor/law/qrels_dev.txt": {
+      "bytes": 5945,
+      "sha256": "3f96bb7c70181010bd673440778b7f5657cecfc23fb005396b7dee67d9d0ec3e"
+    },
+    "track2_recor/law/qrels_train.txt": {
+      "bytes": 18081,
+      "sha256": "bf4cbd80a8debcccc1122fc315abef665b86c133679af7522ad9e2da24b95c56"
+    },
+    "track2_recor/medicalsciences/benchmark_dev.json": {
+      "bytes": 133616,
+      "sha256": "20d496e911b117bf14fdd048d6e6fba1a218bf3a6d70fcb87538998831141f35"
+    },
+    "track2_recor/medicalsciences/benchmark_train.json": {
+      "bytes": 468188,
+      "sha256": "8a639e4952bc918c4cf34e05f50e39d93376c600a40ddb7e4aa6125da87405e2"
+    },
+    "track2_recor/medicalsciences/documents.jsonl": {
+      "bytes": 25796048,
+      "sha256": "c7b186b00ba3bcec573fc0e5dcc2974179558e885fa42c0fecd5576b471e26dc"
+    },
+    "track2_recor/medicalsciences/qrels_dev.txt": {
+      "bytes": 5151,
+      "sha256": "a33f8b2514e725da05562e89e07059d9e0520347b5b475df402916cd7fec29a9"
+    },
+    "track2_recor/medicalsciences/qrels_train.txt": {
+      "bytes": 15555,
+      "sha256": "44e02c9f07bbba3c5fd6662b77cc202d7cef1fb08be18e4b8855bd73d01681d4"
+    },
+    "track2_recor/politics/benchmark_dev.json": {
+      "bytes": 212906,
+      "sha256": "f2c83ae45f0eb78661c39b3c83bb5e6c4eefcb0e031fb8c1f4fd46a6b6e7bfb6"
+    },
+    "track2_recor/politics/benchmark_train.json": {
+      "bytes": 653818,
+      "sha256": "ba94f73c5c4c6bfd8967558a56cdadc7e22e0d0efc827d289ad8deaffabd8e3f"
+    },
+    "track2_recor/politics/documents.jsonl": {
+      "bytes": 20112742,
+      "sha256": "43116632dd6d9bc971e97d536075468cdfec609d1fd9c56287986ee404ca3643"
+    },
+    "track2_recor/politics/qrels_dev.txt": {
+      "bytes": 6248,
+      "sha256": "b4a89ff4bb4af9bed27a5f58905a17b099f710875d8d5abcf07dc2ea64eec105"
+    },
+    "track2_recor/politics/qrels_train.txt": {
+      "bytes": 16949,
+      "sha256": "b09f15574d9ff28d4a12772f98eeed91fa425bc927f47de6b10692e40bdd3e3b"
+    },
+    "track2_recor/psychology/benchmark_dev.json": {
+      "bytes": 312180,
+      "sha256": "50b4c579633fc3d1ca86804d2b15d0c16dc9ea16a3de9ec0f5420c221d326dbc"
+    },
+    "track2_recor/psychology/benchmark_train.json": {
+      "bytes": 715726,
+      "sha256": "5c145b038ab199cf447d8ee9a07eac42e8fde5b2405c0a74ad0276e266035530"
+    },
+    "track2_recor/psychology/documents.jsonl": {
+      "bytes": 24698083,
+      "sha256": "6bb755d654b9dde9e9c026c0f4fa37091d29fa6b25b0cf8a44bba7ae48372c7d"
+    },
+    "track2_recor/psychology/qrels_dev.txt": {
+      "bytes": 9892,
+      "sha256": "cd697740d3ff467c2494eb2df0ec378e4a78ef744e5e3ceaae176fdb0eaae387"
+    },
+    "track2_recor/psychology/qrels_train.txt": {
+      "bytes": 27251,
+      "sha256": "9c782f825821ad230a02374f0b3c6a820355e08923a0dbf6462a2bb37d371333"
+    },
+    "track2_recor/robotics/benchmark_dev.json": {
+      "bytes": 268100,
+      "sha256": "c2fe7c7ebbccd27266e87eb1e81d3f3d88d6732278f54309580370e12f3ff5eb"
+    },
+    "track2_recor/robotics/benchmark_train.json": {
+      "bytes": 588522,
+      "sha256": "f1430218b8b987d05ee1878e4654fff17276513e3fcebe72f4c1cf37826b3c66"
+    },
+    "track2_recor/robotics/documents.jsonl": {
+      "bytes": 22438364,
+      "sha256": "18d9700bd84bc387cc46fef1470eff30c132a12462408730fac6efa8dad8c07f"
+    },
+    "track2_recor/robotics/qrels_dev.txt": {
+      "bytes": 6951,
+      "sha256": "6b663d00dd84acdde64597d022da6b1c0514ffb1543e68e2a650a2891f431e09"
+    },
+    "track2_recor/robotics/qrels_train.txt": {
+      "bytes": 15202,
+      "sha256": "b65977e85c716f5afa1bd606b267ff13a304b0b22ae06a14d3fb8317f6e1a1ab"
+    },
+    "track2_recor/sustainable_living/benchmark_dev.json": {
+      "bytes": 263254,
+      "sha256": "e0c115a68b5d45f17f29027446744bb8f29245af7b10a88a99cb998ac74b173a"
+    },
+    "track2_recor/sustainable_living/benchmark_train.json": {
+      "bytes": 722602,
+      "sha256": "84e41988e67867357c7a8af74bc0fbfca0e7e4cfe7852b470364209a1bae88be"
+    },
+    "track2_recor/sustainable_living/documents.jsonl": {
+      "bytes": 26073903,
+      "sha256": "dfd21728dcf1b21634a66db49ba9f5aedd2b11b6ffbf18aea5ac4b35faf59839"
+    },
+    "track2_recor/sustainable_living/qrels_dev.txt": {
+      "bytes": 10692,
+      "sha256": "1b6de621899eb76b6ca0bee1ad7eb9c290db4956c36bb3cd3f05e005197d995d"
+    },
+    "track2_recor/sustainable_living/qrels_train.txt": {
+      "bytes": 23077,
+      "sha256": "77957c1fb871ad59a2546f413893c16a19bb2b0ea8585a144418be16cf023d69"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Ablation A7: history views rebuilt from earlier user questions only (no answers). Changes the history BM25 list, the candidates, the history features, novelty and the prior.",
+  "extends": "configs/main.json",
+  "history_mode": "questions_only",
+  "cache_dir": "work/features/a7_no_answers"
+}

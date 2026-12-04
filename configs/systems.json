@@ -1,0 +1,20 @@
+{
+  "description": "Learned heads. kind: pointwise|pairwise; features: see src/drift.feature_indices; candidates: union (Eq. 1) or history_top100; weighting: balanced (Eq. 4) or uniform; cache: main or a7_no_answers.",
+  "systems": {
+    "S4_classical_lr":        {"kind": "pointwise", "features": "base", "candidates": "union", "weighting": "balanced", "cache": "main", "label": "Classical LR (12)"},
+    "S4b_classical_lr_hist100": {"kind": "pointwise", "features": "base", "candidates": "history_top100", "weighting": "balanced", "cache": "main", "label": "Classical LR (12), BM25-hist top 100"},
+    "S5_pairwise_base":       {"kind": "pairwise",  "features": "base", "candidates": "union", "weighting": "balanced", "cache": "main", "label": "Pairwise base (12)"},
+    "S6_pointwise_all":       {"kind": "pointwise", "features": "all",  "candidates": "union", "weighting": "balanced", "cache": "main", "label": "Pointwise-all (15)"},
+    "S7_drift_pr":            {"kind": "pairwise",  "features": "all",  "candidates": "union", "weighting": "balanced", "cache": "main", "label": "Drift-PR (15)"}
+  },
+  "ablations": {
+    "A1_no_prior":            {"kind": "pairwise", "features": ["base", "drift_match"], "candidates": "union", "weighting": "balanced", "cache": "main", "label": "No prior"},
+    "A2_no_drift":            {"kind": "pairwise", "features": ["base", "prior"], "candidates": "union", "weighting": "balanced", "cache": "main", "label": "No drift"},
+    "A3_prior_no_gating":     {"kind": "pairwise", "features": {"drop": ["gated_prior"]}, "candidates": "union", "weighting": "balanced", "cache": "main", "label": "Prior without gating"},
+    "A6_no_length":           {"kind": "pairwise", "features": {"drop": ["doc_len_log"]}, "candidates": "union", "weighting": "balanced", "cache": "main", "label": "No length"},
+    "A7_no_answers":          {"kind": "pairwise", "features": "all", "candidates": "union", "weighting": "balanced", "cache": "a7_no_answers", "label": "History without answers"},
+    "A8_history_candidates":  {"kind": "pairwise", "features": "all", "candidates": "history_top100", "weighting": "balanced", "cache": "main", "label": "History-only candidates"},
+    "A9_unweighted_pairs":    {"kind": "pairwise", "features": "all", "candidates": "union", "weighting": "uniform", "cache": "main", "label": "Unweighted pairs"}
+  },
+  "same_as": {"A4_pairwise_base": "S5_pairwise_base", "A5_pointwise_all": "S6_pointwise_all"}
+}

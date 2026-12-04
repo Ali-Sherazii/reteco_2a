@@ -1,0 +1,17 @@
+{
+  "status": "Hypotheses registered on 2026-12-04, before any ablation was fitted or scored. Observed results are added after the runs; the hypotheses are not edited.",
+  "reference_system": "S7_drift_pr",
+  "practical_threshold_ndcg": 0.01,
+  "ablations": {
+    "A1_no_prior": {"hypothesis": "The previous-turn ranking adds information.", "control": "Remove prior and gated_prior; keep drift_match.", "expected_if_true": "Drift-PR > A1", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A2_no_drift": {"hypothesis": "Novelty conditioning helps beyond the raw prior.", "control": "Keep prior; remove gated_prior and drift_match.", "expected_if_true": "Drift-PR > A2", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A3_prior_no_gating": {"hypothesis": "Gating itself explains the benefit.", "control": "Remove gated_prior only.", "expected_if_true": "Drift-PR > A3", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A4_pairwise_base": {"hypothesis": "The three new features help together.", "control": "Same as S5: first 12 features, pairwise loss, same candidates.", "expected_if_true": "Drift-PR > A4", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A5_pointwise_all": {"hypothesis": "The pairwise objective helps.", "control": "Same as S6: all 15 features, pointwise loss.", "expected_if_true": "Drift-PR > A5", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A6_no_length": {"hypothesis": "doc_len_log is a shortcut.", "control": "Remove doc_len_log; report results by gold-length quartile.", "expected_if_true": "A6 close to Drift-PR overall, with the loss concentrated where gold passages are long", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A7_no_answers": {"hypothesis": "The gain comes from answer vocabulary.", "control": "Rebuild the history views from earlier questions only; report candidate recall too.", "expected_if_true": "Drift-PR > A7, with lower candidate recall in A7", "effect_type": "candidate and ordering", "observed": null},
+    "A8_history_candidates": {"hypothesis": "The current-only branch recovers changed-focus evidence.", "control": "Candidates = BM25-history top 100 only; compare on high-novelty turns.", "expected_if_true": "Drift-PR > A8 on high-novelty turns", "effect_type": "candidate", "observed": null},
+    "A9_unweighted_pairs": {"hypothesis": "Query/domain balancing matters.", "control": "Same sampled pairs, uniform weights; look at small domains and few-positive turns.", "expected_if_true": "Drift-PR > A9, mainly in small domains and few-positive turns", "effect_type": "ordering (candidates fixed)", "observed": null},
+    "A10_frozen_vs_finetuned_e5": {"hypothesis": "Adaptation fixes the query mismatch.", "control": "S8 (frozen E5) vs S11 (fine-tuned E5).", "expected_if_true": "S11 > S8", "effect_type": "different retriever", "observed": null}
+  }
+}

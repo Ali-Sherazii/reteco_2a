@@ -103,3 +103,35 @@ def test_fit_and_predict_smoke(drones):
         m = fit_ranker(recs, cfg, 42, kind)
         assert m["converged"] and len(m["weights"]) == 15 + (kind == "pointwise")
         assert all(np.isfinite(predict(m, r["x"])).all() for r in recs)
+
+
+def test_cache_round_trip(drones, tmp_path):
+    from src.cache import load_domain, save_domain
+    docs, rows, qrels, index = drones
+    recs = build_records(rows, qrels, index, extended=True, history_depth=50)
+    save_domain(tmp_path / "drones_train", recs, index.ids, {"x": 1})
+    back, info = load_domain(tmp_path / "drones_train", index.ids, qrels)
+    assert info == {"x": 1} and len(back) == len(recs)
+    for a, b in zip(recs, back):
+        assert a["ids"] == b["ids"] and np.array_equal(a["x"], b["x"]) and np.array_equal(a["y"], b["y"])
+        for k in ("hist_rows", "cur_rows", "prevq_rows", "cand_rows"):
+            assert np.array_equal(a[k], b[k])
+        assert len(b["hist_rows"]) == 50 and a["novelty"] == b["novelty"]
+
+
+def test_history_without_answers(drones):
+    from src.drift import bm25_query
+    docs, rows, qrels, index = drones
+    full = build_records(rows, qrels, index, keep_unscored=True)
+    qonly = build_records(rows, qrels, index, keep_unscored=True, history_mode="questions_only")
+    by_conv = {}
+    for r in sorted(rows, key=lambda r: (r["conv_id"], r["turn_id"])):
+        by_conv.setdefault(r["conv_id"], []).append(r["query"])
+    for f, q in zip(full, qonly):
+        earlier = by_conv[q["row"]["conv_id"]][:q["row"]["turn_id"] - 1]
+        assert q["row"]["history"] == "\n".join(earlier)
+        if f["row"]["turn_id"] == 1:
+            assert np.array_equal(f["x"], q["x"])
+    assert any(f["ids"] != q["ids"] for f, q in zip(full, qonly))
+    first = dict(rows[0], turn_id=1, history="No previous conversation.")
+    assert bm25_query(first, "history", [], "\n\nConversation History:\n") == first["query"]

@@ -90,26 +90,39 @@ def _norm(a):
     return a / max(float(a.max()), 1e-12)
 
 
-def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_unscored: bool = False):
+def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_unscored: bool = False,
+                  history_mode: str = "full", extended: bool = False, history_depth: int = 1000):
     """Records for the turns of one domain, processed per conversation in turn order.
 
     rows: load_turns() rows of ONE domain (any split mix; conversations never interleave).
     Each record holds the candidate IDs, the raw 15-feature matrix x (one row per candidate),
     labels y, the turn's qrels, and the BM25 current/history top 100.
+
+    history_mode "full" uses the supplied history (questions and answers). "questions_only"
+    (ablation A7) replaces it by the conversation's earlier user questions, so the history
+    BM25 list, the candidates, the history features, the novelty and the prior all lose the
+    answers. extended=True adds corpus row indices for the cache: candidates, the history
+    list to rank `history_depth`, and the current and previous-question (S3) top 100.
     """
     bm, terms, lens = index.bm, index.terms, index.len_log
     n_docs = len(index.ids)
     records, prev, prevquestions = [], {}, {}
     for r in sorted(rows, key=lambda r: (r["conv_id"], r["turn_id"])):
         cid, q = r["conv_id"], r["query"]
-        h = r["history"] if r["turn_id"] > 1 else ""
+        if history_mode == "questions_only":
+            h = "\n".join(prevquestions.get(cid, []))
+        elif history_mode == "full":
+            h = r["history"] if r["turn_id"] > 1 else ""
+        else:
+            raise ValueError(history_mode)
         if h.strip().lower() in NO_HISTORY:
             h = ""
         r = {k: v for k, v in r.items() if k != "gold_ids"}
         r["history"] = h
         tq, th = set(index.analyze(q)), set(index.analyze(h))
         tall = tq | th
-        bc, bh = bm.score_all(q), bm.score_all(q + index.history_sep + h)
+        bc = bm.score_all(q)
+        bh = bm.score_all(bm25_query(r, "history", (), index.history_sep))
         bp = bm.score_all(" ".join(prevquestions.get(cid, [])[-2:]))
         nc, nh, npq = _norm(bc), _norm(bh), _norm(bp)
         rh, rc = rank(bh), rank(bc)
@@ -135,6 +148,11 @@ def build_records(rows, qrels, index: DomainIndex, candidate_k: int = 100, keep_
                "y": np.array([float(d in gold) for d in ids]), "qrels": gold,
                "bm25_current": [index.ids[j] for j in rc[:100]],
                "bm25_history": [index.ids[j] for j in rh[:100]], "novelty": novelty}
+        if extended:
+            s3 = bm.score_all(bm25_query(r | {"history": h}, "prev_questions", prevquestions.get(cid, []), index.history_sep))
+            rec.update(cand_rows=np.asarray(candidates, dtype=np.int32),
+                       hist_rows=rh[:history_depth].astype(np.int32), cur_rows=rc[:100].astype(np.int32),
+                       prevq_rows=rank(s3, 100).astype(np.int32))
         prev[cid] = {j: 1 / i for i, j in enumerate(rh[:100], 1)}
         prevquestions.setdefault(cid, []).append(q)
         if gold or keep_unscored:

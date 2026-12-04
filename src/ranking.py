@@ -45,8 +45,13 @@ def split_rows(rows, cfg):
     return train, valid
 
 
-def fit_ranker(records, cfg, seed, kind="pairwise", keep=None):
-    """seed controls the N(0, 0.01^2) initialisation and the random negatives."""
+def fit_ranker(records, cfg, seed, kind="pairwise", keep=None, weighting="balanced"):
+    """seed controls the N(0, 0.01^2) initialisation and the random negatives.
+    weighting "balanced" gives every domain, and every query within it, equal total weight
+    (A2 Eq. 4); "uniform" (ablation A9) weights every training pair or candidate equally,
+    with the same sampled pairs."""
+    if weighting not in ("balanced", "uniform"):
+        raise ValueError(weighting)
     t0 = time.perf_counter()
     rng = np.random.default_rng(seed)
     scaler = StandardScaler().fit(np.vstack([r["x"] for r in records]))
@@ -77,6 +82,8 @@ def fit_ranker(records, cfg, seed, kind="pairwise", keep=None):
     if not X:
         raise ValueError("No training query has both positive and negative candidates")
     X, y, weights = np.array(X), np.array(y), np.array(weights)
+    if weighting == "uniform":
+        weights = np.ones(len(weights))
     weights /= weights.sum()
     if kind != "pairwise":
         X = np.column_stack([X, np.ones(len(X))])
@@ -95,7 +102,7 @@ def fit_ranker(records, cfg, seed, kind="pairwise", keep=None):
                    options={"maxiter": cfg["max_iterations"], "ftol": 1e-10})
     return {"kind": kind, "features": FEATURES, "keep": keep, "mean": scaler.mean_.tolist(),
             "scale": scaler.scale_.tolist(), "weights": fit.x.tolist(), "seed": seed,
-            "l2": cfg["l2"],
+            "l2": cfg["l2"], "weighting": weighting,
             "objective_initial": float(objective(initial)[0]), "objective_final": float(fit.fun),
             "converged": bool(fit.success), "message": str(fit.message), "iterations": int(fit.nit),
             "training_instances": len(X), "eligible_queries": len(eligible),

@@ -161,18 +161,21 @@ class DenseEncoder:
     """
 
     def __init__(self, model_name: str = "intfloat/e5-small-v2",
-                 max_seq_len: int = 256, batch_size: int = 128, device: str = None):
+                 max_seq_len: int = 256, batch_size: int = 128, device: str = None,
+                 revision: str = None, prefixes: tuple = None):
+        """revision pins a Hub commit; prefixes overrides the (query, passage) prefixes, e.g.
+        for a fine-tuned copy saved under a local path."""
         self.name = model_name
         self.batch_size = batch_size
         self.max_seq_len = max_seq_len
         self.tokenizer = None
-        self.q_prefix, self.d_prefix = prefixes_for(model_name)
+        self.q_prefix, self.d_prefix = prefixes or prefixes_for(model_name)
         if model_name == "debug-tfidf-svd":
             self.model = None
             self._svd = None
         else:
             from sentence_transformers import SentenceTransformer
-            self.model = SentenceTransformer(model_name, device=device)
+            self.model = SentenceTransformer(model_name, device=device, revision=revision)
             self.model.max_seq_length = max_seq_len
             self.tokenizer = self.model.tokenizer
             # v2: the model stays in fp32 on GPU too (v1 called .half(), so embeddings carried
@@ -270,15 +273,16 @@ def dense_search(Q: np.ndarray, D: np.ndarray, doc_ids: List[str], k: int = 1000
 # ------------------------------------------------------------ cross-enc -----
 class Reranker:
     def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
-                 max_len: int = 512, batch_size: int = 64):
+                 max_len: int = 512, batch_size: int = 64, revision: str = None):
         import torch
         from sentence_transformers import CrossEncoder
         # raw logits: the default sigmoid saturates to exactly 1.0 in fp32 for large logits,
         # which would tie the top candidates (order then falls back to doc id)
         try:
-            self.model = CrossEncoder(model_name, max_length=max_len, activation_fn=torch.nn.Identity())
+            self.model = CrossEncoder(model_name, max_length=max_len, activation_fn=torch.nn.Identity(),
+                                      revision=revision)
         except TypeError:  # sentence-transformers < 4
-            self.model = CrossEncoder(model_name, max_length=max_len,
+            self.model = CrossEncoder(model_name, max_length=max_len, revision=revision,
                                       default_activation_function=torch.nn.Identity())
         self.batch_size = batch_size
         self.max_len = max_len

@@ -1,0 +1,103 @@
+{
+  "reference": {
+    "source": "A1 report, Tables 3, 4 and 7 (three decimals as printed)",
+    "C": 0.01,
+    "cv_ndcg10": 0.503,
+    "dev_macro_ndcg10": 0.457,
+    "train_macro_ndcg10": 0.466,
+    "coef": {
+      "bm25_norm": 0.729,
+      "bm25": 0.661,
+      "hist_match_log": -0.311,
+      "recip_rank": 0.172,
+      "ana_x_cur": 0.145,
+      "idf_cov": 0.142,
+      "bm25_cur_norm": 0.096,
+      "ana_x_hist": -0.067,
+      "bm25_prevq_norm": -0.063,
+      "doc_len_log": 0.061,
+      "depth_x_cur": 0.054,
+      "term_cov": -0.046
+    },
+    "dev_per_domain": {
+      "biology": 0.623,
+      "earth_science": 0.646,
+      "economics": 0.541,
+      "psychology": 0.596,
+      "robotics": 0.518,
+      "sustainable_living": 0.553,
+      "drones": 0.298,
+      "hardware": 0.364,
+      "law": 0.349,
+      "medicalsciences": 0.159,
+      "politics": 0.374
+    }
+  },
+  "fit": {
+    "C": 0.01,
+    "cv_ndcg10": 0.5031664181691934,
+    "coef": {
+      "bm25": 0.6610914468765259,
+      "bm25_norm": 0.7285290956497192,
+      "recip_rank": 0.17156606912612915,
+      "idf_cov": 0.14235207438468933,
+      "term_cov": -0.045670922845602036,
+      "doc_len_log": 0.06137317791581154,
+      "bm25_cur_norm": 0.0959048718214035,
+      "bm25_prevq_norm": -0.06309207528829575,
+      "hist_match_log": -0.31112977862358093,
+      "ana_x_hist": -0.0665198266506195,
+      "ana_x_cur": 0.1452147215604782,
+      "depth_x_cur": 0.05394439026713371
+    }
+  },
+  "train_per_domain": {
+    "biology": 0.6333372844456248,
+    "drones": 0.34112021872742343,
+    "earth_science": 0.6406006510623389,
+    "economics": 0.48613144372907663,
+    "hardware": 0.305681937998911,
+    "law": 0.28004644335560464,
+    "medicalsciences": 0.23913922869486418,
+    "politics": 0.438083225546975,
+    "psychology": 0.5772706498583453,
+    "robotics": 0.5887762098584828,
+    "sustainable_living": 0.5935168219208691
+  },
+  "train_macro_ndcg10": 0.46579128319986507,
+  "dev_per_domain": {
+    "biology": 0.6231836003517223,
+    "drones": 0.29836068911244856,
+    "earth_science": 0.6459029368202341,
+    "economics": 0.5410509528945504,
+    "hardware": 0.3644346270967791,
+    "law": 0.3488106525521988,
+    "medicalsciences": 0.15913870055161142,
+    "politics": 0.3737964787081794,
+    "psychology": 0.5961726132203635,
+    "robotics": 0.5184220594510882,
+    "sustainable_living": 0.5534835624517608
+  },
+  "dev_macro_ndcg10": 0.45661426120099424,
+  "matches_report_at_3_decimals": {
+    "C": true,
+    "cv": true,
+    "coefficients": true,
+    "dev_macro": true,
+    "train_macro": true,
+    "dev_per_domain": {
+      "biology": true,
+      "earth_science": true,
+      "economics": true,
+      "psychology": true,
+      "robotics": true,
+      "sustainable_living": true,
+      "drones": true,
+      "hardware": true,
+      "law": true,
+      "medicalsciences": true,
+      "politics": true
+    }
+  },
+  "reproduced": true
+}
