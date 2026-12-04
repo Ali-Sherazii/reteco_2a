@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 # Course PDFs stay local until the team decides whether the public repo should carry them
 docs/*.pdf
+docs/A3_plan.md
