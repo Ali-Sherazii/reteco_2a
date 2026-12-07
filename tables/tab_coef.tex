@@ -1,0 +1,23 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcc}\toprule
+Feature & \sys{} & Classical LR\\\midrule
+\texttt{bm25} & +0.653 $\pm$ 0.006 & +0.483\\
+\texttt{bm25\_norm} & +0.505 $\pm$ 0.008 & +0.847\\
+\texttt{depth\_x\_cur} & +0.465 $\pm$ 0.009 & -0.030\\
+\texttt{hist\_match\_log} & -0.403 $\pm$ 0.017 & -0.026\\
+\texttt{bm25\_cur\_norm} & -0.306 $\pm$ 0.015 & +0.170\\
+\texttt{bm25\_prevq\_norm} & -0.298 $\pm$ 0.002 & -0.026\\
+\texttt{idf\_cov} & +0.197 $\pm$ 0.006 & +0.154\\
+\texttt{ana\_x\_hist} & +0.157 $\pm$ 0.012 & -0.041\\
+\texttt{drift\_match} & -0.154 $\pm$ 0.007 & --\\
+\texttt{doc\_len\_log} & -0.105 $\pm$ 0.002 & -0.027\\
+\texttt{term\_cov} & +0.029 $\pm$ 0.001 & -0.026\\
+\texttt{recip\_rank} & +0.029 $\pm$ 0.001 & +0.193\\
+\texttt{gated\_prior} & +0.018 $\pm$ 0.001 & --\\
+\texttt{ana\_x\_cur} & -0.017 $\pm$ 0.004 & +0.076\\
+\texttt{prior} & +0.004 $\pm$ 0.001 & --\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Standardised coefficients of \sys{} (mean $\pm$ SD over three seeds) and of the classical LR (mean; pointwise, so its scale differs). Positive values push a passage up.}\label{tab:coef}
+\end{table}

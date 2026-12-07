@@ -114,7 +114,8 @@ def main():
     dump(out_dir / "primary.json", primary)
 
     # ---- robustness matrix
-    rob = {"aggregation": {"seed": "domain-macro per seed", "source": "domain-macro within the source",
+    rob = {"descriptive_below_turns": cell.__defaults__[0],
+           "aggregation": {"seed": "domain-macro per seed", "source": "domain-macro within the source",
                            "depth": "mean over the turns in the cell", "novelty": "mean over the turns in the cell",
                            "metric": "domain-macro, seed-averaged"},
            "novelty_definition": "share of the question's analysed terms absent from the supplied history (Eq. 2)",

@@ -1,0 +1,184 @@
+% Slide content shared by slides.tex (presentation) and slides_notes.tex (with speaker notes).
+% Every number is a generated macro from ../paper/macros.tex (copied here as macros.tex).
+
+\title{Answers, Not Gates}
+\subtitle{Testing novelty-gated history priors for conversational passage ranking\\SemEval-2027 Task 1 (RETECO), sub-track 2a}
+\author{Ayesha Tariq \and Roshan Jalil \and Syed Ali Hassan Jaffri \and Muaz Waseem}
+\institute{NUST SEECS \quad Instructor: Dr.\ Mehwish Fatima}
+\date{Assignment 3}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\note{We test one idea: that a conversational retriever should learn when to forget the dialogue history. The short answer is that it should not bother; the history helps through its answers, and the gating we designed adds nothing.}
+\end{frame}
+
+\begin{frame}{Problem and motivation}
+\begin{itemize}
+\item Each turn of a conversation needs its own passages from a domain corpus.
+\item The question alone is weak: BM25 on the current question scores \R{S1.ndcg10} nDCG@10.
+\item Adding the full history lifts BM25 to \R{S2.ndcg10}, because earlier answers restate gold facts.
+\item The same history can keep retrieval on an old topic after the user moves on: \emph{history drift}.
+\end{itemize}
+\note{Numbers here are dev macro nDCG@10 from our own runs. The history jump was already the main finding of Assignment 1. Drift was the main later-turn error we saw there, and this project asks whether a ranker can learn to correct it.}
+\end{frame}
+
+\begin{frame}{Task}
+\begin{itemize}
+\item Input per turn: current question $q_t$, supplied history $H_t$ (earlier questions and answers), domain corpus.
+\item Output: up to \R{cfg.candk} ranked passage identifiers; binary relevance.
+\item Measure: nDCG@10 per turn, averaged per domain, then over \R{data.domains} domains.
+\item Data: RETECO v1.1, \R{data.passages} passages, \R{data.turnstr} training and \R{data.turnsdev} development turns.
+\item The development split was seen in Assignment 1: we treat it as a reused benchmark.
+\end{itemize}
+\note{All selection used five training folds; every frozen system was scored on dev exactly once, and a scoring log enforces that.}
+\end{frame}
+
+\begin{frame}{Data: three observations}
+\begin{itemize}
+\item \textbf{History carries the gold vocabulary.} Answers restate earlier gold passages.
+\item \textbf{Gold sets repeat.} Consecutive turns share identical gold in \R{data.jident} of pairs, disjoint gold in \R{data.jdisj}.
+\item \textbf{Duplicates.} \R{data.dupshare} of passages repeat another passage's text (BRIGHT domains only).
+\item Only \R{data.shared} passage is gold in both splits.
+\end{itemize}
+\note{Repeated gold sets motivate a previous-turn prior; the disjoint pairs are where drift can happen. Duplicates matter because a duplicate of a gold passage counts as a miss.}
+\end{frame}
+
+\begin{frame}{Research questions}
+\begin{description}
+\item[RQ1] Does novelty-gated history weighting beat full-history BM25 and a pointwise LR?
+\item[RQ2] Which components matter: prior, gating, objective, answers, length, candidate branch, weighting?
+\item[RQ3] Where does the system still fail: model errors or dataset artifacts?
+\end{description}
+\note{The three primary comparisons P1 to P3 and the ten ablation hypotheses were written down before the runs.}
+\end{frame}
+
+\begin{frame}{\sys{}: the proposed ranker}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+\begin{itemize}
+\item Candidates: top \R{cfg.candk} of BM25 for $q_t$ $\cup$ top \R{cfg.candk} for $q_t\oplus H_t$.
+\item \R{feat.base} base features (BM25 views, coverage, length, cues).
+\item Novelty $\nu_t$: share of question terms absent from the history.
+\item Prior $u_t$: reciprocal rank in the previous turn's list.
+\item New features: $u_t$, $(1-\nu_t)u_t$, $\nu_t\cdot$history-only match.
+\item Linear scorer, pairwise logistic loss, equal domain and query weights.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[node distance=2mm, box/.style={draw=black!55, rounded corners=2pt, align=center, font=\scriptsize, text width=4.6cm, inner sep=2pt}, arr/.style={-{Stealth[length=1.4mm]}, black!60}]
+\node[box, fill=black!4] (a) {$q_t$, $H_t$, corpus};
+\node[box, below=of a] (b) {BM25: current and full history};
+\node[box, below=of b] (c) {Union candidates $C_t$};
+\node[box, below=of c] (d) {Base + prior, gated prior, drift match};
+\node[box, fill=teal!10, below=of d] (e) {$w^\top z$, pairwise loss (trained)};
+\node[box, below=of e] (f) {Top-\R{cfg.candk} run};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{The idea: keep history weight when the conversation continues, reduce it when the question is new. Gold labels only enter the fitting loss and the evaluation.}
+\end{frame}
+
+\begin{frame}{Experimental design}
+\small
+\begin{itemize}
+\item Lexical: S1 current, S2 + history, S3 + earlier questions only.
+\item Learned (same candidates): S4 classical LR, S5 pairwise base, S6 pointwise-all, S7 \sys{}.
+\item Pretrained: S8 frozen E5, S9 RRF, S10 MiniLM cross-encoder, S11 fine-tuned E5.
+\item $\lambda\in\{\R{cfg.lambdas}\}$ chosen on \R{cfg.nfolds} training folds; seeds \R{cfg.seeds}.
+\item Paired conversation bootstrap (\R{cfg.draws} draws); sign-flip tests with Holm correction.
+\item Practical threshold fixed in advance: differences below \R{cfg.threshold} are negligible.
+\end{itemize}
+\note{BM25 settings were chosen on training turns only; Assignment 1's BM25 and LR dev numbers reproduce exactly through this code.}
+\end{frame}
+
+\begin{frame}{Main results (dev, nDCG@10)}
+\centering
+\begin{tabular}{lcc}
+\toprule
+System & nDCG@10 & R@100\\
+\midrule
+S2 BM25 + history & \R{S2.ndcg10} & \R{S2.recall100}\\
+S4 Classical LR & \R{S4.ndcg10} & \R{S4.recall100}\\
+S5 Pairwise base & \R{S5.ndcg10} & \R{S5.recall100}\\
+S7 \sys{} & \textbf{\R{S7.ndcg10}} & \R{S7.recall100}\\
+S8 E5 frozen + history & \R{S8h.ndcg10} & \R{S8h.recall100}\\
+S11 E5 fine-tuned + history & \R{S11h.ndcg10} & \R{S11h.recall100}\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\small P1 (vs S2): \R{P1.delta4}, CI \R{P1.ci4}. \quad P3 (vs S5): \R{P3.delta4}, CI \R{P3.ci4}.
+\note{Drift-PR is the best system by a hair, tied with the pairwise base. The gain over BM25 with history is reliable but below the practical threshold. Seeds change scores by at most \R{sd.max}.}
+\end{frame}
+
+\begin{frame}{Results hold, but stay small}
+\centering
+\includegraphics[height=0.78\textheight]{fig_robustness}
+\note{P1 is positive in every cell. P2's edge comes from StackExchange. P3 changes sign. Nothing grows with novelty, which is exactly where gating should have helped.}
+\end{frame}
+
+\begin{frame}{Ablations: only answers and fine-tuning matter}
+\centering
+\includegraphics[width=0.8\textwidth]{fig_ablation}
+
+\small Without answers: candidate recall \R{cand.uniondev} $\to$ \R{cand.a7dev}, nDCG@10 drops \R{A7.delta}.
+\note{Prior, gating, drift match: all four intervals contain zero. The length ablation went the opposite way from its hypothesis. Fine-tuning E5 gains \R{A10.delta} over the frozen encoder.}
+\end{frame}
+
+\begin{frame}{Error analysis}
+\small
+\begin{itemize}
+\item \R{err.n} failing dev turns (nDCG@10 $<$ \R{cfg.failthr}); \R{err.retr} retrieval misses, the rest ranking misses.
+\item Strict history drift: \R{err.E3} failures; vocabulary gap: \R{err.E5}; duplicates: \R{err.E2}.
+\item \sys{} vs classical LR per turn: \R{wl.better} better, \R{wl.worse} worse, evenly spread over novelty.
+\item Draft reading of \R{man.n} failures: plausible but unjudged passages most frequent (\R{man.E6}).
+\item Human re-labelling of \R{man.human} turns pending: \R{man.kappa}.
+\end{itemize}
+\note{Categories were fixed before reading any example. The prior over-persistence proxy is permissive, so we lean on the strict drift proxy and on the manual reading.}
+\end{frame}
+
+\begin{frame}{Comparison with relevant work}
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Result & Comparability & Theirs & Ours\\
+\midrule
+Organisers' BM25 + history & direct & \R{ext.orghist} & \R{S2.ndcg10}\\
+RECOR BM25 + history & approximate & \R{ext.recorbm25} & \R{S2.ndcg10}\\
+RECOR E5 + history & approximate & \R{ext.recore5} & \R{S8h.ndcg10}\\
+BRIGHT (single-turn) & not comparable & -- & --\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+Cost: \sys{} \R{cost.latmed}~ms per turn on a laptop CPU; dense systems \R{cost.gpuh} L4 hours.
+\note{No SemEval submission was made, so there is no hidden-test number. The linear ranker is cheap and interpretable; its history weights are near zero.}
+\end{frame}
+
+\begin{frame}{Findings, limitations, future work}
+\small
+\begin{itemize}
+\item History helps through the answers' vocabulary; novelty gating adds nothing (RQ1, RQ2).
+\item Fine-tuning closes most of the dense gap; frozen E5's train--dev gap reappears unexplained.
+\item Failures: sparse judgements and missing vocabulary more than drift (RQ3).
+\item Limits: reused dev split, lexical novelty, sparse qrels, duplicates, draft error labels.
+\item Next: cross-fitted fine-tuned candidates, LLM rewriting on drift turns, pooled judgements.
+\end{itemize}
+\note{We keep observations apart from explanations: the redundancy of the prior and the weakness of lexical novelty are hypotheses, not findings.}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{center}
+\Large History helps through its \textbf{answers},\\ not through learning when to forget.
+\end{center}
+\vspace{3mm}
+\normalsize A careful negative result: every choice on training folds, one dev scoring per system, hypotheses fixed in advance. It tells future systems where to spend effort: recall, judgements and semantic focus change, not lexical gates.
+\note{What we learned is as useful as a win: the obvious fix for drift does not work lexically, and the evaluation itself (sparse qrels) limits what any ranker can show here.}
+\end{frame}
+
+\end{document}

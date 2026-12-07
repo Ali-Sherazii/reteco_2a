@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lr}\toprule
+Step & Cost\\\midrule
+\multicolumn{2}{l}{\emph{CPU (laptop, Python)}}\\
+BM25 indexing, 11 corpora & 233 s\\
+Candidates and features, all turns & 74 s\\
+Fit one \sys{} head (L-BFGS-B) & 5.7 s\\
+\sys{} per turn (median / p95) & 16 / 29 ms\\
+BM25 + history per turn (median / p95) & 6 / 12 ms\\
+Peak resident memory & 0.7 GB\\
+\midrule\multicolumn{2}{l}{\emph{GPU (one NVIDIA L4, Modal)}}\\
+S8--S10 (train and dev) & 26 min\\
+S11 epoch selection & 57 min\\
+S11 cancelled run (redone) & 8 min\\
+S11 final training and retrieval & 32 min\\
+Total GPU container time & 2.05 h (\$2.82)\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Computational cost. Latency excludes the offline index build. GPU cost uses Modal's list prices for an L4 container with 8 cores and 32 GiB.}\label{tab:cost}
+\end{table}

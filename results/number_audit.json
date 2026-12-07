@@ -1,0 +1,421 @@
+{
+ "paper/main.tex": [
+  {
+   "line": 21,
+   "remaining": [
+    "\\newcommand{\\todo}[1]{\\textcolor{red}{[TODO:",
+    "#1]}}"
+   ],
+   "text": "\\newcommand{\\todo}[1]{\\textcolor{red}{[TODO: #1]}}"
+  },
+  {
+   "line": 28,
+   "remaining": [
+    "\\texttt{456571,",
+    "459766,",
+    "463673,",
+    "475468}}"
+   ],
+   "text": "\\texttt{456571, 459766, 463673, 475468}}"
+  },
+  {
+   "line": 34,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Conversational passage retrieval must decide how much of the dialogue history to trust for each new question. We test \\sys{}, a linear pairwise re-ranker that a"
+  },
+  {
+   "line": 39,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "In conversational passage retrieval, a system ranks passages for each turn of a dialogue. The current question is often short and refers back to earlier turns, "
+  },
+  {
+   "line": 41,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Our earlier design, \\sys{} \\citep{tariq2026a2}, turns this observation into a ranker. It keeps full-history BM25 as a retrieval branch, adds a branch for the cu"
+  },
+  {
+   "line": 45,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "We ask three questions. RQ1: does novelty-gated history weighting improve ranking over full-history BM25 and over a pointwise logistic-regression re-ranker? RQ2"
+  },
+  {
+   "line": 47,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "The answers are mostly negative for the gating idea. \\sys{} beats full-history BM25 by a small but reliable margin and does not beat the same pairwise ranker wi"
+  },
+  {
+   "line": 52,
+   "remaining": [
+    "BM25's",
+    "BM25"
+   ],
+   "text": "BRIGHT \\citep{su2025bright} collects questions whose relevant documents can only be found by reasoning about the question rather than by matching its words. Str"
+  },
+  {
+   "line": 55,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "BM25 \\citep{robertson2009bm25} is the organisers' reference system. Learning to rank from pairwise preferences goes back to RankNet \\citep{burges2005ranknet}; o"
+  },
+  {
+   "line": 85,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Let $B_c(p)$ and $B_h(p)$ be the BM25 scores of passage $p$ for the current question and for the question followed by the full history. The candidate set is"
+  },
+  {
+   "line": 98,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "where $r_{t-1}(p)$ is the rank of $p$ in the previous turn's full-history BM25 list. On a first turn $\\nu_t=1$ and $u_t=0$. The prior resets at every conversati"
+  },
+  {
+   "line": 101,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Features are standardised with means and scales fitted on the fitting candidates only, giving $z(q,p)$, and the score is $s(q,p)=w^\\top z(q,p)$. For each eligib"
+  },
+  {
+   "line": 114,
+   "remaining": [
+    "box/.style={draw=black!55,"
+   ],
+   "text": "box/.style={draw=black!55, rounded corners=2pt, align=center, font=\\scriptsize, text width=6.9cm, inner sep=3pt},"
+  },
+  {
+   "line": 115,
+   "remaining": [
+    "black!60}]"
+   ],
+   "text": "arr/.style={-{Stealth[length=1.6mm]}, black!60}]"
+  },
+  {
+   "line": 116,
+   "remaining": [
+    "fill=black!4]"
+   ],
+   "text": "\\node[box, fill=black!4] (in) {Current question $q_t$, supplied history $H_t$ (earlier questions and answers), domain corpus};"
+  },
+  {
+   "line": 117,
+   "remaining": [
+    "{BM25"
+   ],
+   "text": "\\node[box, below=of in] (bm) {BM25 with A1 analysis: $B_c$ for $q_t$, $B_h$ for $q_t\\oplus H_t$ \\hfill \\emph{fixed}};"
+  },
+  {
+   "line": 119,
+   "remaining": [
+    "(BM25"
+   ],
+   "text": "\\node[box, below=of cand] (feat) {Base features (BM25 views, coverage, length, cue interactions) plus prior, gated prior and drift match from novelty and the pr"
+  },
+  {
+   "line": 120,
+   "remaining": [
+    "fill=teal!10,"
+   ],
+   "text": "\\node[box, fill=teal!10, below=of feat] (model) {Fit-only standardisation and linear scorer $w^\\top z$, pairwise logistic loss (Eq.~\\ref{eq:loss}) \\hfill \\emph{"
+  },
+  {
+   "line": 131,
+   "remaining": [
+    "BM25",
+    "BM25",
+    "BM25"
+   ],
+   "text": "BM25 uses $k_1=\\R{cfg.k1}$ and $b=\\R{cfg.b}$ with the analyser and query weighting of our first assignment. The Assignment~2 protocol specified a different anal"
+  },
+  {
+   "line": 134,
+   "remaining": [
+    "BM25",
+    "-small-v2",
+    "-small-v2"
+   ],
+   "text": "Table~\\ref{tab:main} lists all systems. S1 to S3 are BM25 with the current question, with the question and the full history, and with the question and the earli"
+  },
+  {
+   "line": 140,
+   "remaining": [
+    "0,",
+    "BM25"
+   ],
+   "text": "We report nDCG@10, Recall@10, Recall@100, MRR@10 and candidate recall with one evaluator, which agrees with pytrec\\_eval on every turn. Three comparisons were d"
+  },
+  {
+   "line": 143,
+   "remaining": [
+    "L4"
+   ],
+   "text": "The lexical pipeline runs on a laptop CPU. The dense systems used one NVIDIA L4 GPU for \\R{cost.gpuh} container hours in total (Appendix Table~\\ref{tab:cost})."
+  },
+  {
+   "line": 146,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Six departures from the Assignment~2 protocol are logged with their likely effects. Two implementation changes (one BM25 index for both configurations, and an o"
+  },
+  {
+   "line": 152,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Table~\\ref{tab:main} gives the development results. Full-history BM25 reaches \\R{S2.ndcg10}, close to our first assignment and above the organisers' Lucene run "
+  },
+  {
+   "line": 156,
+   "remaining": [
+    "BM25",
+    "BM25"
+   ],
+   "text": "Table~\\ref{tab:primary} gives the primary comparisons. \\sys{} beats full-history BM25 by \\R{P1.delta4}, with an interval of \\R{P1.ci4} that excludes zero; the d"
+  },
+  {
+   "line": 158,
+   "remaining": [
+    "BM25",
+    "0"
+   ],
+   "text": "The frozen dense retriever with history reaches \\R{S8h.ndcg10}, far below BM25 with history, and neither fusion (S9) nor the cross-encoder (S10) closes the gap."
+  },
+  {
+   "line": 163,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\caption{Dev nDCG@10 by turn position (mean over turns; learned systems averaged over seeds). BM25 with history, the classical LR and \\sys{} overlap at every po"
+  },
+  {
+   "line": 169,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "A frozen model should score alike on training and development conversations. Frozen E5 with history scores \\R{gap.S8h} higher on training conversations ($p=\\R{g"
+  },
+  {
+   "line": 222,
+   "remaining": [
+    "BM25",
+    "BM25",
+    "BM25"
+   ],
+   "text": "Table~\\ref{tab:compare} labels each comparison by how well it is aligned. The organisers' BM25 runs use the same split, corpus, qrels and metric with Lucene's a"
+  },
+  {
+   "line": 225,
+   "remaining": [
+    "BM25",
+    "BM25"
+   ],
+   "text": "\\sys{} has \\R{feat.all} weights, and they are stable across seeds (Appendix Table~\\ref{tab:coef}). The full-history BM25 scores carry the largest positive weigh"
+  },
+  {
+   "line": 228,
+   "remaining": [
+    "BM25",
+    "BM25"
+   ],
+   "text": "Appendix Table~\\ref{tab:cost} gives the costs. \\sys{} adds a few milliseconds per turn to BM25 on a laptop CPU (median \\R{cost.latmed} against \\R{cost.bm25med}~"
+  },
+  {
+   "line": 233,
+   "remaining": [
+    "BM25",
+    "BM25",
+    "BM25"
+   ],
+   "text": "The strongest finding is that the earlier answers are what make the history useful: without them, candidate recall and nDCG@10 drop sharply (A7). The second is "
+  },
+  {
+   "line": 242,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every s"
+  },
+  {
+   "line": 246,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-track 2a. It improves on full-history BM25 by less than our practical threshold and"
+  },
+  {
+   "line": 255,
+   "remaining": [
+    "BM25",
+    "BM25",
+    "BM25",
+    "BM25"
+   ],
+   "text": "The base features reconstruct the feature families of our first assignment under one definition per feature: the raw and maximum-normalised full-history BM25 sc"
+  },
+  {
+   "line": 275,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 development scores reprod"
+  }
+ ],
+ "slides/content.tex": [
+  {
+   "line": 5,
+   "remaining": [
+    "1"
+   ],
+   "text": "\\subtitle{Testing novelty-gated history priors for conversational passage ranking\\\\SemEval-2027 Task 1 (RETECO), sub-track 2a}"
+  },
+  {
+   "line": 8,
+   "remaining": [
+    "3}"
+   ],
+   "text": "\\date{Assignment 3}"
+  },
+  {
+   "line": 20,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\item The question alone is weak: BM25 on the current question scores \\R{S1.ndcg10} nDCG@10."
+  },
+  {
+   "line": 21,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\item Adding the full history lifts BM25 to \\R{S2.ndcg10}, because earlier answers restate gold facts."
+  },
+  {
+   "line": 24,
+   "remaining": [
+    "1."
+   ],
+   "text": "\\note{Numbers here are dev macro nDCG@10 from our own runs. The history jump was already the main finding of Assignment 1. Drift was the main later-turn error w"
+  },
+  {
+   "line": 33,
+   "remaining": [
+    "1:"
+   ],
+   "text": "\\item The development split was seen in Assignment 1: we treat it as a reused benchmark."
+  },
+  {
+   "line": 50,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\item[RQ1] Does novelty-gated history weighting beat full-history BM25 and a pointwise LR?"
+  },
+  {
+   "line": 62,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\item Candidates: top \\R{cfg.candk} of BM25 for $q_t$ $\\cup$ top \\R{cfg.candk} for $q_t\\oplus H_t$."
+  },
+  {
+   "line": 63,
+   "remaining": [
+    "(BM25"
+   ],
+   "text": "\\item \\R{feat.base} base features (BM25 views, coverage, length, cues)."
+  },
+  {
+   "line": 72,
+   "remaining": [
+    "black!60}]"
+   ],
+   "text": "\\begin{tikzpicture}[node distance=2mm, box/.style={draw=black!55, rounded corners=2pt, align=center, font=\\scriptsize, text width=4.6cm, inner sep=2pt}, arr/.st"
+  },
+  {
+   "line": 73,
+   "remaining": [
+    "fill=black!4]"
+   ],
+   "text": "\\node[box, fill=black!4] (a) {$q_t$, $H_t$, corpus};"
+  },
+  {
+   "line": 74,
+   "remaining": [
+    "{BM25:"
+   ],
+   "text": "\\node[box, below=of a] (b) {BM25: current and full history};"
+  },
+  {
+   "line": 77,
+   "remaining": [
+    "fill=teal!10,"
+   ],
+   "text": "\\node[box, fill=teal!10, below=of d] (e) {$w^\\top z$, pairwise loss (trained)};"
+  },
+  {
+   "line": 96,
+   "remaining": [
+    "\\note{BM25",
+    "1's",
+    "BM25"
+   ],
+   "text": "\\note{BM25 settings were chosen on training turns only; Assignment 1's BM25 and LR dev numbers reproduce exactly through this code.}"
+  },
+  {
+   "line": 103,
+   "remaining": [
+    "0\\\\"
+   ],
+   "text": "System & nDCG@10 & R@100\\\\"
+  },
+  {
+   "line": 105,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "S2 BM25 + history & \\R{S2.ndcg10} & \\R{S2.recall100}\\\\"
+  },
+  {
+   "line": 116,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "\\note{Drift-PR is the best system by a hair, tied with the pairwise base. The gain over BM25 with history is reliable but below the practical threshold. Seeds c"
+  },
+  {
+   "line": 151,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "Organisers' BM25 + history & direct & \\R{ext.orghist} & \\R{S2.ndcg10}\\\\"
+  },
+  {
+   "line": 152,
+   "remaining": [
+    "BM25"
+   ],
+   "text": "RECOR BM25 + history & approximate & \\R{ext.recorbm25} & \\R{S2.ndcg10}\\\\"
+  },
+  {
+   "line": 159,
+   "remaining": [
+    "L4"
+   ],
+   "text": "Cost: \\sys{} \\R{cost.latmed}~ms per turn on a laptop CPU; dense systems \\R{cost.gpuh} L4 hours."
+  }
+ ]
+}

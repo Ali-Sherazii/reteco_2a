@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llccc}\toprule
+& Category & Flagged & Primary & BRIGHT / SE\\\midrule
+E1 & Retrieval miss (no gold in $C_t$) & 68 (17\%) & 68 & 39 / 29\\
+E2 & Duplicate-text miss & 6 (1\%) & 6 & 6 / 0\\
+E3 & History drift & 76 (18\%) & 62 & 43 / 19\\
+E4 & Prior over-persistence & 197 (48\%) & 136 & 59 / 77\\
+E5 & Vocabulary or reasoning gap & 175 (42\%) & 104 & 68 / 36\\
+E7 & None of E1--E5 & -- & 36 & 11 / 25\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Automatic error categories for the 412 failing dev turns of \sys{} (seed 42; nDCG@10 $<$ 0.5), defined before any example was read. Flags can co-occur; the primary category is the first match in the order E1--E5. E6 (plausible but unjudged) needs a reader.}\label{tab:errors}
+\end{table}

@@ -1,0 +1,585 @@
+"""Generate every LaTeX table and in-text number from results files.
+
+    python scripts/make_tables.py
+
+Writes tables/*.tex and paper/macros.tex (copied to slides/ too). In the text a number is
+written \\R{key}; an unknown key prints ??key in bold and raises a LaTeX warning, so a missing
+result can never be silently replaced by a typed number.
+"""
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import numpy as np  # noqa: E402
+
+R = ROOT / "results"
+T = ROOT / "tables"
+MAC = {}
+
+
+def J(p):
+    return json.loads((R / p).read_text(encoding="utf-8"))
+
+
+def C(p):
+    return json.loads((ROOT / p).read_text(encoding="utf-8"))
+
+
+def put(key, value):
+    if key in MAC and MAC[key] != value:
+        raise ValueError(f"macro {key} defined twice with different values")
+    MAC[key] = value
+
+
+def f3(x):
+    return f"{x:.3f}"
+
+
+def f4(x):
+    return f"{x:.4f}"
+
+
+def sg(x, d=3):
+    return f"{x:+.{d}f}"
+
+
+def ci(c, d=3):
+    return f"[{c[0]:+.{d}f}, {c[1]:+.{d}f}]"
+
+
+def num(n):
+    return f"{n:,}".replace(",", "{,}")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}\\%"
+
+
+def pval(p):
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def tex(s):
+    s = re.sub(r"-{3,}", " ", s)
+    s = s.replace("\\", " ").replace("&", "\\&").replace("%", "\\%").replace("$", "\\$").replace("#", "\\#")
+    s = s.replace("_", "\\_").replace("{", "(").replace("}", ")").replace("~", "-").replace("^", "")
+    return re.sub(r"[^\x20-\x7e]", lambda m: {"’": "'", "‘": "'", "“": "``", "”": "''",
+                                             "—": "--", "–": "--", "°": "$^\\circ$"}.get(m.group(), ""), s)
+
+
+def write(name, lines, scale=None):
+    """Every tabular is shrunk (never enlarged) to fit its column or, for table*, the page."""
+    T.mkdir(exist_ok=True)
+    text = "\n".join(lines)
+    width = scale or ("\\textwidth" if "table*" in text else "\\columnwidth")
+    text = text.replace("\\begin{tabular}", "\\begin{adjustbox}{max width=" + width + "}\n\\begin{tabular}", 1)
+    text = text.replace("\\end{tabular}", "\\end{tabular}\n\\end{adjustbox}", 1)
+    (T / f"{name}.tex").write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
+SYS = {"S1_bm25_current": "S1 BM25, current question", "S2_bm25_history": "S2 BM25 + history",
+       "S3_bm25_prev_questions": "S3 BM25 + earlier questions", "S4_classical_lr": "S4 Classical LR (12)",
+       "S4b_classical_lr_hist100": "S4b Classical LR (12), hist.\\ top 100",
+       "S5_pairwise_base": "S5 Pairwise base (12)", "S6_pointwise_all": "S6 Pointwise-all (15)",
+       "S7_drift_pr": "S7 \\sys{} (15)", "S8_e5_current": "S8 E5 frozen, current", "S8_e5_history": "S8 E5 frozen + history",
+       "S9_rrf_bm25_e5": "S9 RRF (S2, S8 + history)", "S10_ce_minilm": "S10 MiniLM CE over S9 top 50",
+       "S11_e5ft_current": "S11 E5 fine-tuned, current", "S11_e5ft_history": "S11 E5 fine-tuned + history"}
+SHORT = {"S1_bm25_current": "S1", "S2_bm25_history": "S2", "S3_bm25_prev_questions": "S3", "S4_classical_lr": "S4",
+         "S4b_classical_lr_hist100": "S4b", "S5_pairwise_base": "S5", "S6_pointwise_all": "S6", "S7_drift_pr": "S7",
+         "S8_e5_current": "S8c", "S8_e5_history": "S8h", "S9_rrf_bm25_e5": "S9", "S10_ce_minilm": "S10",
+         "S11_e5ft_current": "S11c", "S11_e5ft_history": "S11h"}
+LEARNED = {"S4_classical_lr", "S4b_classical_lr_hist100", "S5_pairwise_base", "S6_pointwise_all", "S7_drift_pr"}
+DOM = {"biology": "Biology", "earth_science": "Earth science", "economics": "Economics", "psychology": "Psychology",
+       "robotics": "Robotics", "sustainable_living": "Sustainable living", "drones": "Drones", "hardware": "Hardware",
+       "law": "Law", "medicalsciences": "Medical sciences", "politics": "Politics"}
+DOM_ORDER = list(DOM)
+
+
+def config_macros():
+    cfg, dense, ft = C("configs/main.json"), C("configs/dense.json"), C("configs/finetune.json")
+    put("cfg.candk", str(cfg["candidate_k"]))
+    put("cfg.candmax", str(2 * cfg["candidate_k"]))
+    put("cfg.hard", str(cfg["hard_negatives"]))
+    put("cfg.rand", str(cfg["random_negatives"]))
+    put("cfg.maxiter", str(cfg["max_iterations"]))
+    put("cfg.lambdas", ", ".join(str(x) for x in cfg["lambda_grid"]))
+    put("cfg.seeds", ", ".join(str(x) for x in cfg["seeds"]))
+    put("cfg.nseeds", str(len(cfg["seeds"])))
+    put("cfg.cvseed", str(cfg["cv_seed"]))
+    put("cfg.draws", num(cfg["bootstrap_draws"]))
+    put("cfg.bootseed", str(cfg["bootstrap_seed"]))
+    put("cfg.threshold", str(cfg["practical_threshold"]))
+    put("cfg.nfolds", str(len(json.loads((ROOT / cfg["folds"]).read_text(encoding="utf-8"))["folds"]["drones"])))
+    put("cfg.foldseed", str(cfg["fold_seed"]))
+    put("cfg.histdepth", num(cfg["history_depth"]))
+    put("cfg.window", str(dense["max_seq_len"]))
+    put("cfg.rrfk", str(dense["rrf_k"]))
+    put("cfg.cek", str(dense["ce_k"]))
+    put("cfg.cetokens", str(dense["ce_query_tokens"]))
+    put("cfg.ftlr", "2\\times10^{-5}" if ft["lr"] == 2e-5 else str(ft["lr"]))
+    put("cfg.ftbatch", str(ft["batch_size"]))
+    put("cfg.ftepochs", str(ft["max_epochs"]))
+    put("cfg.ftwd", str(ft["weight_decay"]))
+    put("cfg.ftwarm", str(int(100 * ft["warmup_fraction"])) + "\\%")
+    put("cfg.ftscale", str(int(ft["scale"])))
+    put("cfg.ftseed", str(ft["ft_seed"]))
+    put("cfg.ftneg", str(ft["hard_negatives_from"]["S2_bm25_history"]))
+    put("cfg.revision", cfg["data_revision"][:8])
+    import inspect
+    from src.retrieval import BM25Index
+    sig = inspect.signature(BM25Index.__init__).parameters
+    put("cfg.k1", str(sig["k1"].default))
+    put("cfg.b", str(sig["b"].default))
+    put("cfg.failthr", str(J("errors/summary.json")["failure_threshold_ndcg10"]))
+    put("cfg.alpha", str(J("stats/ablations.json")["alpha"]))
+    put("cfg.ninetyfive", "95\\%")
+
+
+def data_tables():
+    a = J("data_audit.json")
+    cand = J("candidates/main.json")
+    t = a["totals"]
+    put("data.passages", num(t["passages"]))
+    put("data.dup", num(t["duplicate_texts"]))
+    put("data.dupshare", pct(a["duplicate_share_total"]))
+    put("data.convtr", num(t["train_conversations"]))
+    put("data.convdev", num(t["dev_conversations"]))
+    put("data.turnstr", num(t["train_scored_turns"]))
+    put("data.turnsdev", num(t["dev_scored_turns"]))
+    put("data.domains", str(len(a["domains"])))
+    put("data.bright", str(sum(d["source"] == "BRIGHT" for d in a["domains"].values())))
+    put("data.se", str(sum(d["source"] != "BRIGHT" for d in a["domains"].values())))
+    put("data.missingids", str(t["train_missing_gold_ids_in_benchmark"] + t["dev_missing_gold_ids_in_benchmark"]))
+    put("data.missingocc", str(t["train_missing_gold_occurrences_in_benchmark"] + t["dev_missing_gold_occurrences_in_benchmark"]))
+    put("data.shared", str(t["gold_in_both_train_and_dev"]))
+    j = a["consecutive_gold_jaccard_all"]
+    pairs = j["train"]["pairs"] + j["dev"]["pairs"]
+    w = lambda k: (j["train"][k] * j["train"]["pairs"] + j["dev"][k] * j["dev"]["pairs"]) / pairs  # noqa: E731
+    put("data.jpairs", num(pairs))
+    put("data.jmean", f"{w('mean'):.2f}")
+    put("data.jident", pct(w("identical_share")))
+    put("data.jdisj", pct(w("disjoint_share")))
+    hd = a["history_words_by_depth"]["dev"]
+    put("data.hist3", f"{hd['3']['median']:.0f}")
+    put("data.histover", pct(np.mean([hd[k]["share_over_512_tokens"] for k in hd]), 0))
+    m = cand["macro"]
+    put("cand.uniondev", f3(m["dev"]["candidate_recall"]))
+    put("cand.uniontr", f3(m["train"]["candidate_recall"]))
+    put("cand.histdev", f3(m["dev"]["recall_history_top100"]))
+    put("cand.curdev", f3(m["dev"]["recall_current_top100"]))
+    put("cand.hist1000dev", f3(m["dev"]["recall_history_top1000"]))
+    put("cand.gain", f3(m["dev"]["candidate_recall"] - m["dev"]["recall_history_top100"]))
+    put("cand.mean", f"{np.mean([d['splits']['dev']['candidates_mean'] for d in cand['domains'].values()]):.0f}")
+    put("cand.missdev", pct(1 - m["dev"]["candidate_recall"], 0))
+    a7 = J("candidates/abl_a7_no_answers.json")["macro"]["dev"]["candidate_recall"]
+    put("cand.a7dev", f3(a7))
+    L = ["\\begin{table*}[t]\\centering\\small", "\\begin{tabular}{llrrrrr}\\toprule",
+         "Domain & Source & Passages & Dup.\\ \\% & Conv.\\ (train/dev) & Turns (train/dev) & Cand.\\ recall (dev)\\\\\\midrule"]
+    for i, d in enumerate(DOM_ORDER):
+        r = a["domains"][d]
+        if i == 6:
+            L.append("\\midrule")
+        L.append(f"{DOM[d]} & {r['source']} & {num(r['passages'])} & {100 * r['duplicate_share']:.1f} & "
+                 f"{r['splits']['train']['conversations']} / {r['splits']['dev']['conversations']} & "
+                 f"{r['splits']['train']['scored_turns']} / {r['splits']['dev']['scored_turns']} & "
+                 f"{f3(cand['domains'][d]['splits']['dev']['candidate_recall'])}\\\\")
+    L += ["\\midrule", f"All & & {num(t['passages'])} & {100 * a['duplicate_share_total']:.1f} & {t['train_conversations']} / "
+          f"{t['dev_conversations']} & {num(t['train_scored_turns'])} / {t['dev_scored_turns']} & {f3(m['dev']['candidate_recall'])}\\\\",
+          "\\bottomrule\\end{tabular}",
+          "\\caption{Data audit of the eleven Track~2 domains (RETECO v1.1). Dup.\\ \\%: passages whose lower-cased, "
+          "whitespace-normalised text repeats an earlier passage. Cand.\\ recall: share of gold passages inside the "
+          "union candidate set $C_t$ (macro average in the last row); it bounds every re-ranker.}\\label{tab:data}",
+          "\\end{table*}"]
+    write("tab_data", L)
+
+
+def main_tables():
+    mt = J("dev/main_table.json")
+    for n, e in mt.items():
+        k = SHORT.get(n, n)
+        for m in ("ndcg10", "recall10", "recall100", "mrr10", "candidate_recall"):
+            put(f"{k}.{m}", f3(e[m]["mean"]))
+            put(f"{k}.{m}4", f4(e[m]["mean"]))
+        if e["ndcg10"]["sd"] is not None:
+            put(f"{k}.sd", f4(e["ndcg10"]["sd"]))
+    put("sd.max", f4(max(mt[n]["ndcg10"]["sd"] for n in LEARNED)))
+    from src.drift import BASE_FEATURES, FEATURES
+    put("feat.base", str(len(BASE_FEATURES)))
+    put("feat.all", str(len(FEATURES)))
+    best = max(mt[n]["ndcg10"]["mean"] for n in SYS if n in mt)
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3.2pt}",
+         "\\begin{tabular}{lccccc}\\toprule", "System & nDCG@10 & SD & R@10 & R@100 & MRR@10\\\\\\midrule"]
+    groups = [("Lexical", ["S1_bm25_current", "S2_bm25_history", "S3_bm25_prev_questions"]),
+              ("Learned re-rankers", ["S4_classical_lr", "S4b_classical_lr_hist100", "S5_pairwise_base", "S6_pointwise_all", "S7_drift_pr"]),
+              ("Pretrained", ["S8_e5_current", "S8_e5_history", "S9_rrf_bm25_e5", "S10_ce_minilm", "S11_e5ft_current", "S11_e5ft_history"])]
+    for gi, (g, names) in enumerate(groups):
+        if gi:
+            L.append("\\midrule")
+        L.append(f"\\multicolumn{{6}}{{l}}{{\\emph{{{g}}}}}\\\\")
+        for n in names:
+            e = mt[n]
+            nd = f3(e["ndcg10"]["mean"])
+            nd = f"\\textbf{{{nd}}}" if e["ndcg10"]["mean"] == best else nd
+            sd = f4(e["ndcg10"]["sd"]) if e["ndcg10"]["sd"] is not None else "--"
+            L.append(f"{SYS[n]} & {nd} & {sd} & {f3(e['recall10']['mean'])} & {f3(e['recall100']['mean'])} & {f3(e['mrr10']['mean'])}\\\\")
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Official dev split (a reused benchmark), domain-macro averages. Learned systems: mean over three seeds; "
+          "SD is the sample SD of nDCG@10 over seeds, shown to four decimals (an SD of 0.0000 means identical rankings, not zero "
+          "uncertainty). Re-rankers S4--S7 order the union candidates $C_t$ except S4b.}\\label{tab:main}", "\\end{table}"]
+    write("tab_main", L, scale="\\columnwidth")
+    # per-domain (appendix, four decimals)
+    cols = ["S2_bm25_history", "S4_classical_lr", "S5_pairwise_base", "S7_drift_pr", "S8_e5_history", "S9_rrf_bm25_e5",
+            "S10_ce_minilm", "S11_e5ft_history"]
+    L = ["\\begin{table*}[t]\\centering\\small", "\\begin{tabular}{l" + "c" * len(cols) + "}\\toprule",
+         "Domain & " + " & ".join(SHORT[c] for c in cols) + "\\\\\\midrule"]
+    for i, d in enumerate(DOM_ORDER):
+        if i == 6:
+            L.append("\\midrule")
+        vals = [mt[c]["per_domain_ndcg10"][d] for c in cols]
+        b = max(vals)
+        L.append(DOM[d] + " & " + " & ".join(f"\\textbf{{{f4(v)}}}" if v == b else f4(v) for v in vals) + "\\\\")
+    src = {s: [mt[c]["by_source_ndcg10"][s] for c in cols] for s in ("BRIGHT", "StackExchange")}
+    L += ["\\midrule"] + [f"{s} (macro) & " + " & ".join(f4(v) for v in vals) + "\\\\" for s, vals in src.items()]
+    L += ["All (macro) & " + " & ".join(f4(mt[c]["ndcg10"]["mean"]) for c in cols) + "\\\\",
+          "\\bottomrule\\end{tabular}",
+          "\\caption{Dev nDCG@10 per domain (learned systems: mean over seeds); BRIGHT domains first. Best per row in bold. "
+          "S8h, S11h: E5 with history.}\\label{tab:domains}", "\\end{table*}"]
+    write("tab_domains", L)
+    for s in ("BRIGHT", "StackExchange"):
+        for c in ("S2_bm25_history", "S4_classical_lr", "S7_drift_pr", "S9_rrf_bm25_e5", "S11_e5ft_history"):
+            put(f"{SHORT[c]}.{s.lower()}", f3(mt[c]["by_source_ndcg10"][s]))
+    dp = mt["S7_drift_pr"]["by_depth_ndcg10"]
+    put("S7.depth1", f3(dp["1"]["mean"]))
+    put("S2.depth1", f3(mt["S2_bm25_history"]["by_depth_ndcg10"]["1"]["mean"]))
+
+
+def stats_tables():
+    p = J("stats/primary.json")
+    fv = J("stats/fold_variation.json")
+    rob = J("robustness.json")
+    put("rob.minn", str(rob["descriptive_below_turns"]))
+    names = {"P1": "\\sys{} $-$ BM25 + history (S2)", "P2": "\\sys{} $-$ classical LR (S4)", "P3": "\\sys{} $-$ pairwise base (S5)"}
+    fold_of = {"P1": "S2_bm25_history", "P2": "S4_classical_lr", "P3": "S5_pairwise_base"}
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{2.6pt}", "\\begin{tabular}{lcccc}\\toprule",
+         "Comparison & $\\Delta$ & 95\\% CI & $\\Delta{\\le}0$ & Folds $+$\\\\\\midrule"]
+    for pid, c in p["comparisons"].items():
+        put(f"{pid}.delta", sg(c["delta"]))
+        put(f"{pid}.delta4", sg(c["delta"], 4))
+        put(f"{pid}.ci", ci(c["ci95"]))
+        put(f"{pid}.ci4", ci(c["ci95"], 4))
+        put(f"{pid}.lo", sg(c["ci95"][0]))
+        put(f"{pid}.hi", sg(c["ci95"][1]))
+        put(f"{pid}.share", f3(c["share_le_zero"]))
+        b, t_, w = c["turns_better_tied_worse"]
+        put(f"{pid}.better", str(b))
+        put(f"{pid}.tied", str(t_))
+        put(f"{pid}.worse", str(w))
+        fd = fv["differences_vs_S7"][fold_of[pid]]
+        put(f"{pid}.foldmean", sg(fd["mean"]))
+        put(f"{pid}.foldpos", str(fd["folds_positive"]))
+        rc = rob["comparisons"][pid]
+        put(f"{pid}.cellspos", str(rc["cells_positive"]))
+        put(f"{pid}.cells", str(rc["cells_total"]))
+        put(f"{pid}.bright", sg(rc["source"]["BRIGHT"]["delta"]))
+        put(f"{pid}.se", sg(rc["source"]["StackExchange"]["delta"]))
+        L.append(f"{pid}: {names[pid]} & {sg(c['delta'], 4)} & {ci(c['ci95'], 4)} & {f3(c['share_le_zero'])} & {fd['folds_positive']}/5\\\\")
+    L += ["\\bottomrule\\end{tabular}",
+          f"\\caption{{Primary comparisons, declared before the dev runs. $\\Delta$: dev domain-macro nDCG@10 difference on "
+          f"seed-averaged per-turn scores; 95\\% percentile interval of a paired bootstrap that resamples conversations within "
+          f"each domain ({num(p['draws'])} draws, seed {p['seed']}). $\\Delta{{\\le}}0$: share of draws at or below zero "
+          f"(descriptive, not a $p$-value). Folds $+$: training folds where the out-of-fold difference is positive. Differences are "
+          f"shown to four decimals because they are small.}}"
+          "\\label{tab:primary}", "\\end{table}"]
+    write("tab_primary", L, scale="\\columnwidth")
+    s7 = fv["systems"]["S7_drift_pr"]
+    put("S7.oof", f3(s7["mean"]))
+    put("S7.oofsd", f3(s7["sd"]))
+    put("S7.lambda", str(s7["lambda"]))
+    L = ["\\begin{table}[t]\\centering\\small", "\\begin{tabular}{lccc}\\toprule",
+         "System & $\\lambda$ & OOF nDCG@10 & SD (folds)\\\\\\midrule"]
+    base = J("cv/baselines.json")["S2_bm25_history"]
+    L.append(f"S2 BM25 + history & -- & {f4(base['mean'])} & {f4(base['sd'])}\\\\")
+    for n, v in fv["systems"].items():
+        specs = C("configs/systems.json")["ablations"]
+        lab = SYS.get(n) or (n.split("_")[0] + " " + specs[n]["label"] if n in specs else n.replace("_", "\\_"))
+        L.append(f"{lab} & {v['lambda']} & {f4(v['mean'])} & {f4(v['sd'])}\\\\")
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Training folds: chosen $\\lambda$ and out-of-fold domain-macro nDCG@10 (mean and SD over the five "
+          "folds, seed 42). No dev turn is involved.}\\label{tab:folds}", "\\end{table}"]
+    write("tab_folds", L)
+
+
+def ablation_table():
+    ab = J("stats/ablations.json")["results"]
+    reg = J("ablations.json")["ablations"]
+    eff = {"A7_no_answers": "cand.+ord.", "A8_history_candidates": "cand.", "A10_frozen_vs_finetuned_e5": "retriever"}
+    L = ["\\begin{table*}[t]\\centering\\small", "\\begin{tabular}{llp{6.1cm}cccc}\\toprule",
+         "ID & Removed or changed & Registered hypothesis & Effect on & $\\Delta$ & 95\\% CI & $p_\\mathrm{Holm}$ / outcome\\\\\\midrule"]
+    label = {"A1_no_prior": "prior, gated prior", "A2_no_drift": "gated prior, drift match", "A3_prior_no_gating": "gated prior",
+             "A4_pairwise_base": "all three new features", "A5_pointwise_all": "pairwise $\\to$ pointwise loss",
+             "A6_no_length": "length feature", "A7_no_answers": "answers in history", "A8_history_candidates": "current-question branch",
+             "A9_unweighted_pairs": "domain/query weights", "A10_frozen_vs_finetuned_e5": "E5 fine-tuning (S11 vs S8)"}
+    for aid, r in ab.items():
+        k = aid.split("_")[0]
+        put(f"{k}.delta", sg(r["delta_a_minus_b"]))
+        put(f"{k}.delta4", sg(r["delta_a_minus_b"], 4))
+        put(f"{k}.ci", ci(r["ci95"]))
+        put(f"{k}.ci4", ci(r["ci95"], 4))
+        put(f"{k}.p", pval(r["p_two_sided"]))
+        put(f"{k}.pholm", pval(r["p_holm"]))
+        put(f"{k}.outcome", r["outcome"])
+        out = {"supported": "supported", "not supported": "not supported",
+               "significant but practically negligible": "negligible", "opposite direction": "opposite"}[r["outcome"]]
+        L.append(f"{k} & {label[aid]} & {tex(reg[aid]['hypothesis'])} & {eff.get(aid, 'order')} & {sg(r['delta_a_minus_b'], 4)} & "
+                 f"{ci(r['ci95'], 4)} & {pval(r['p_holm'])} {out}\\\\")
+    put("abl.nsupported", str(sum(r["outcome"] == "supported" for r in ab.values())))
+    put("abl.n", str(len(ab)))
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Ablations. Hypotheses were registered before any ablation was fitted (\\texttt{results/ablations.json}). "
+          "$\\Delta$ is \\sys{} minus the ablation on dev nDCG@10 (A10: S11 minus S8), so a positive value means the removed "
+          "part helped. Paired conversation sign-flip test stratified by domain, Holm-corrected over the ten ablations; "
+          "``supported'' requires $p_\\mathrm{Holm}<0.05$ and $\\Delta\\ge0.01$. A4 and A5 are S5 and S6. Differences to four decimals.}\\label{tab:ablation}",
+          "\\end{table*}"]
+    write("tab_ablation", L, scale="\\textwidth")
+    a = ab
+    put("A6.q1", sg(a["A6_no_length"]["by_gold_length_quartile"]["Q1"]["delta"]))
+    put("A6.q4", sg(a["A6_no_length"]["by_gold_length_quartile"]["Q4"]["delta"]))
+    put("A8.nov3", sg(a["A8_history_candidates"]["by_novelty_bin"]["[0.5,0.75)"]["delta"]))
+    put("A9.gold1", sg(a["A9_unweighted_pairs"]["by_n_gold"]["1"]["delta"]))
+    put("A7.candabl", f3(a["A7_no_answers"]["candidate_recall_b"]))
+
+
+def error_tables():
+    s = J("errors/summary.json")
+    w = J("errors/win_loss.json")
+    o = s["overall"]
+    put("err.n", str(o["failures"]))
+    put("err.turns", str(s["turns"]))
+    put("err.rate", pct(s["failure_rate"]))
+    put("err.retr", str(o["retrieval_miss"]))
+    put("err.rank", str(o["ranking_miss"]))
+    put("err.e5thr", f"{s['e5_threshold_terms_train_p25']:.0f}")
+    for k in ("E1", "E2", "E3", "E4", "E5"):
+        put(f"err.{k}", str(o["flag_counts"][k]))
+        put(f"err.{k}share", pct(o["flag_share"][k], 0))
+        put(f"err.{k}prim", str(o["primary_counts"].get(k, 0)))
+    put("err.E7prim", str(o["primary_counts"].get("E7", 0)))
+    put("err.rate1", pct(s["by_depth"]["1"]["failure_rate"]))
+    put("err.ratehinov", pct(s["by_novelty"]["[0.75,1]"]["failure_rate"]))
+    wo = w["overall"]
+    put("wl.better", str(wo["better"]))
+    put("wl.tied", str(wo["tied"]))
+    put("wl.worse", str(wo["worse"]))
+    names = {"E1": "Retrieval miss (no gold in $C_t$)", "E2": "Duplicate-text miss", "E3": "History drift",
+             "E4": "Prior over-persistence", "E5": "Vocabulary or reasoning gap"}
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{llccc}\\toprule",
+         "& Category & Flagged & Primary & BRIGHT / SE\\\\\\midrule"]
+    bs, se = s["by_source"]["BRIGHT"]["primary_counts"], s["by_source"]["StackExchange"]["primary_counts"]
+    for k, nm in names.items():
+        L.append(f"{k} & {nm} & {o['flag_counts'][k]} ({100 * o['flag_share'][k]:.0f}\\%) & {o['primary_counts'].get(k, 0)} & "
+                 f"{bs.get(k, 0)} / {se.get(k, 0)}\\\\")
+    L.append(f"E7 & None of E1--E5 & -- & {o['primary_counts'].get('E7', 0)} & {bs.get('E7', 0)} / {se.get('E7', 0)}\\\\")
+    L += ["\\bottomrule\\end{tabular}",
+          f"\\caption{{Automatic error categories for the {o['failures']} failing dev turns of \\sys{{}} (seed 42; nDCG@10 $<$ 0.5), "
+          "defined before any example was read. Flags can co-occur; the primary category is the first match in the order "
+          "E1--E5. E6 (plausible but unjudged) needs a reader.}\\label{tab:errors}", "\\end{table}"]
+    write("tab_errors", L)
+    rows = list(csv.DictReader(open(ROOT / "analysis" / "manual_sample.csv", encoding="utf-8")))
+    cnt = Counter(r["draft_label"] for r in rows)
+    put("man.n", str(len(rows)))
+    put("man.human", str(sum(int(r["in_human_subset"]) for r in rows)))
+    for k in ("E1", "E2", "E3", "E4", "E5", "E6", "E7"):
+        put(f"man.{k}", str(cnt.get(k, 0)))
+    e4 = [r for r in rows if r["auto_primary"] == "E4"]
+    put("man.e4n", str(len(e4)))
+    put("man.e4agree", str(sum(r["draft_label"] == "E4" for r in e4)))
+    labelled = [r for r in rows if r["human1_label"] and r["human2_label"]]
+    put("man.kappa", "\\todo{kappa: needs two team members' labels}" if not labelled else "TODO")
+
+
+def examples_table():
+    ex = J("errors/examples.json")["examples"]
+    order = [("success", "Success"), ("history_drift", "History drift"), ("duplicate_text_miss", "Duplicate-text miss"),
+             ("vocabulary_gap", "Vocabulary gap"), ("plausible_unjudged", "Plausible unjudged")]
+    L = ["\\begin{table*}[t]\\centering\\footnotesize", "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{2.3cm}>{\\raggedright\\arraybackslash}p{3.7cm}"
+         ">{\\raggedright\\arraybackslash}p{4.4cm}>{\\raggedright\\arraybackslash}p{4.4cm}}\\toprule",
+         "Case & Turn & \\sys{} top passage & Gold passage\\\\\\midrule"]
+    for k, nm in order:
+        e = ex[k]
+        top = e["drift_pr_top3"][0]
+        gold = e["gold"][0]
+        cut = lambda t, n=190: tex(t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " ...")  # noqa: E731
+        L.append(f"{nm} ({DOM[e['domain']]}, turn {e['turn']}; nDCG {f3(e['ndcg10']['S7_drift_pr_seed42'])}) & "
+                 f"{cut(e['question'], 160)} & {'(gold) ' if top['gold'] else ''}{cut(top['text'])} & {cut(gold['text'])}\\\\")
+        put(f"ex.{k}.ndcg", f3(e["ndcg10"]["S7_drift_pr_seed42"]))
+        put(f"ex.{k}.bm25", f3(e["ndcg10"]["S2_bm25_history"]))
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Representative dev turns (\\sys{}, seed 42). The success case is chosen by a rule (largest gain over S2 "
+          "among Drones and Politics turns with nDCG@10 $\\ge$ 0.8); the failures are hand-picked from the drafted manual "
+          "sample. Passages are shortened.}\\label{tab:examples}", "\\end{table*}"]
+    write("tab_examples", L)
+
+
+def comparison_table():
+    x = J("external_reference.json")
+    mt = J("dev/main_table.json")
+    o, rc = x["organisers_bm25"], x["recor_paper"]
+    put("ext.orgcur", f3(o["current_turn"]["dev"]))
+    put("ext.orghist", f3(o["with_history"]["dev"]))
+    put("ext.recorbm25", f3(rc["bm25"]["history"]))
+    put("ext.recore5", f3(rc["e5"]["history"]))
+    put("ext.recorbm25hr", f3(rc["bm25"]["history_plus_reasoning"]))
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{llcc}\\toprule",
+         "Reference result & Comparability & Theirs & Ours\\\\\\midrule",
+         f"Organisers' BM25, current & direct & {f3(o['current_turn']['dev'])} & {f3(mt['S1_bm25_current']['ndcg10']['mean'])}\\\\",
+         f"Organisers' BM25 + history & direct & {f3(o['with_history']['dev'])} & {f3(mt['S2_bm25_history']['ndcg10']['mean'])}\\\\",
+         f"RECOR BM25 + history & approximate & {f3(rc['bm25']['history'])} & {f3(mt['S2_bm25_history']['ndcg10']['mean'])}\\\\",
+         f"RECOR E5 + history & approximate & {f3(rc['e5']['history'])} & {f3(mt['S8_e5_history']['ndcg10']['mean'])}\\\\",
+         "BRIGHT (single-turn) & not comparable & -- & --\\\\",
+         "Hidden test / leaderboard & none & -- & --\\\\",
+         "\\bottomrule\\end{tabular}",
+         "\\caption{Comparison with published results (nDCG@10, macro over the eleven domains). Organisers' runs: same "
+         "split, corpus, qrels and metric, but Lucene analysis. RECOR \\citep{ali-etal-2026-recor}: same domains, split not "
+         "stated, E5 size not stated (ours is E5-small). Ours: dev. No SemEval submission was made.}\\label{tab:compare}",
+         "\\end{table}"]
+    write("tab_compare", L)
+
+
+def coef_table():
+    from src.drift import FEATURES
+    ws = [json.loads((ROOT / "checkpoints" / "S7_drift_pr" / f"seed{s}.json").read_text(encoding="utf-8")) for s in (13, 42, 2026)]
+    w4 = [json.loads((ROOT / "checkpoints" / "S4_classical_lr" / f"seed{s}.json").read_text(encoding="utf-8")) for s in (13, 42, 2026)]
+    W = np.array([m["weights"] for m in ws])
+    W4 = np.array([m["weights"][:12] for m in w4])
+    order = np.argsort(-np.abs(W.mean(0)))
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{lcc}\\toprule",
+         "Feature & \\sys{} & Classical LR\\\\\\midrule"]
+    for i in order:
+        f = FEATURES[i]
+        lr = f"{W4.mean(0)[i]:+.3f}" if i < 12 else "--"
+        L.append(f"\\texttt{{{f.replace('_', chr(92) + '_')}}} & {W.mean(0)[i]:+.3f} $\\pm$ {W.std(0, ddof=1)[i]:.3f} & {lr}\\\\")
+        put(f"coef.{f.replace('_', '')}", f"{W.mean(0)[i]:+.3f}")
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Standardised coefficients of \\sys{} (mean $\\pm$ SD over three seeds) and of the classical LR (mean; "
+          "pointwise, so its scale differs). Positive values push a passage up.}\\label{tab:coef}", "\\end{table}"]
+    write("tab_coef", L)
+
+
+def cost_table():
+    c = J("cost.json")
+    g = J("gpu/modal_steps.json")
+    lat = c["latency"]
+    put("cost.index", f"{c['cpu']['index_seconds_total']:.0f}")
+    put("cost.feat", f"{c['cpu']['feature_seconds_total']:.0f}")
+    put("cost.fit", f"{c['fit_seconds_per_head']['S7_drift_pr']['median']:.1f}")
+    put("cost.latmed", f"{lat['drift_pr_total']['median_ms']:.0f}")
+    put("cost.latp95", f"{lat['drift_pr_total']['p95_ms']:.0f}")
+    put("cost.bm25med", f"{lat['bm25_history']['median_ms']:.0f}")
+    put("cost.bm25p95", f"{lat['bm25_history']['p95_ms']:.0f}")
+    put("cost.ram", f"{max(c['cpu']['peak_rss_gb_candidate_build'], lat['peak_rss_gb']):.1f}")
+    st = g["steps_seconds"]
+    secs = sum(st.values())
+    put("cost.gpuh", f"{secs / 3600:.2f}")
+    put("cost.usd", f"{secs / 3600 * g['price_per_container_hour_usd']['total']:.2f}")
+    dense = J("gpu/dense_e5_frozen.json")
+    sel, fin = J("gpu/finetune_select.json"), J("gpu/finetune_final.json")
+    put("cost.gpumem", f"{max(sel['peak_gpu_memory_gb'], fin['peak_gpu_memory_gb'], dense.get('peak_gpu_memory_gb', 0)):.1f}")
+    put("ft.epochs", str(sel["chosen_epochs"]))
+    put("ft.examples", num(fin["train_examples"]))
+    for e in sel["epochs"]:
+        put(f"ft.fold0e{e['epoch']}", f3(e["fold0_macro_ndcg10"]))
+    put("cpu.desc", c["hardware_local"]["processor"].split(" Family")[0] if c["hardware_local"].get("processor") else "laptop CPU")
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{lr}\\toprule",
+         "Step & Cost\\\\\\midrule", "\\multicolumn{2}{l}{\\emph{CPU (laptop, Python)}}\\\\",
+         f"BM25 indexing, 11 corpora & {c['cpu']['index_seconds_total']:.0f} s\\\\",
+         f"Candidates and features, all turns & {c['cpu']['feature_seconds_total']:.0f} s\\\\",
+         f"Fit one \\sys{{}} head (L-BFGS-B) & {c['fit_seconds_per_head']['S7_drift_pr']['median']:.1f} s\\\\",
+         f"\\sys{{}} per turn (median / p95) & {lat['drift_pr_total']['median_ms']:.0f} / {lat['drift_pr_total']['p95_ms']:.0f} ms\\\\",
+         f"BM25 + history per turn (median / p95) & {lat['bm25_history']['median_ms']:.0f} / {lat['bm25_history']['p95_ms']:.0f} ms\\\\",
+         f"Peak resident memory & {max(c['cpu']['peak_rss_gb_candidate_build'], lat['peak_rss_gb']):.1f} GB\\\\",
+         "\\midrule\\multicolumn{2}{l}{\\emph{GPU (one NVIDIA L4, Modal)}}\\\\"]
+    lab = {k: v for k, v in zip(st, ["S8--S10 (train and dev)", "S11 epoch selection", "S11 cancelled run (redone)",
+                                     "S11 final training and retrieval"])}
+    L += [f"{lab[k]} & {v / 60:.0f} min\\\\" for k, v in st.items()]
+    L += [f"Total GPU container time & {secs / 3600:.2f} h (\\${secs / 3600 * g['price_per_container_hour_usd']['total']:.2f})\\\\",
+          "\\bottomrule\\end{tabular}",
+          "\\caption{Computational cost. Latency excludes the offline index build. GPU cost uses Modal's list prices for an "
+          "L4 container with 8 cores and 32 GiB.}\\label{tab:cost}", "\\end{table}"]
+    write("tab_cost", L)
+
+
+def gap_table():
+    gp = J("stats/split_gap.json")["systems"]
+    tr = {n: json.loads(p.read_text(encoding="utf-8")) for n, p in
+          ((p.stem, p) for p in (R / "train" / "systems").glob("*.json"))}
+    mt = J("dev/main_table.json")
+    L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{lccccc}\\toprule",
+         "Frozen system & Train & Dev & Gap & $p$ & Dom.\\ $+$\\\\\\midrule"]
+    for n in ("S1_bm25_current", "S2_bm25_history", "S3_bm25_prev_questions", "S8_e5_current", "S8_e5_history",
+              "S9_rrf_bm25_e5", "S10_ce_minilm"):
+        g = gp[n]
+        L.append(f"{SYS[n]} & {f3(tr[n]['macro_ndcg10_mean'])} & {f3(mt[n]['ndcg10']['mean'])} & {sg(g['gap_train_minus_dev'])} & "
+                 f"{pval(g['perm_p_two_sided'])} & {g['domains_positive']}/11\\\\")
+    g8 = gp["S8_e5_history"]
+    put("gap.S8h", sg(g8["gap_train_minus_dev"]))
+    put("gap.S8hp", pval(g8["perm_p_two_sided"]))
+    put("gap.S8hdom", str(g8["domains_positive"]))
+    put("gap.S2", sg(gp["S2_bm25_history"]["gap_train_minus_dev"]))
+    put("gap.S2p", pval(gp["S2_bm25_history"]["perm_p_two_sided"]))
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Train minus dev nDCG@10 for systems that never saw either split, with A1's conversation-level "
+          "permutation test (1{,}000 permutations within domains, seed 13). Dom.\\ $+$: domains with a positive gap.}"
+          "\\label{tab:gap}", "\\end{table}"]
+    write("tab_gap", L)
+
+
+def reproduction_macros():
+    b = J("bm25_config_train.json")["macro_ndcg10"]
+    put("bm25cfg.a1", f"{b['a1']['S2_history']:.4f}")
+    put("bm25cfg.a2", f"{b['a2']['S2_history']:.4f}")
+    a1 = J("a1_reproduction/bm25_check.json")["macro_ndcg10"]
+    put("repro.cur", f"{a1['dev/bm25_cur']['new']:.4f}")
+    put("repro.hist", f"{a1['dev/bm25_hist']['new']:.4f}")
+    put("repro.prevq", f"{a1['dev/bm25_prevq']['new']:.4f}")
+    lt = J("a1_reproduction/ltr_check.json")
+    put("repro.ltr", f3(lt["dev_macro_ndcg10"]))
+    pil = J("pilot/reproduction_diff.json")
+    put("pilot.trec", str(pil["trec_files"]["rankings_identical"]))
+    put("pilot.drift", f"{pil['table6']['proposed']['new_mean']:.4f}")
+
+
+def main():
+    config_macros()
+    data_tables()
+    main_tables()
+    stats_tables()
+    ablation_table()
+    error_tables()
+    examples_table()
+    comparison_table()
+    coef_table()
+    cost_table()
+    gap_table()
+    reproduction_macros()
+    lines = ["% Generated by scripts/make_tables.py from results/ -- do not edit by hand.",
+             "\\makeatletter",
+             "\\providecommand{\\R}[1]{\\@ifundefined{res@#1}{\\textbf{??#1}\\PackageWarning{results}{Undefined result #1}}"
+             "{\\@nameuse{res@#1}}}"]
+    for k in sorted(MAC):
+        lines.append(f"\\@namedef{{res@{k}}}{{{MAC[k]}}}")
+    lines.append("\\makeatother")
+    text = "\n".join(lines) + "\n"
+    for d in ("paper", "slides"):
+        (ROOT / d).mkdir(exist_ok=True)
+        (ROOT / d / "macros.tex").write_text(text, encoding="utf-8", newline="\n")
+    print(f"{len(MAC)} macros; tables: {sorted(p.name for p in T.glob('*.tex'))}")
+
+
+if __name__ == "__main__":
+    main()

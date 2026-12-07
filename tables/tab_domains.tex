@@ -1,0 +1,24 @@
+\begin{table*}[t]\centering\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}\toprule
+Domain & S2 & S4 & S5 & S7 & S8h & S9 & S10 & S11h\\\midrule
+Biology & 0.6259 & 0.6337 & \textbf{0.6379} & 0.6374 & 0.2713 & 0.5443 & 0.4487 & 0.5981\\
+Earth science & 0.6279 & \textbf{0.6382} & 0.6249 & 0.6290 & 0.3770 & 0.5572 & 0.4129 & 0.4775\\
+Economics & \textbf{0.5409} & 0.5393 & 0.5386 & 0.5368 & 0.3183 & 0.4818 & 0.2876 & 0.4107\\
+Psychology & 0.6007 & 0.5995 & 0.6184 & \textbf{0.6193} & 0.2687 & 0.5020 & 0.4210 & 0.4083\\
+Robotics & 0.5156 & \textbf{0.5183} & 0.5127 & 0.5057 & 0.1896 & 0.4140 & 0.3161 & 0.2801\\
+Sustainable living & 0.5440 & 0.5476 & 0.5366 & 0.5370 & 0.4037 & \textbf{0.5654} & 0.4436 & 0.3943\\
+\midrule
+Drones & 0.3074 & 0.3051 & 0.2983 & 0.2987 & 0.2768 & \textbf{0.4007} & 0.3324 & 0.3759\\
+Hardware & 0.3604 & 0.3677 & 0.3757 & 0.3774 & 0.2861 & \textbf{0.4019} & 0.2599 & 0.3724\\
+Law & 0.3498 & 0.3501 & 0.3683 & 0.3676 & 0.2306 & 0.3277 & 0.3513 & \textbf{0.5101}\\
+Medical sciences & 0.1676 & 0.1627 & 0.1817 & 0.1839 & 0.2993 & 0.2352 & 0.2866 & \textbf{0.3865}\\
+Politics & 0.3667 & 0.3737 & 0.3781 & 0.3798 & 0.2993 & 0.3566 & 0.3836 & \textbf{0.6654}\\
+\midrule
+BRIGHT (macro) & 0.5758 & 0.5794 & 0.5782 & 0.5775 & 0.3048 & 0.5108 & 0.3883 & 0.4282\\
+StackExchange (macro) & 0.3104 & 0.3119 & 0.3204 & 0.3215 & 0.2784 & 0.3444 & 0.3228 & 0.4621\\
+All (macro) & 0.4552 & 0.4578 & 0.4610 & 0.4611 & 0.2928 & 0.4352 & 0.3585 & 0.4436\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Dev nDCG@10 per domain (learned systems: mean over seeds); BRIGHT domains first. Best per row in bold. S8h, S11h: E5 with history.}\label{tab:domains}
+\end{table*}

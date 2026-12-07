@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llcc}\toprule
+Reference result & Comparability & Theirs & Ours\\\midrule
+Organisers' BM25, current & direct & 0.183 & 0.186\\
+Organisers' BM25 + history & direct & 0.438 & 0.455\\
+RECOR BM25 + history & approximate & 0.446 & 0.455\\
+RECOR E5 + history & approximate & 0.404 & 0.293\\
+BRIGHT (single-turn) & not comparable & -- & --\\
+Hidden test / leaderboard & none & -- & --\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Comparison with published results (nDCG@10, macro over the eleven domains). Organisers' runs: same split, corpus, qrels and metric, but Lucene analysis. RECOR \citep{ali-etal-2026-recor}: same domains, split not stated, E5 size not stated (ours is E5-small). Ours: dev. No SemEval submission was made.}\label{tab:compare}
+\end{table}

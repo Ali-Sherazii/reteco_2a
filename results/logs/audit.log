@@ -1,0 +1,49 @@
+biology 57359 8036
+drones 16381 0
+earth_science 121249 3738
+economics 50220 9773
+hardware 26308 0
+law 20027 0
+medicalsciences 23297 0
+politics 16712 0
+psychology 52835 9239
+robotics 61961 21618
+sustainable_living 60792 11017
+{
+ "totals": {
+  "train_conversations": 496,
+  "train_turns": 2113,
+  "train_scored_turns": 2113,
+  "train_turns_without_remaining_gold": 0,
+  "train_empty_questions": 0,
+  "train_missing_gold_ids_in_qrels": 0,
+  "train_missing_gold_ids_in_benchmark": 2,
+  "train_missing_gold_occurrences_in_benchmark": 4,
+  "dev_conversations": 211,
+  "dev_turns": 858,
+  "dev_scored_turns": 858,
+  "dev_turns_without_remaining_gold": 0,
+  "dev_empty_questions": 0,
+  "dev_missing_gold_ids_in_qrels": 0,
+  "dev_missing_gold_ids_in_benchmark": 1,
+  "dev_missing_gold_occurrences_in_benchmark": 3,
+  "passages": 507141,
+  "duplicate_texts": 63421,
+  "gold_in_both_train_and_dev": 1
+ },
+ "duplicate_share_total": 0.125055950909116,
+ "consecutive_gold_jaccard_all": {
+  "train": {
+   "pairs": 1617,
+   "mean": 0.5734033960610955,
+   "identical_share": 0.396413110698825,
+   "disjoint_share": 0.19851576994434136
+  },
+  "dev": {
+   "pairs": 647,
+   "mean": 0.5832806425928528,
+   "identical_share": 0.41112828438948995,
+   "disjoint_share": 0.19319938176197837
+  }
+ }
+}

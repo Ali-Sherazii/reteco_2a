@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "input_hashes": true,
+    "folds_disjoint_complete_train_only": true,
+    "dev_scored_once_per_system": true,
+    "pytrec_eval_agreement": true,
+    "checkpoint_replay_and_hash": true,
+    "trec_format": true,
+    "all_used_macros_defined": true,
+    "a2_pilot_verification": true
+  },
+  "passed": 8,
+  "total": 8,
+  "detail": {
+    "input_files": {
+      "checked": 57,
+      "mismatched": []
+    },
+    "dev_scoring": {
+      "systems": 21,
+      "log_entries": 21
+    },
+    "pytrec_max_abs_diff": 0.0,
+    "checkpoints_replayed": 36,
+    "trec_files": 495,
+    "macros": {
+      "used": 105,
+      "defined": 526,
+      "missing": []
+    }
+  }
+}

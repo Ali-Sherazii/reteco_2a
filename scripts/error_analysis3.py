@@ -192,7 +192,12 @@ def main():
         idx = rng.choice(len(v), min(alloc[k], len(v)), replace=False)
         sample += [v[i] for i in sorted(idx)]
     human = set(rng.choice(len(sample), 30, replace=False).tolist())
-    with open(ROOT / "analysis" / "manual_sample.csv", "w", encoding="utf-8", newline="") as fh:
+    path = ROOT / "analysis" / "manual_sample.csv"
+    keep_cols = ("draft_label", "draft_reason", "human1_label", "human1_reason", "human2_label", "human2_reason")
+    existing = {}
+    if path.exists():   # never discard labels already written by Claude or by the team
+        existing = {(r["domain"], r["qid"]): r for r in csv.DictReader(open(path, encoding="utf-8"))}
+    with open(path, "w", encoding="utf-8", newline="") as fh:
         cols = ["sample_id", "in_human_subset", "qid", "domain", "source", "turn", "novelty", "ndcg10", "auto_primary",
                 "auto_flags", "question", "history_tail", "gold_passages", "top3_predictions", "draft_label",
                 "draft_reason", "human1_label", "human1_reason", "human2_label", "human2_reason"]
@@ -209,8 +214,7 @@ def main():
                          "gold_passages": " || ".join(f"[{g}] {snip(texts[dom][g], 300)}" for g in f["gold"]),
                          "top3_predictions": " || ".join(
                              f"[{d}]{' (GOLD)' if d in f['gold'] else ''} {snip(texts[dom][d], 300)}" for d in f["top10"][:3]),
-                         "draft_label": "", "draft_reason": "", "human1_label": "", "human1_reason": "",
-                         "human2_label": "", "human2_reason": ""})
+                         **{c: existing.get((dom, f["raw_qid"]), {}).get(c, "") for c in keep_cols}})
     print(json.dumps({k: summary[k] for k in ("turns", "failure_rate", "e5_threshold_terms_train_p25", "overall")}, indent=1))
     print("win/loss vs S4:", win["overall"])
 

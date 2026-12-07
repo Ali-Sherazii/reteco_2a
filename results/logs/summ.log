@@ -1,0 +1,21 @@
+A1_no_prior                  nDCG@10 0.4610 +- 0.0005  R@10 0.5960  R@100 0.8439  MRR@10 0.4768  cand 0.8604
+A2_no_drift                  nDCG@10 0.4614 +- 0.0003  R@10 0.5972  R@100 0.8439  MRR@10 0.4764  cand 0.8604
+A3_prior_no_gating           nDCG@10 0.4612 +- 0.0001  R@10 0.5966  R@100 0.8439  MRR@10 0.4766  cand 0.8604
+A6_no_length                 nDCG@10 0.4592 +- 0.0006  R@10 0.5897  R@100 0.8426  MRR@10 0.4744  cand 0.8604
+A7_no_answers                nDCG@10 0.3188 +- 0.0002  R@10 0.4478  R@100 0.7517  MRR@10 0.3165  cand 0.7721
+A8_history_candidates        nDCG@10 0.4573 +- 0.0003  R@10 0.5928  R@100 0.8437  MRR@10 0.4732  cand 0.8437
+A9_unweighted_pairs          nDCG@10 0.4600 +- 0.0007  R@10 0.5916  R@100 0.8463  MRR@10 0.4751  cand 0.8604
+S10_ce_minilm                nDCG@10 0.3585           R@10 0.5055  R@100 0.8846  MRR@10 0.3616  cand 0.8846
+S11_e5ft_current             nDCG@10 0.2622           R@10 0.3621  R@100 0.6319  MRR@10 0.2751  cand 0.6319
+S11_e5ft_history             nDCG@10 0.4436           R@10 0.5879  R@100 0.8668  MRR@10 0.4562  cand 0.8668
+S1_bm25_current              nDCG@10 0.1857           R@10 0.2882  R@100 0.5758  MRR@10 0.1776  cand 0.8604
+S2_bm25_history              nDCG@10 0.4552           R@10 0.5833  R@100 0.8437  MRR@10 0.4705  cand 0.8604
+S3_bm25_prev_questions       nDCG@10 0.3040           R@10 0.4350  R@100 0.7622  MRR@10 0.3009  cand 0.8604
+S4_classical_lr              nDCG@10 0.4578 +- 0.0000  R@10 0.5903  R@100 0.8483  MRR@10 0.4719  cand 0.8604
+S4b_classical_lr_hist100     nDCG@10 0.4575 +- 0.0001  R@10 0.5880  R@100 0.8437  MRR@10 0.4718  cand 0.8437
+S5_pairwise_base             nDCG@10 0.4610 +- 0.0001  R@10 0.5971  R@100 0.8446  MRR@10 0.4762  cand 0.8604
+S6_pointwise_all             nDCG@10 0.4552 +- 0.0000  R@10 0.5891  R@100 0.8484  MRR@10 0.4678  cand 0.8604
+S7_drift_pr                  nDCG@10 0.4611 +- 0.0001  R@10 0.5958  R@100 0.8440  MRR@10 0.4765  cand 0.8604
+S8_e5_current                nDCG@10 0.1325           R@10 0.1891  R@100 0.4051  MRR@10 0.1443  cand 0.4051
+S8_e5_history                nDCG@10 0.2928           R@10 0.4125  R@100 0.7145  MRR@10 0.3064  cand 0.7145
+S9_rrf_bm25_e5               nDCG@10 0.4352           R@10 0.5891  R@100 0.8846  MRR@10 0.4401  cand 0.8846

@@ -1,0 +1,82 @@
+{
+ "S1_bm25_current": [
+  0.18825692140303726,
+  0.02082093445922576,
+  0.18821218390733563
+ ],
+ "S2_bm25_history": [
+  0.46430572163317174,
+  0.036247142951569514,
+  0.4635267452993469
+ ],
+ "S3_bm25_prev_questions": [
+  0.31209543173906173,
+  0.04760889518488228,
+  0.31196770190538065
+ ]
+}
+  S4_classical_lr lambda=0.001 fold 0: 0.4769 (5.9s, converged True)
+  S4_classical_lr lambda=0.001 fold 1: 0.4183 (5.8s, converged True)
+  S4_classical_lr lambda=0.001 fold 2: 0.4389 (5.6s, converged True)
+  S4_classical_lr lambda=0.001 fold 3: 0.5159 (5.0s, converged True)
+  S4_classical_lr lambda=0.001 fold 4: 0.4781 (5.6s, converged True)
+  S4_classical_lr lambda=0.01 fold 0: 0.4764 (5.2s, converged True)
+  S4_classical_lr lambda=0.01 fold 1: 0.4190 (4.4s, converged True)
+  S4_classical_lr lambda=0.01 fold 2: 0.4387 (4.7s, converged True)
+  S4_classical_lr lambda=0.01 fold 3: 0.5177 (5.0s, converged True)
+  S4_classical_lr lambda=0.01 fold 4: 0.4788 (5.2s, converged True)
+  S4_classical_lr lambda=0.1 fold 0: 0.4699 (3.3s, converged True)
+  S4_classical_lr lambda=0.1 fold 1: 0.4178 (3.6s, converged True)
+  S4_classical_lr lambda=0.1 fold 2: 0.4402 (4.0s, converged True)
+  S4_classical_lr lambda=0.1 fold 3: 0.5160 (3.5s, converged True)
+  S4_classical_lr lambda=0.1 fold 4: 0.4780 (4.5s, converged True)
+S4_classical_lr: chosen lambda 0.01  0.001: 0.4656+-0.0380  0.01: 0.4661+-0.0384  0.1: 0.4644+-0.0375  (129s)
+  S4b_classical_lr_hist100 lambda=0.001 fold 0: 0.4788 (3.6s, converged True)
+  S4b_classical_lr_hist100 lambda=0.001 fold 1: 0.4211 (3.8s, converged True)
+  S4b_classical_lr_hist100 lambda=0.001 fold 2: 0.4388 (3.3s, converged True)
+  S4b_classical_lr_hist100 lambda=0.001 fold 3: 0.5196 (3.6s, converged True)
+  S4b_classical_lr_hist100 lambda=0.001 fold 4: 0.4818 (3.8s, converged True)
+  S4b_classical_lr_hist100 lambda=0.01 fold 0: 0.4786 (3.0s, converged True)
+  S4b_classical_lr_hist100 lambda=0.01 fold 1: 0.4200 (2.9s, converged True)
+  S4b_classical_lr_hist100 lambda=0.01 fold 2: 0.4396 (2.8s, converged True)
+  S4b_classical_lr_hist100 lambda=0.01 fold 3: 0.5190 (3.1s, converged True)
+  S4b_classical_lr_hist100 lambda=0.01 fold 4: 0.4824 (3.7s, converged True)
+  S4b_classical_lr_hist100 lambda=0.1 fold 0: 0.4743 (2.9s, converged True)
+  S4b_classical_lr_hist100 lambda=0.1 fold 1: 0.4190 (2.7s, converged True)
+  S4b_classical_lr_hist100 lambda=0.1 fold 2: 0.4378 (2.7s, converged True)
+  S4b_classical_lr_hist100 lambda=0.1 fold 3: 0.5160 (2.8s, converged True)
+  S4b_classical_lr_hist100 lambda=0.1 fold 4: 0.4812 (3.1s, converged True)
+S4b_classical_lr_hist100: chosen lambda 0.001  0.001: 0.4680+-0.0388  0.01: 0.4679+-0.0388  0.1: 0.4657+-0.0381  (105s)
+  S5_pairwise_base lambda=0.001 fold 0: 0.4818 (5.3s, converged True)
+  S5_pairwise_base lambda=0.001 fold 1: 0.4327 (5.1s, converged True)
+  S5_pairwise_base lambda=0.001 fold 2: 0.4395 (5.1s, converged True)
+  S5_pairwise_base lambda=0.001 fold 3: 0.5273 (5.3s, converged True)
+  S5_pairwise_base lambda=0.001 fold 4: 0.4849 (5.0s, converged True)
+  S5_pairwise_base lambda=0.01 fold 0: 0.4806 (4.1s, converged True)
+  S5_pairwise_base lambda=0.01 fold 1: 0.4298 (3.5s, converged True)
+  S5_pairwise_base lambda=0.01 fold 2: 0.4388 (3.6s, converged True)
+  S5_pairwise_base lambda=0.01 fold 3: 0.5279 (4.3s, converged True)
+  S5_pairwise_base lambda=0.01 fold 4: 0.4813 (3.8s, converged True)
+  S5_pairwise_base lambda=0.1 fold 0: 0.4792 (3.8s, converged True)
+  S5_pairwise_base lambda=0.1 fold 1: 0.4199 (3.5s, converged True)
+  S5_pairwise_base lambda=0.1 fold 2: 0.4396 (3.1s, converged True)
+  S5_pairwise_base lambda=0.1 fold 3: 0.5199 (3.1s, converged True)
+  S5_pairwise_base lambda=0.1 fold 4: 0.4803 (3.1s, converged True)
+S5_pairwise_base: chosen lambda 0.001  0.001: 0.4733+-0.0384  0.01: 0.4717+-0.0393  0.1: 0.4678+-0.0390  (121s)
+  S6_pointwise_all lambda=0.001 fold 0: 0.4806 (4.8s, converged True)
+  S6_pointwise_all lambda=0.001 fold 1: 0.4205 (4.6s, converged True)
+  S6_pointwise_all lambda=0.001 fold 2: 0.4374 (5.2s, converged True)
+  S6_pointwise_all lambda=0.001 fold 3: 0.5160 (4.9s, converged True)
+  S6_pointwise_all lambda=0.001 fold 4: 0.4814 (4.8s, converged True)
+  S6_pointwise_all lambda=0.01 fold 0: 0.4776 (5.0s, converged True)
+  S6_pointwise_all lambda=0.01 fold 1: 0.4196 (3.9s, converged True)
+  S6_pointwise_all lambda=0.01 fold 2: 0.4382 (4.2s, converged True)
+  S6_pointwise_all lambda=0.01 fold 3: 0.5171 (4.2s, converged True)
+  S6_pointwise_all lambda=0.01 fold 4: 0.4789 (4.3s, converged True)
+  S6_pointwise_all lambda=0.1 fold 0: 0.4681 (3.3s, converged True)
+  S6_pointwise_all lambda=0.1 fold 1: 0.4188 (3.4s, converged True)
+  S6_pointwise_all lambda=0.1 fold 2: 0.4376 (3.3s, converged True)
+  S6_pointwise_all lambda=0.1 fold 3: 0.5140 (3.4s, converged True)
+  S6_pointwise_all lambda=0.1 fold 4: 0.4747 (3.1s, converged True)
+S6_pointwise_all: chosen lambda 0.001  0.001: 0.4672+-0.0382  0.01: 0.4663+-0.0382  0.1: 0.4626+-0.0366  (122s)
+exit 0

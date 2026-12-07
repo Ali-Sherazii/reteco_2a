@@ -1,0 +1,34 @@
+{
+ "cpu": {
+  "index_seconds_total": 232.919457500102,
+  "feature_seconds_total": 73.9147009003209,
+  "turns": 2971,
+  "peak_rss_gb_candidate_build": 0.68731689453125,
+  "note": "feature extraction includes the S3 list and the depth-1000 history list kept for the cache"
+ },
+ "latency": {
+  "drift_pr_features": {
+   "median_ms": 15.88119997177273,
+   "p95_ms": 28.963309997925535,
+   "n": 858
+  },
+  "drift_pr_scoring": {
+   "median_ms": 0.08785002864897251,
+   "p95_ms": 0.1380400033667683,
+   "n": 858
+  },
+  "drift_pr_total": {
+   "median_ms": 15.98370005376637,
+   "p95_ms": 29.05446999357082,
+   "n": 858
+  },
+  "bm25_history": {
+   "median_ms": 5.785549990832806,
+   "p95_ms": 12.40840498358011,
+   "n": 858
+  },
+  "turns": 858,
+  "split": "dev",
+  "peak_rss_gb": 0.6814193725585938
+ }
+}

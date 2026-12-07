@@ -1,0 +1,13 @@
+P1 S7_drift_pr - S2_bm25_history: delta +0.0060 CI [+0.0015, +0.0105] share<=0 0.005 negligible True
+P2 S7_drift_pr - S4_classical_lr: delta +0.0033 CI [-0.0011, +0.0076] share<=0 0.072 negligible True
+P3 S7_drift_pr - S5_pairwise_base: delta +0.0001 CI [-0.0015, +0.0016] share<=0 0.419 negligible True
+A1_no_prior                  delta +0.0001 p 0.8767 holm 1.0000 -> not supported
+A2_no_drift                  delta -0.0002 p 0.6217 holm 1.0000 -> not supported
+A3_prior_no_gating           delta -0.0001 p 0.8153 holm 1.0000 -> not supported
+A4_pairwise_base             delta +0.0001 p 0.8737 holm 1.0000 -> not supported
+A5_pointwise_all             delta +0.0059 p 0.0280 holm 0.2240 -> not supported
+A6_no_length                 delta +0.0020 p 0.1819 holm 1.0000 -> not supported
+A7_no_answers                delta +0.1423 p 0.0001 holm 0.0010 -> supported
+A8_history_candidates        delta +0.0039 p 0.0450 holm 0.3150 -> not supported
+A9_unweighted_pairs          delta +0.0012 p 0.5794 holm 1.0000 -> not supported
+A10_frozen_vs_finetuned_e5   delta +0.1508 p 0.0001 holm 0.0010 -> supported

@@ -7,3 +7,9 @@ __pycache__/
 # Course PDFs stay local until the team decides whether the public repo should carry them
 docs/*.pdf
 docs/A3_plan.md
+demo/cache/
+paper/*.log
+slides/*.log
+*.aux
+*.fls
+*.fdb_latexmk

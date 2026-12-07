@@ -1,0 +1,24 @@
+{
+  "description": "Published numbers used only in the comparison-with-relevant-work table. Each entry names its source and what it was read from; none was produced by this pipeline.",
+  "organisers_bm25": {
+    "comparability": "direct",
+    "source": "RETECO v1.1 data card (README.md at revision c21e10ba8aa60eaa201f60fc4604364469c5ec17, sha256 2c4dafd138764c7f572bd073bf7d836b093452c87fe9ff4a59550b1777c0fe08), section 'Reference baseline', lines 289-290",
+    "setting": "Lucene analyser + gensim LuceneBM25Model, k1=0.9, b=0.4; nDCG@10 via pytrec_eval, macro over the 11 Track 2 domains; same splits, qrels and corpora",
+    "current_turn": {"train": 0.1837, "dev": 0.1827},
+    "with_history": {"train": 0.4539, "dev": 0.4379}
+  },
+  "recor_paper": {
+    "comparability": "approximate",
+    "source": "Ali et al., Findings of ACL 2026, Table 3, read from the arXiv version 2601.05461 (HTML); the ACL PDF could not be parsed",
+    "setting": "nDCG@10 macro over the same 11 domains; split not stated in the text read; E5 model size not stated; 'History' condition without reasoning-augmented queries",
+    "bm25": {"baseline": 0.185, "history": 0.446, "history_plus_reasoning": 0.489},
+    "e5": {"baseline": 0.183, "history": 0.404, "history_plus_reasoning": 0.429},
+    "verified_on": "2026-12-08"
+  },
+  "bright": {
+    "comparability": "non-comparable",
+    "source": "Su et al., ICLR 2025",
+    "use": "qualitative only: single-turn reasoning-intensive retrieval; MS MARCO cross-encoder re-ranking lowered retrieval quality there"
+  },
+  "hidden_test": {"comparability": "none", "note": "No SemEval submission has been made, so no hidden-test or leaderboard number exists."}
+}

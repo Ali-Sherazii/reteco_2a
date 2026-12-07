@@ -1,0 +1,29 @@
+{
+  "Success (Politics)": {
+    "qid": "politics|ex_90388_turn_4",
+    "png": "case1.png",
+    "ndcg10": {
+      "drift_pr": 0.8385465274895063,
+      "bm25_history": 0.8278123145308894
+    },
+    "novelty": 0.5
+  },
+  "History-drift failure (Drones)": {
+    "qid": "drones|ex_2662_turn_4",
+    "png": "case2.png",
+    "ndcg10": {
+      "drift_pr": 0.38685280723454163,
+      "bm25_history": 0.38685280723454163
+    },
+    "novelty": 0.375
+  },
+  "Plausible unjudged (Drones)": {
+    "qid": "drones|ex_2324_turn_5",
+    "png": "case3.png",
+    "ndcg10": {
+      "drift_pr": 0.43067655807339306,
+      "bm25_history": 0.38685280723454163
+    },
+    "novelty": 0.45454545454545453
+  }
+}

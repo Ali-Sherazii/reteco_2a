@@ -1,0 +1,73 @@
+{
+ "reproduced": true,
+ "data_identical": true,
+ "systems_with_metric_differences": {},
+ "seed_summary_identical": true,
+ "bootstrap": {
+  "reference_ci95": [
+   -0.03061338534911225,
+   0.2020026674820606
+  ],
+  "new_ci95": [
+   -0.03061338534911225,
+   0.2020026674820606
+  ],
+  "reference_difference": 0.07200279471790955,
+  "new_difference": 0.07200279471790955,
+  "ci_identical": true,
+  "difference_identical": true
+ },
+ "trec_files": {
+  "compared": 20,
+  "rankings_identical": 20,
+  "bytes_identical": 20,
+  "not_identical": []
+ },
+ "checkpoints": {
+  "compared": 18,
+  "max_abs_weight_diff": 3.7946002268141044e-07,
+  "max_abs_scale_diff": 1.9116973248856084e-07,
+  "all_same_keep_iterations_instances": true,
+  "all_converged": true
+ },
+ "features": {
+  "turns": 19,
+  "shapes_identical": true,
+  "max_abs_diff_by_feature": {
+   "bm25": 3.0517578125e-05,
+   "bm25_norm": 1.7881393432617188e-07,
+   "recip_rank": 0.0,
+   "idf_cov": 3.530767150872194e-09,
+   "bm25_cur_norm": 1.1920928955078125e-07,
+   "term_cov": 0.0,
+   "bm25_prevq_norm": 1.1920928955078125e-07,
+   "hist_match_log": 0.0,
+   "doc_len_log": 0.0,
+   "ana_x_cur": 1.1920928955078125e-07,
+   "ana_x_hist": 0.0,
+   "depth_x_cur": 1.309647904568223e-07,
+   "prior": 0.0,
+   "gated_prior": 0.0,
+   "drift_match": 0.0
+  },
+  "bit_identical_features": [
+   "recip_rank",
+   "term_cov",
+   "hist_match_log",
+   "doc_len_log",
+   "ana_x_hist",
+   "prior",
+   "gated_prior",
+   "drift_match"
+  ]
+ },
+ "meta_identical": {
+  "row": true,
+  "ids": true,
+  "qrels": true,
+  "bm25_current": true,
+  "bm25_history": true,
+  "novelty": true
+ },
+ "scorer_max_difference": 0.0
+}

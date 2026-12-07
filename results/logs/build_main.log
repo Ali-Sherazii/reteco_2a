@@ -1,0 +1,26 @@
+biology              index   21.7s  train recall 0.913  dev recall 0.929  cands 159
+drones               index   16.0s  train recall 0.862  dev recall 0.752  cands 153
+earth_science        index   50.6s  train recall 0.917  dev recall 0.927  cands 163
+economics            index   23.1s  train recall 0.842  dev recall 0.907  cands 158
+hardware             index   20.5s  train recall 0.823  dev recall 0.764  cands 159
+law                  index   14.8s  train recall 0.812  dev recall 0.845  cands 156
+medicalsciences      index   18.8s  train recall 0.856  dev recall 0.785  cands 150
+politics             index   14.2s  train recall 0.886  dev recall 0.853  cands 159
+psychology           index   20.0s  train recall 0.886  dev recall 0.872  cands 159
+robotics             index   16.8s  train recall 0.897  dev recall 0.935  cands 157
+sustainable_living   index   16.2s  train recall 0.893  dev recall 0.895  cands 160
+{
+ "train": {
+  "candidate_recall": 0.8715434672125828,
+  "recall_history_top100": 0.8532610071119862,
+  "recall_current_top100": 0.5647332571742935,
+  "recall_history_top1000": 0.9551841430988656
+ },
+ "dev": {
+  "candidate_recall": 0.8603780696787737,
+  "recall_history_top100": 0.8437113446638752,
+  "recall_current_top100": 0.5757819192980315,
+  "recall_history_top1000": 0.9591919111179098
+ }
+}
+exit 0

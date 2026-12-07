@@ -1,0 +1,22 @@
+\begin{table*}[t]\centering\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrr}\toprule
+Domain & Source & Passages & Dup.\ \% & Conv.\ (train/dev) & Turns (train/dev) & Cand.\ recall (dev)\\\midrule
+Biology & BRIGHT & 57{,}359 & 14.0 & 59 / 26 & 247 / 115 & 0.929\\
+Earth science & BRIGHT & 121{,}249 & 3.1 & 69 / 29 & 321 / 133 & 0.927\\
+Economics & BRIGHT & 50{,}220 & 19.5 & 52 / 22 & 196 / 92 & 0.907\\
+Psychology & BRIGHT & 52{,}835 & 17.5 & 59 / 25 & 234 / 99 & 0.872\\
+Robotics & BRIGHT & 61{,}961 & 34.9 & 48 / 20 & 184 / 75 & 0.935\\
+Sustainable living & BRIGHT & 60{,}792 & 18.1 & 55 / 23 & 235 / 84 & 0.895\\
+\midrule
+Drones & StackExchange & 16{,}381 & 0.0 & 26 / 11 & 104 / 38 & 0.752\\
+Hardware & StackExchange & 26{,}308 & 0.0 & 32 / 14 & 130 / 58 & 0.764\\
+Law & StackExchange & 20{,}027 & 0.0 & 35 / 15 & 164 / 66 & 0.845\\
+Medical sciences & StackExchange & 23{,}297 & 0.0 & 31 / 13 & 139 / 44 & 0.785\\
+Politics & StackExchange & 16{,}712 & 0.0 & 30 / 13 & 159 / 54 & 0.853\\
+\midrule
+All & & 507{,}141 & 12.5 & 496 / 211 & 2{,}113 / 858 & 0.860\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Data audit of the eleven Track~2 domains (RETECO v1.1). Dup.\ \%: passages whose lower-cased, whitespace-normalised text repeats an earlier passage. Cand.\ recall: share of gold passages inside the union candidate set $C_t$ (macro average in the last row); it bounds every re-ranker.}\label{tab:data}
+\end{table*}

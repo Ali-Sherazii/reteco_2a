@@ -1,4 +1,5 @@
 {
+  "descriptive_below_turns": 30,
   "aggregation": {
     "seed": "domain-macro per seed",
     "source": "domain-macro within the source",

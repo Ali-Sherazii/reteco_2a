@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccc}\toprule
+System & $\lambda$ & OOF nDCG@10 & SD (folds)\\\midrule
+S2 BM25 + history & -- & 0.4643 & 0.0362\\
+A1 No prior & 0.001 & 0.4729 & 0.0384\\
+A2 No drift & 0.001 & 0.4732 & 0.0374\\
+A3 Prior without gating & 0.001 & 0.4732 & 0.0380\\
+A6 No length & 0.001 & 0.4731 & 0.0364\\
+A7 History without answers & 0.001 & 0.3192 & 0.0386\\
+A8 History-only candidates & 0.001 & 0.4712 & 0.0371\\
+A9 Unweighted pairs & 0.001 & 0.4740 & 0.0379\\
+S4 Classical LR (12) & 0.01 & 0.4661 & 0.0384\\
+S4b Classical LR (12), hist.\ top 100 & 0.001 & 0.4680 & 0.0388\\
+S5 Pairwise base (12) & 0.001 & 0.4733 & 0.0384\\
+S6 Pointwise-all (15) & 0.001 & 0.4672 & 0.0382\\
+S7 \sys{} (15) & 0.001 & 0.4731 & 0.0376\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Training folds: chosen $\lambda$ and out-of-fold domain-macro nDCG@10 (mean and SD over the five folds, seed 42). No dev turn is involved.}\label{tab:folds}
+\end{table}

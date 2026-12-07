@@ -1,71 +1,124 @@
-# RETECO sub-track 2a: conversational passage retrieval (Assignments 1 to 3)
+# RETECO sub-track 2a: novelty-gated history priors for conversational passage ranking
 
-SemEval-2027 Task 1 (RETECO), sub-track 2a. This repository started as the Assignment 1
-baseline pipeline. On the `a3` branch it also holds the Assignment 2 method (Drift-PR) and
-the Assignment 3 experiments.
+SemEval-2027 Task 1 (RETECO), sub-track 2a: rank passages from a domain corpus for every turn
+of a conversation. This repository holds three assignments of one project (NUST SEECS, LLMs
+course): the Assignment 1 baselines, the Assignment 2 method (Drift-PR) and the Assignment 3
+study that runs the full Assignment 2 protocol on all eleven domains.
 
-**Status: Phase 0 complete (code merged, A2 pilot reproduced, tests pass). Phase 1 and later
-have not run yet.** The final README with the full execution order comes in Phase 9.
+**Paper:** `paper/main.pdf` (Overleaf-ready source: `dist/paper_overleaf.zip`).
+**Slides:** `slides/slides.pdf`, with speaker notes in `slides/slides_notes.pdf`.
+**Demo:** `demo/` (Gradio app plus PNG fallback).
+**One-page results summary:** `results/checkpoint2_summary.md`.
+
+The result is a clean negative finding for the gating idea. History helps through the vocabulary
+of the earlier answers, and fine-tuning helps dense retrieval, while the novelty-gated prior adds
+nothing over the same pairwise ranker. Every number in the paper, the slides and the summary is
+read from a file under `results/` through generated LaTeX macros; this README states none.
 
 ## Layout
 
 ```
-src/          shared code: data loading, one BM25 (two named configurations), one nDCG,
-              Drift-PR candidates/features (drift.py), ranking heads (ranking.py), folds,
-              plus the Assignment 1 modules (eda, run_baselines, evaluate, error_analysis, ...)
-scripts/      entry points (Phase 0: run_pilot, compare_pilot, verify_pilot,
-              check_a1_bm25, compare_bm25_configs)
-configs/      one JSON per experiment; nothing hard-coded in scripts
-tests/        pytest suite on the mini release built from the organisers' sample data
-results/      small JSON outputs (committed)
-runs/         TREC runs (committed while small)
-checkpoints/  linear heads (a few KB each)
-docs/         a2_pilot_reference/: the saved Assignment 2 pilot outputs used as the reference
-splits/ paper/ slides/ demo/ tables/   filled in later phases
-DEVIATIONS.md protocol deviations and open questions
+configs/      one JSON per experiment (main, ablation A7, dense, fine-tuning, systems, pilot)
+src/          shared code: data loading, BM25 (one index, configurations a1/a2), metrics and
+              statistics, Drift-PR candidates and features, ranking heads, folds, cache
+scripts/      one entry point per step (see the execution order below)
+splits/       folds.json: five train-only folds per domain
+results/      all measured outputs (JSON/CSV): data audit and manifest, candidates, fold search,
+              fits, dev results per system, statistics, robustness, errors, cost, GPU reports, logs
+runs/dev/     every dev TREC run: <system>/seed<s>/<domain>.trec.gz (top 100)
+checkpoints/  every linear head (a few KB each); the fine-tuned E5 stays on the Modal volume
+tables/       generated LaTeX tables          figures/  generated vector figures (+ previews)
+paper/        ACL-style paper (main.tex, refs.bib, generated macros.tex)
+slides/       Beamer slides (content.tex, slides.tex, slides_notes.tex)
+demo/         Gradio demo (core.py, app.py), fallback renderer and screenshots
+analysis/     error rubric (fixed before reading failures) and the manual sample
+docs/         A2 pilot reference outputs (course PDFs and the plan are kept out of git)
+DEVIATIONS.md protocol deviations and decisions; SUBMISSION_CHECKLIST.md: evidence per item
 ```
 
-## Set-up (Python 3.11)
+## Set-up
+
+Python 3.11 for all CPU steps:
 
 ```bash
-uv venv --python 3.11 .venv                  # or: python3.11 -m venv .venv
+uv venv --python 3.11 .venv                    # or: python3.11 -m venv .venv
 uv pip install --python .venv -r requirements.txt
+.venv/bin/python -m pip install gradio pymupdf  # only for the demo and PDF previews
 git clone https://github.com/DataScienceUIBK/RETECO.git work/RETECO   # sample data for tests
 ```
 
-The data is not redistributed. Download RETECO v1.1 at the pinned revision
-`c21e10ba8aa60eaa201f60fc4604364469c5ec17` from the Hugging Face dataset
-`DataScience-UIBK/RETECO-SemEval2027` into `work/reteco_data/` (same layout as the release).
-Phase 0 needs only `track2_recor/drones`.
+On Windows use `.venv\Scripts\python`. GPU steps and LaTeX builds run on Modal: install the
+`modal` client, run `modal setup` once, and the volume `reteco-2a` is created on first use. No
+token is stored in this repository.
 
-## Phase 0 checks
+The data is not redistributed. `scripts/download_data.py` fetches RETECO v1.1 Track 2 at the
+pinned revision `c21e10ba8aa60eaa201f60fc4604364469c5ec17` into `work/reteco_data/` and checks it
+against the SHA-256 hashes in `results/data_manifest.json`.
 
-Windows paths are shown (`.venv\Scripts\python`); on Linux or macOS use `.venv/bin/python`.
+## Execution order
 
-```bash
-.venv\Scripts\python -m pytest tests -q                                   # unit tests
-.venv\Scripts\python scripts\run_pilot.py --config configs\pilot_drones.json
-.venv\Scripts\python scripts\compare_pilot.py      # diff against docs/a2_pilot_reference
-.venv\Scripts\python scripts\verify_pilot.py       # replay all 18 checkpoints, leakage checks
-.venv\Scripts\python scripts\check_a1_bm25.py --a1-runs <A1 archive>/runs/t2 --domains drones
-.venv\Scripts\python scripts\compare_bm25_configs.py --domains drones --out results\bm25_config_train_drones.json
-```
+`scripts/reproduce_all.sh` runs every step below in order. Dev scoring refuses to score a system
+twice (`results/dev/scoring_log.json`), so delete `results/dev/` before a full re-run.
 
-| Output | What it shows |
-|---|---|
-| `results/pilot/reproduction_diff.json` | A2 Table 6 reproduced: identical rankings, per-turn metrics, seeds, bootstrap |
-| `results/pilot/verification.json` | 8/8 checks: every checkpoint replays its saved ranking, pytrec_eval agreement, first-turn prior |
-| `results/a1_reproduction/bm25_check.json` | the `a1` BM25 configuration matches A1's archived Drones runs |
-| `results/bm25_config_train_drones.json` | `a1` vs `a2` BM25 on Drones training turns (input to open question Q1) |
+| Phase | Command | Main outputs |
+|---|---|---|
+| 0 Tests and A2 pilot | `pytest tests`; `scripts/run_pilot.py`; `scripts/compare_pilot.py`; `scripts/verify_pilot.py` | `results/pilot/` |
+| 1 Data and BM25 choice | `scripts/download_data.py`; `scripts/compare_bm25_configs.py` | `results/data_manifest.json`, `results/bm25_config_train.json` |
+| 1 Audit and folds | `scripts/audit_data.py`; `scripts/make_folds.py` | `results/data_audit.json`, `splits/folds.json` |
+| 1 Candidate cache | `scripts/build_candidates.py --config configs/main.json` (and `abl_a7_no_answers.json`) | `work/features/`, `results/candidates/` |
+| 2-3 Linear heads | `scripts/fit_heads.py --stage cv-baselines / cv / refit` | `results/cv/`, `results/fits/`, `checkpoints/` |
+| 2-3 Dev scoring | `scripts/score_dev.py --names ...` | `results/dev/systems/`, `runs/dev/` |
+| 2 GPU (Modal) | `modal run -d modal_app.py --a3 dense3,dense_ft_select --spawn`, then `--a3 dense_ft_finish --spawn`; `scripts/fetch_gpu_outputs.sh` | `results/gpu/`, `work/dense/` |
+| 4 Statistics | `scripts/summarize_dev.py`; `scripts/stats.py`; `scripts/cost.py` | `results/dev/main_table.json`, `results/stats/`, `results/robustness.json`, `results/cost.json` |
+| 5 Errors | `scripts/error_analysis3.py`; `scripts/select_examples.py` | `results/errors/`, `analysis/manual_sample.csv` |
+| 7-8 Paper, slides | `scripts/make_tables.py`; `scripts/make_figures.py`; `modal run modal_latex.py`; `scripts/make_overleaf.py` | `tables/`, `figures/`, `paper/main.pdf`, `slides/*.pdf`, `dist/` |
+| 8 Demo fallback | `demo/render_fallback.py` | `demo/fallback/` |
+| 9 Checks | `scripts/write_env.py`; `scripts/verify.py`; `scripts/check_numbers.py` | `results/env.json`, `results/verification.json`, `results/number_audit.json` |
 
-## Assignment 1 pipeline (unchanged entry points)
+Approximate runtimes are measured in `results/cost.json` (CPU) and `results/gpu/modal_steps.json`
+(GPU): the CPU phases take minutes per step on a laptop, the GPU phases about two L4 hours.
 
-```bash
-modal setup                               # once
-modal run modal_app.py                    # A1 steps: download, eda, classical, dense, leak, evaluate, errors, package
-python pipeline.py --step smoke --work ./work   # 1-minute CPU end-to-end test on the mini release
-```
+## Where each table and figure comes from
 
-`analysis/manual_t2_ltr_lr_labelled.csv` holds the manual labels of A1's 40 sampled development
-failures. The Modal image now installs `requirements.txt`, and also mounts `scripts/` and
-`configs/` for the A3 steps added in later phases.
+| Paper element | Generator | Source files |
+|---|---|---|
+| Table 1 (data audit) | `make_tables.data_tables` | `results/data_audit.json`, `results/candidates/main.json` |
+| Table 2 (main results), Table 8 (per domain) | `make_tables.main_tables` | `results/dev/main_table.json` |
+| Table 3 (primary comparisons), Table 10 (folds) | `make_tables.stats_tables` | `results/stats/primary.json`, `results/stats/fold_variation.json` |
+| Table 4 (ablations) | `make_tables.ablation_table` | `results/stats/ablations.json`, `results/ablations.json` |
+| Table 5 (errors), Table 6 (examples) | `make_tables.error_tables`, `examples_table` | `results/errors/*.json`, `analysis/manual_sample.csv` |
+| Table 7 (related work) | `make_tables.comparison_table` | `results/external_reference.json`, `results/dev/main_table.json` |
+| Table 9 (coefficients), 11 (train-dev gap), 12 (cost) | `coef_table`, `gap_table`, `cost_table` | `checkpoints/`, `results/stats/split_gap.json`, `results/cost.json`, `results/gpu/` |
+| Figures 2-5 | `scripts/make_figures.py` | `results/dev/systems/`, `results/stats/ablations.json`, `results/robustness.json` |
+| Every number in the text | `paper/macros.tex` (generated by `make_tables.py`) | the files above |
+
+## Demo
+
+`python demo/app.py` starts a local Gradio app (http://127.0.0.1:7860) on the Drones and Politics
+dev turns. It uses the saved Drift-PR checkpoint and a cached BM25 index, needs no GPU, no
+credentials and no network, and states that it is not live training. See `demo/README.md`.
+
+## Checkpoints
+
+The linear heads are in `checkpoints/<system>/seed<s>.json` (feature order, scaler, weights,
+lambda, seed, convergence, fit time, eligible and excluded queries). The fine-tuned E5 encoder
+(S11) is kept on the Modal volume at `a3/models/e5_ft` and is not redistributed; it is
+regenerated by the `dense_ft_select` and `dense_ft_finish` steps. It can be uploaded to the
+Hugging Face Hub on request.
+
+## Verification
+
+`scripts/verify.py` checks the input hashes, the folds, one dev scoring per system, agreement
+with pytrec_eval on every turn, that every saved head regenerates its committed run exactly, the
+TREC format and that every macro used in the paper and the slides is defined.
+
+## Data and licences
+
+See `DATA_NOTICE.md`. Passage text is CC BY-SA 4.0 (Stack Exchange and BRIGHT sources); RETECO
+annotations are CC BY 4.0. Short passage excerpts appear in tables, the manual sample and the demo
+fallback with this attribution.
+
+## Team
+
+Ayesha Tariq (456571), Roshan Jalil (459766), Syed Ali Hassan Jaffri (463673), Muaz Waseem
+(475468). Instructor: Dr. Mehwish Fatima, NUST SEECS.
