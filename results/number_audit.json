@@ -169,7 +169,7 @@
    "remaining": [
     "BM25"
    ],
-   "text": "Six departures from the Assignment~2 protocol are logged with their likely effects. Two implementation changes (one BM25 index for both configurations, and an o"
+   "text": "Seven departures from the Assignment~2 protocol are logged with their likely effects. Two implementation changes (one BM25 index for both configurations, and an"
   },
   {
    "line": 152,
@@ -209,7 +209,7 @@
    "text": "A frozen model should score alike on training and development conversations. Frozen E5 with history scores \\R{gap.S8h} higher on training conversations ($p=\\R{g"
   },
   {
-   "line": 222,
+   "line": 223,
    "remaining": [
     "BM25",
     "BM25",
@@ -218,7 +218,7 @@
    "text": "Table~\\ref{tab:compare} labels each comparison by how well it is aligned. The organisers' BM25 runs use the same split, corpus, qrels and metric with Lucene's a"
   },
   {
-   "line": 225,
+   "line": 226,
    "remaining": [
     "BM25",
     "BM25"
@@ -226,7 +226,7 @@
    "text": "\\sys{} has \\R{feat.all} weights, and they are stable across seeds (Appendix Table~\\ref{tab:coef}). The full-history BM25 scores carry the largest positive weigh"
   },
   {
-   "line": 228,
+   "line": 229,
    "remaining": [
     "BM25",
     "BM25"
@@ -234,7 +234,7 @@
    "text": "Appendix Table~\\ref{tab:cost} gives the costs. \\sys{} adds a few milliseconds per turn to BM25 on a laptop CPU (median \\R{cost.latmed} against \\R{cost.bm25med}~"
   },
   {
-   "line": 233,
+   "line": 234,
    "remaining": [
     "BM25",
     "BM25",
@@ -243,21 +243,21 @@
    "text": "The strongest finding is that the earlier answers are what make the history useful: without them, candidate recall and nDCG@10 drop sharply (A7). The second is "
   },
   {
-   "line": 242,
+   "line": 243,
    "remaining": [
     "BM25"
    ],
    "text": "The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every s"
   },
   {
-   "line": 246,
+   "line": 247,
    "remaining": [
     "BM25"
    ],
    "text": "We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-track 2a. It improves on full-history BM25 by less than our practical threshold and"
   },
   {
-   "line": 255,
+   "line": 256,
    "remaining": [
     "BM25",
     "BM25",
@@ -267,7 +267,7 @@
    "text": "The base features reconstruct the feature families of our first assignment under one definition per feature: the raw and maximum-normalised full-history BM25 sc"
   },
   {
-   "line": 275,
+   "line": 276,
    "remaining": [
     "BM25"
    ],

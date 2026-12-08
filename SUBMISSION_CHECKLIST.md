@@ -14,9 +14,11 @@ do; `[ ]` not done.
 - [~] **Quantitative error analysis, with category counts, kappa and examples.** Rubric fixed
   first (`analysis/error_rubric.md`, commit 7d5c512); counts in `results/errors/summary.json` and
   `tables/tab_errors.tex`; win/loss in `results/errors/win_loss.json`; examples in
-  `results/errors/examples.json` and `tables/tab_examples.tex`. **Pending:** two team members must
-  fill `human1_*` and `human2_*` for the 30 rows marked `in_human_subset` in
-  `analysis/manual_sample.csv`; kappa and tag precision then replace the TODO macro `man.kappa`.
+  `results/errors/examples.json` and `tables/tab_examples.tex`. Label sheets for the 30 marked
+  turns are in `analysis/review/` (DEVIATIONS.md D7). **Pending:** member 1 reviews
+  `member1_review.xlsx` (Claude Code's drafts pre-filled), member 2 labels `member2_blind.xlsx`
+  blind; `scripts/manual_review.py import` and `score` then replace the TODO in the paper with
+  kappa and tag precision.
 - [x] **Comparison with baselines and relevant work, with comparability labels.**
   `tables/tab_compare.tex`, sources in `results/external_reference.json` (organisers' data card;
   RECOR Table 3, checked on 2026-12-08).
@@ -42,8 +44,10 @@ do; `[ ]` not done.
 
 ## Open items for the team
 
-1. Re-label the 30 marked rows of `analysis/manual_sample.csv` independently (two people), then
-   compute kappa and the tag precision and replace the TODO in the paper.
+1. Label the 30 marked turns: one member corrects `analysis/review/member1_review.xlsx`, a second
+   member fills `analysis/review/member2_blind.xlsx` without looking at the drafts. Then run
+   `scripts/manual_review.py import --member 1 ...`, `import --member 2 ...`, `score`,
+   `make_tables.py` and the LaTeX build.
 2. Decide whether the public repository should carry the course PDFs (`docs/*.pdf`, git-ignored)
    and whether to push branch `a3`.
 3. Optionally record the two-minute demo video described in `demo/README.md`.

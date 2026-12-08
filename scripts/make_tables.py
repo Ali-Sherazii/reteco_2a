@@ -7,6 +7,7 @@ written \\R{key}; an unknown key prints ??key in bold and raises a LaTeX warning
 result can never be silently replaced by a typed number.
 """
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -399,8 +400,73 @@ def error_tables():
     e4 = [r for r in rows if r["auto_primary"] == "E4"]
     put("man.e4n", str(len(e4)))
     put("man.e4agree", str(sum(r["draft_label"] == "E4" for r in e4)))
-    labelled = [r for r in rows if r["human1_label"] and r["human2_label"]]
-    put("man.kappa", "\\todo{kappa: needs two team members' labels}" if not labelled else "TODO")
+    human_label_macros(rows)
+
+
+def human_label_macros(rows):
+    """Sentences on the human labels for the paper, its limitations and the slides, written from
+    results/errors/manual_agreement.json (scripts/manual_review.py score). Their wording follows
+    the labelling state, so the text cannot claim more labellers than there were."""
+    a = J("errors/manual_agreement.json")
+    sub = [r for r in rows if r["in_human_subset"] == "1"]
+    key = [[r["sample_id"], r["draft_label"], r["human1_label"], r["human2_label"]] for r in sub]
+    if hashlib.sha256(json.dumps(key).encode("utf-8")).hexdigest() != a["fingerprint"]:
+        raise SystemExit("results/errors/manual_agreement.json is older than the labels in "
+                         "analysis/manual_sample.csv: run scripts/manual_review.py score")
+    n, st, cite = a["subset_n"], a["state"], "\\citep{cohen1960kappa}"
+    lvl = f"{round(100 * a['ci_level'])}\\%"
+
+    def k(x):
+        return "--" if x is None else f"${x:.2f}$"
+
+    def kci(p):
+        b = p.get("bootstrap")
+        return k(p["kappa"]) + (f" ({lvl} bootstrap interval {k(b['ci'][0])} to {k(b['ci'][1])})" if b else "")
+
+    def prec(t):
+        per = ", ".join(f"{c} {v['correct']} of {v['tagged']}" for c, v in t["per_tag"].items())
+        return f"{t['correct']} of its {t['tagged']} tagged turns ({per})"
+
+    def changed():
+        c = a["member1_changes"]["changed"]
+        return "none" if c == 0 else str(c)
+
+    if st == "none":
+        text = (f"\\todo{{human labels pending: one member reviews the drafts of the {n} marked turns, a second "
+                "labels them blind, and scripts/manual\\_review.py reports kappa and tag precision}")
+        slide = f"\\todo{{human labels for {n} turns pending}}"
+        limit = "The manual error labels are drafts until the team's labels are in."
+    elif st == "member1":
+        p, t = a["draft_vs_member1"], a["tag_precision"]["member1"]
+        text = (f"One team member reviewed the drafts of {n} of these turns and changed {changed()} of them. "
+                f"Because the reviewer saw the drafts, the agreement between drafts and reviewed labels "
+                f"(Cohen's $\\kappa$ {cite} of {k(p['kappa'])}) is an upper bound rather than an inter-annotator "
+                f"measure, and no second member labelled the turns. Against the reviewed labels, the primary "
+                f"automatic tag is correct for {prec(t)}.")
+        slide = f"One member reviewed {n} draft labels and changed {changed()}; no blind second labeller"
+        limit = "The manual error labels rest on one member's review of the drafts, with no blind second labeller."
+    elif st == "member2":
+        p, t = a["draft_vs_member2"], a["tag_precision"]["member2"]
+        text = (f"One team member labelled the {n} marked turns blind, without the drafts or the automatic tags. "
+                f"Between the drafts and these labels, Cohen's $\\kappa$ {cite} is {kci(p)}, with the same label on "
+                f"{p['agree']} of {n} turns. Against the blind labels, the primary automatic tag is correct for "
+                f"{prec(t)}.")
+        slide = f"One member labelled {n} turns blind: $\\kappa$ = {k(p['kappa'])} with the drafts"
+        limit = "The manual error labels rest on one blind labeller, so no agreement between two members is reported."
+    else:
+        mm, db, t = a["member1_vs_member2"], a["draft_vs_member2"], a["tag_precision"]["member2"]
+        text = (f"Two team members labelled the {n} marked turns. One reviewed the drafts and changed {changed()} of "
+                f"them; the other labelled blind, without the drafts or the automatic tags. Between the two members, "
+                f"Cohen's $\\kappa$ {cite} is {kci(mm)}, with the same label on {mm['agree']} of {n} turns; between "
+                f"the drafts and the blind labels it is {k(db['kappa'])}. Against the blind labels, the primary "
+                f"automatic tag is correct for {prec(t)}.")
+        slide = (f"Two members labelled {n} turns: $\\kappa$ = {k(mm['kappa'])} between them; automatic tag "
+                 f"correct for {t['correct']} of {t['tagged']}")
+        limit = ("Of the two members who labelled the error sample, one saw the drafts, which may raise the "
+                 "agreement between them.")
+    put("man.humantext", text)
+    put("man.slidetext", slide)
+    put("man.limittext", limit)
 
 
 def examples_table():

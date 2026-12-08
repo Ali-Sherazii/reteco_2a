@@ -83,7 +83,37 @@ team has agreed to them; open questions are listed separately at the end.
 - **A2 said:** evaluate self-contained query rewriting and an LLM re-ranker as separate
   extensions.
 - **Done:** not run. The A3 plan keeps them off unless the team asks and provides an API budget.
-- **Effect:** they remain future work. No result in the paper uses a language model.
+- **Effect:** they remain future work. No retrieval result in the paper uses a language model.
+  The only language-model output in the paper is the draft error labels written by Claude Code
+  (D7).
+
+### D7. Human error labels: one member reviews Claude Code's drafts, a second labels blind (Phase 5)
+
+- **Rubric said** (`analysis/error_rubric.md`): Claude Code writes draft labels for the 60 sampled
+  failures; at least two team members re-label 30 of them independently; the paper reports
+  Cohen's kappa between them and the precision of each automatic tag against the agreed label.
+- **Done:** on 2026-12-08 the team chose to start from Claude Code's drafts. Member 1 labels in
+  `analysis/review/member1_review.xlsx`, where the drafts (and seven notes from Claude Code's
+  second reading, `analysis/review/claude_second_look.csv`) are pre-filled, and changes whatever
+  they disagree with. Member 2 labels the same 30 turns in `analysis/review/member2_blind.xlsx`,
+  which shows neither the drafts nor the automatic tags. Both sheets give the turn, the history
+  tail, the gold passages, the top three, whether any gold passage was a candidate and the best
+  gold rank, in the same shuffled order (seed 13). `scripts/manual_review.py import` copies the
+  labels into `human1_*` and `human2_*` of `analysis/manual_sample.csv` and refuses a sheet with a
+  missing or invalid label, or the reviewer sheet offered as the blind one.
+  `scripts/manual_review.py score` writes `results/errors/manual_agreement.json`: the drafts the
+  reviewer changed, Cohen's kappa for each pair (member 1 and member 2, drafts and member 2,
+  drafts and member 1) with a 95% bootstrap interval over turns (10,000 draws, seed 13), and the
+  precision of the primary automatic tag against the blind labels, or against the reviewed labels
+  if there are no blind ones.
+- **Why:** reviewing drafts is faster than labelling from scratch. A reviewer who sees the drafts
+  is anchored to them, so a second, blind labeller keeps one independent measurement.
+- **Effect:** agreement between the drafts and member 1 is an upper bound, not an
+  inter-annotator figure, and kappa between the two members may be higher than between two blind
+  labellers if the drafts are good. The paper text is generated from the labelling state
+  (`make_tables.human_label_macros`), so it reports kappa between members only when both sheets
+  are imported and says which member saw the drafts. If no blind labels exist, no
+  inter-annotator kappa is reported.
 
 ## Decisions on details the A2 protocol left open
 

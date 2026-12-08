@@ -13,3 +13,5 @@ slides/*.log
 *.aux
 *.fls
 *.fdb_latexmk
+# Excel lock files while a label sheet is open
+analysis/review/~$*

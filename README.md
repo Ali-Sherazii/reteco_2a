@@ -31,7 +31,8 @@ tables/       generated LaTeX tables          figures/  generated vector figures
 paper/        ACL-style paper (main.tex, refs.bib, generated macros.tex)
 slides/       Beamer slides (content.tex, slides.tex, slides_notes.tex)
 demo/         Gradio demo (core.py, app.py), fallback renderer and screenshots
-analysis/     error rubric (fixed before reading failures) and the manual sample
+analysis/     error rubric (fixed before reading failures), the manual sample and its label
+              sheets (review/)
 docs/         A2 pilot reference outputs (course PDFs and the plan are kept out of git)
 DEVIATIONS.md protocol deviations and decisions; SUBMISSION_CHECKLIST.md: evidence per item
 ```
@@ -43,7 +44,7 @@ Python 3.11 for all CPU steps:
 ```bash
 uv venv --python 3.11 .venv                    # or: python3.11 -m venv .venv
 uv pip install --python .venv -r requirements.txt
-.venv/bin/python -m pip install gradio pymupdf  # only for the demo and PDF previews
+.venv/bin/python -m pip install gradio pymupdf openpyxl  # demo, PDF previews, label sheets
 git clone https://github.com/DataScienceUIBK/RETECO.git work/RETECO   # sample data for tests
 ```
 
@@ -71,6 +72,7 @@ twice (`results/dev/scoring_log.json`), so delete `results/dev/` before a full r
 | 2 GPU (Modal) | `modal run -d modal_app.py --a3 dense3,dense_ft_select --spawn`, then `--a3 dense_ft_finish --spawn`; `scripts/fetch_gpu_outputs.sh` | `results/gpu/`, `work/dense/` |
 | 4 Statistics | `scripts/summarize_dev.py`; `scripts/stats.py`; `scripts/cost.py` | `results/dev/main_table.json`, `results/stats/`, `results/robustness.json`, `results/cost.json` |
 | 5 Errors | `scripts/error_analysis3.py`; `scripts/select_examples.py` | `results/errors/`, `analysis/manual_sample.csv` |
+| 5 Human labels | `scripts/manual_review.py sheets`, then `import --member 1/2 <sheet>`, then `score` (see DEVIATIONS.md D7) | `analysis/review/`, `results/errors/manual_agreement.json` |
 | 7-8 Paper, slides | `scripts/make_tables.py`; `scripts/make_figures.py`; `modal run modal_latex.py`; `scripts/make_overleaf.py` | `tables/`, `figures/`, `paper/main.pdf`, `slides/*.pdf`, `dist/` |
 | 8 Demo fallback | `demo/render_fallback.py` | `demo/fallback/` |
 | 9 Checks | `scripts/write_env.py`; `scripts/verify.py`; `scripts/check_numbers.py` | `results/env.json`, `results/verification.json`, `results/number_audit.json` |

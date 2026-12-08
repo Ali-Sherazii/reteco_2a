@@ -143,7 +143,7 @@ We report nDCG@10, Recall@10, Recall@100, MRR@10 and candidate recall with one e
 The lexical pipeline runs on a laptop CPU. The dense systems used one NVIDIA L4 GPU for \R{cost.gpuh} container hours in total (Appendix Table~\ref{tab:cost}).
 
 \paragraph{Deviations.}
-Six departures from the Assignment~2 protocol are logged with their likely effects. Two implementation changes (one BM25 index for both configurations, and an order-independent sum inside one feature) leave every reported number unchanged. The analyser and query weighting were chosen on training turns, as described above. The fine-tuned encoder's epoch count rests on one inner fold instead of five. Using the fine-tuned encoder as a candidate source for \sys{} was not run, because its candidates for training turns are in-sample. Query rewriting and re-ranking with a large language model were not run.
+Seven departures from the Assignment~2 protocol are logged with their likely effects. Two implementation changes (one BM25 index for both configurations, and an order-independent sum inside one feature) leave every reported number unchanged. The analyser and query weighting were chosen on training turns, as described above. The fine-tuned encoder's epoch count rests on one inner fold instead of five. Using the fine-tuned encoder as a candidate source for \sys{} was not run, because its candidates for training turns are in-sample. Query rewriting and re-ranking with a large language model were not run. In the error analysis, one human labeller reviews the coding assistant's draft labels rather than labelling from scratch (Section~\ref{sec:errors}).
 
 \section{Results}
 
@@ -169,6 +169,7 @@ Figure~\ref{fig:depth} breaks the scores down by turn. All systems are weak on f
 A frozen model should score alike on training and development conversations. Frozen E5 with history scores \R{gap.S8h} higher on training conversations ($p=\R{gap.S8hp}$, positive in \R{gap.S8hdom} domains), which reproduces the unexplained gap of our first assignment; BM25 with history shows no such gap (Appendix Table~\ref{tab:gap}).
 
 \section{Ablation and Error Analysis}
+\label{sec:errors}
 
 \input{../tables/tab_ablation}
 
@@ -207,7 +208,7 @@ We fixed the categories before reading any failure (Table~\ref{tab:errors}). Of 
 Against the classical LR, \sys{} improves \R{wl.better} turns, worsens \R{wl.worse} and ties the rest. The wins and losses are spread evenly over novelty bins and turn positions, so the gating does not act where it was designed to act.
 
 \paragraph{Manual reading.}
-We drew \R{man.n} failing turns, stratified by source and primary category, and wrote a draft label with a one-line reason for each. In these drafts, plausible but unjudged passages (E6) are the most frequent label (\R{man.E6} of \R{man.n}), ahead of history drift (\R{man.E3}). Two team members re-label \R{man.human} of the turns independently; their agreement, as Cohen's $\kappa$ \citep{cohen1960kappa}, and the precision of the automatic tags against their labels are reported here: \R{man.kappa}. Table~\ref{tab:examples} shows representative cases.
+We drew \R{man.n} failing turns, stratified by source and primary category, and Claude Code, the coding assistant used in this project, wrote a draft label with a one-line reason for each. In these drafts, plausible but unjudged passages (E6) are the most frequent label (\R{man.E6} of \R{man.n}), ahead of history drift (\R{man.E3}). \R{man.humantext} Table~\ref{tab:examples} shows representative cases.
 
 \input{../tables/tab_examples}
 
@@ -239,7 +240,7 @@ We can offer explanations only as hypotheses. Lexical novelty is a weak proxy fo
 The length feature helps where gold passages are short, not where they are long. The pairwise objective gains only slightly over the pointwise one. Frozen dense retrieval with history again scores higher on training than on development conversations; the model is frozen, so the gap does not come from our training, and it remains unexplained.
 
 \paragraph{Threats to validity.}
-The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every selection here used training folds. Novelty is measured lexically. Judgements are sparse, so absolute scores understate quality and some differences reflect which passages were judged. Duplicate texts penalise some correct retrievals. Only one passage is shared across the split, but conversations in a domain share topics. Our BM25 analyser approximates Lucene's. The dense gap between training and development is unexplained. The manual error labels are drafts until the team's independent labels are in. All conclusions concern English questions in these domains and one way of building conversations.
+The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every selection here used training folds. Novelty is measured lexically. Judgements are sparse, so absolute scores understate quality and some differences reflect which passages were judged. Duplicate texts penalise some correct retrievals. Only one passage is shared across the split, but conversations in a domain share topics. Our BM25 analyser approximates Lucene's. The dense gap between training and development is unexplained. \R{man.limittext} All conclusions concern English questions in these domains and one way of building conversations.
 
 \section{Conclusion and Future Work}
 

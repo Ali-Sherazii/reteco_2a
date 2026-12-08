@@ -1,0 +1,20 @@
+{
+ "state": "none",
+ "subset_n": 30,
+ "ci_level": 0.95,
+ "fingerprint": "be6b4846252a1cbdd550ce31f3f3cf898fc4afb9a55a52422d15c98886de84c8",
+ "protocol": "member 1 reviews Claude Code's pre-filled drafts; member 2 labels blind (no drafts, no automatic tags). See DEVIATIONS.md D7.",
+ "counts": {
+  "draft": {
+   "E1": 2,
+   "E3": 5,
+   "E4": 3,
+   "E5": 6,
+   "E6": 11,
+   "E7": 3
+  }
+ },
+ "tag_precision": {
+  "reference": null
+ }
+}
