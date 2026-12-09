@@ -1,5 +1,5 @@
 {
-  "note": "Failure examples are hand-picked from Claude's draft labels; labels are not human-verified.",
+  "note": "E2, E3 and E5 rows meet their automatic rules (analysis/check_table6.py). The plausible-unjudged row is a draft reading by the coding assistant, not checked by a team member.",
   "examples": {
     "success": {
       "qid": "politics|ex_90388_turn_4",
@@ -13,6 +13,18 @@
       "ndcg10": {
         "S7_drift_pr_seed42": 0.8385465274895063,
         "S2_bm25_history": 0.8278123145308894
+      },
+      "category": null,
+      "automatic_primary": null,
+      "shown_system": {
+        "id": "politics_ex_90388_doc_1",
+        "rank": 1,
+        "gold": true,
+        "text": "Democratic State Senator Bradford Blackmon of Mississippi has introduced the \"Contraception Begins at Erection Act,\" a provocative piece of satirical legislation aimed at drawing attention to what he sees as the hypocrisy and gender imbalance in Republican anti-abortion laws. The bill, which mirrors the restrictive and ..."
+      },
+      "shown_gold": {
+        "id": "politics_ex_90388_doc_1",
+        "text": "Democratic State Senator Bradford Blackmon of Mississippi has introduced the \"Contraception Begins at Erection Act,\" a provocative piece of satirical legislation aimed at drawing attention to what he sees as the hypocrisy and gender imbalance in Republican anti-abortion laws. The bill, which mirrors the restrictive and ..."
       },
       "gold": [
         {
@@ -45,30 +57,11 @@
           "text": "(Photo: Getty Images) Mississippi State Senator Bradford Blackmon has sparked a debate after introducing a provocative new bill titled the “Contraception Begins at Erection Act.” The legislation proposes making it “unlawful for a person to discharge genetic material without the intent to fertilize an embryo,” taking ai ..."
         }
       ],
-      "bm25_history_top3": [
-        {
-          "id": "politics_ex_90388_doc_1",
-          "gold": true,
-          "text": "Democratic State Senator Bradford Blackmon of Mississippi has introduced the \"Contraception Begins at Erection Act,\" a provocative piece of satirical legislation aimed at drawing attention to what he sees as the hypocrisy and gender imbalance in Republican anti-abortion laws. The bill, which mirrors the restrictive and ..."
-        },
-        {
-          "id": "politics_ex_90388_neg_0",
-          "gold": false,
-          "text": "Conception begins at erection, according to Mississippi lawmaker - NJTODAY.NET Skip to content Democratic State Senator Bradford Blackmon of Mississippi has introduced the “Contraception Begins at Erection Act,” a provocative piece of satirical legislation aimed at drawing attention to what he sees as the hypocrisy and ..."
-        },
-        {
-          "id": "politics_ex_90388_google_neg_4",
-          "gold": false,
-          "text": "(Photo: Getty Images) Mississippi State Senator Bradford Blackmon has sparked a debate after introducing a provocative new bill titled the “Contraception Begins at Erection Act.” The legislation proposes making it “unlawful for a person to discharge genetic material without the intent to fertilize an embryo,” taking ai ..."
-        }
-      ],
       "drift_pr_first_gold_rank": 1
     },
     "history_drift": {
       "qid": "sustainable_living|102_turn_2",
-      "how": "manual sample #11, draft label E3",
-      "draft_label": "E3",
-      "draft_reason": "Top result is the previous turn's efficiency passage; the uncovered-neck passage ranks lower.",
+      "how": "manual sample #11; meets the E3 rule",
       "domain": "sustainable_living",
       "raw_qid": "102_turn_2",
       "turn": 2,
@@ -78,6 +71,18 @@
       "ndcg10": {
         "S7_drift_pr_seed42": 0.0,
         "S2_bm25_history": 0.0
+      },
+      "category": "E3",
+      "automatic_primary": "E3",
+      "shown_system": {
+        "id": "asparagas/ollasunglazedclaypotsforgardenirrigation_20.txt",
+        "rank": 1,
+        "gold": false,
+        "text": "Ollas may be the most efficient method of local plant irrigation in drylands known to humanity due to the microporous (unglazed) walls that do “not allow water to flow freely from the pot, but guides water seepage from it in the direction where suction develops. When buried neck deep into the ground, filled with water, ..."
+      },
+      "shown_gold": {
+        "id": "asparagas/ollasunglazedclaypotsforgardenirrigation_21.txt",
+        "text": "To use ollas in a garden or farm, one buries the olla in the soil leaving the top slightly protruding from the soil (ideally the neck of the olla is glazed to prevent evaporation or it should be reasonable to apply a surface mulch that covers the neck of the olla without spilling into the opening). The olla is filled w ..."
       },
       "gold": [
         {
@@ -102,91 +107,11 @@
           "text": "[ Facebook ](https://www.facebook.com/sharer.php?u=https://www.permaculturenews.org/2010/09/16/ollas- unglazed-clay-pots-for-garden-irrigation/ \"Facebook\") [ Twitter ](https://twitter.com/intent/tweet?text=Ollas%3A%20Unglazed%20Clay%20Pots%20for%20Garden%20Irrigation&url=https://www.permaculturenews.org/2010/09/16/olla ..."
         }
       ],
-      "bm25_history_top3": [
-        {
-          "id": "asparagas/ollasunglazedclaypotsforgardenirrigation_20.txt",
-          "gold": false,
-          "text": "Ollas may be the most efficient method of local plant irrigation in drylands known to humanity due to the microporous (unglazed) walls that do “not allow water to flow freely from the pot, but guides water seepage from it in the direction where suction develops. When buried neck deep into the ground, filled with water, ..."
-        },
-        {
-          "id": "asparagas/ollasunglazedclaypotsforgardenirrigation_26.txt",
-          "gold": false,
-          "text": "1. Since clay pots are [can be] made by rural women [and/or men] they create employment and opportunities for small-scale home industries to manufacture them in rural areas. This will help generate rural income for household food security. 2. They are affordable [when locally produced in rural locations] A 5 liter capa ..."
-        },
-        {
-          "id": "asparagas/ollasunglazedclaypotsforgardenirrigation_52.txt",
-          "gold": false,
-          "text": "[ Facebook ](https://www.facebook.com/sharer.php?u=https://www.permaculturenews.org/2010/09/16/ollas- unglazed-clay-pots-for-garden-irrigation/ \"Facebook\") [ Twitter ](https://twitter.com/intent/tweet?text=Ollas%3A%20Unglazed%20Clay%20Pots%20for%20Garden%20Irrigation&url=https://www.permaculturenews.org/2010/09/16/olla ..."
-        }
-      ],
       "drift_pr_first_gold_rank": null
-    },
-    "history_drift_demo": {
-      "qid": "drones|ex_2662_turn_4",
-      "how": "manual sample #44, draft label E3",
-      "draft_label": "E3",
-      "draft_reason": "Rank 1 is a landing-technique tutorial from the previous topic; the 'baro mode removed in BF 3.4' passage ranks lower.",
-      "domain": "drones",
-      "raw_qid": "ex_2662_turn_4",
-      "turn": 4,
-      "question": "Why don’t Betaflight drones have that kind of automatic landing help built in?",
-      "history_tail": "own—is that safer, or could it mess things up? A: If you disarm the drone right before touching down, it actually helps prevent the drone from bouncing or flipping when it hits the ground. A common technique is to get really close to the ground, ease off the throttle, and then disarm when you're just a few inches up. It might not always make for a perfectly smooth landing, but it does a good job of minimizing damage and keeping things under control, especially if the ground isn’t perfectly flat.",
-      "novelty": 0.375,
-      "ndcg10": {
-        "S7_drift_pr_seed42": 0.38685280723454163,
-        "S2_bm25_history": 0.38685280723454163
-      },
-      "gold": [
-        {
-          "id": "drones_ex_2662_doc_0",
-          "text": "If you want baro mode/hold, you have to flash BF 3.3 or earlier. The feature was removed in 3.4. It was not maintained and didn't work very well. https://github.com/betaflight/betaflight/issues/5893 What is the purpose of your quad? If you're wanting features like altitude hold then it sounds like you would be better o ..."
-        },
-        {
-          "id": "drones_ex_2662_doc_2",
-          "text": "Why FPV Drones are Challenging to Land? Unlike with a camera drone, which can land smoothly on the ground and calmly sit there, FPV drones are designed for agility and speed, not for smooth landings. These drones usually bounce or flip upon contact, depending on the flight controller and software. Hence, an FPV drone n ..."
-        }
-      ],
-      "drift_pr_top3": [
-        {
-          "id": "Drones_ex_2662_neg_16",
-          "gold": false,
-          "text": "How to Land an FPV Drone? Essential Techniques and Tips Tutorial for Beginners - Oscar Liang How to Land an FPV Drone? Essential Techniques and Tips Tutorial for Beginners by Oscar 9th March 2023 9th March 2023 1.7K FPV drones are powerful but learning to land an FPV drone smoothly and safely can be a challenge. That’s ..."
-        },
-        {
-          "id": "drones_ex_2662_doc_2",
-          "gold": true,
-          "text": "Why FPV Drones are Challenging to Land? Unlike with a camera drone, which can land smoothly on the ground and calmly sit there, FPV drones are designed for agility and speed, not for smooth landings. These drones usually bounce or flip upon contact, depending on the flight controller and software. Hence, an FPV drone n ..."
-        },
-        {
-          "id": "Drones_ex_2662_neg_2",
-          "gold": false,
-          "text": "Caution It is not advisable to use ALTHOLD combine with ACRO or HORIZON modes, on either a multicopter or fixedwing plateform. ALTHOLD doesn't account for bank angles greater than 90° or inverted maneuvers. The only independent flight mode you should apply ALTHOLD with is ANGLE mode. However I will go on to say. ALTHOL ..."
-        }
-      ],
-      "bm25_history_top3": [
-        {
-          "id": "Drones_ex_2662_neg_16",
-          "gold": false,
-          "text": "How to Land an FPV Drone? Essential Techniques and Tips Tutorial for Beginners - Oscar Liang How to Land an FPV Drone? Essential Techniques and Tips Tutorial for Beginners by Oscar 9th March 2023 9th March 2023 1.7K FPV drones are powerful but learning to land an FPV drone smoothly and safely can be a challenge. That’s ..."
-        },
-        {
-          "id": "drones_ex_2662_doc_2",
-          "gold": true,
-          "text": "Why FPV Drones are Challenging to Land? Unlike with a camera drone, which can land smoothly on the ground and calmly sit there, FPV drones are designed for agility and speed, not for smooth landings. These drones usually bounce or flip upon contact, depending on the flight controller and software. Hence, an FPV drone n ..."
-        },
-        {
-          "id": "Drones_ex_2662_neg_2",
-          "gold": false,
-          "text": "Caution It is not advisable to use ALTHOLD combine with ACRO or HORIZON modes, on either a multicopter or fixedwing plateform. ALTHOLD doesn't account for bank angles greater than 90° or inverted maneuvers. The only independent flight mode you should apply ALTHOLD with is ANGLE mode. However I will go on to say. ALTHOL ..."
-        }
-      ],
-      "drift_pr_first_gold_rank": 2
     },
     "duplicate_text_miss": {
       "qid": "earth_science|7_turn_6",
-      "how": "manual sample #7, draft label E2",
-      "draft_label": "E2",
-      "draft_reason": "Rank 3 is the same seasonal-lag text stored under another folder ID.",
+      "how": "manual sample #7; meets the E2 rule",
       "domain": "earth_science",
       "raw_qid": "7_turn_6",
       "turn": 6,
@@ -196,6 +121,18 @@
       "ndcg10": {
         "S7_drift_pr_seed42": 0.43067655807339306,
         "S2_bm25_history": 0.43067655807339306
+      },
+      "category": "E2",
+      "automatic_primary": "E2",
+      "shown_system": {
+        "id": "colder_march/Seasonal_lag2.txt",
+        "rank": 3,
+        "gold": false,
+        "text": "part2 ------------------- On Earth[edit] The amount of Sun energy reaching a location on Earth (\"insolation\", shown in blue) varies through the seasons. As it takes time for the seas and lands to heat or cool, the surface temperatures will lag the primary cycle by roughly a month, although this will vary from location  ..."
+      },
+      "shown_gold": {
+        "id": "colder_winter_after_solstice/Seasonal_lag2.txt",
+        "text": "part2 ------------------- On Earth[edit] The amount of Sun energy reaching a location on Earth (\"insolation\", shown in blue) varies through the seasons. As it takes time for the seas and lands to heat or cool, the surface temperatures will lag the primary cycle by roughly a month, although this will vary from location  ..."
       },
       "gold": [
         {
@@ -220,30 +157,11 @@
           "text": "part2 ------------------- On Earth[edit] The amount of Sun energy reaching a location on Earth (\"insolation\", shown in blue) varies through the seasons. As it takes time for the seas and lands to heat or cool, the surface temperatures will lag the primary cycle by roughly a month, although this will vary from location  ..."
         }
       ],
-      "bm25_history_top3": [
-        {
-          "id": "colder_march/Seasonal_lag1.txt",
-          "gold": false,
-          "text": "part1 ------------------- Seasonal lag is the phenomenon whereby the date of maximum average air temperature at a geographical location on a planet is delayed until some time after the date of maximum insolation (i.e. the summer solstice). This also applies to the minimum temperature being delayed until some time after ..."
-        },
-        {
-          "id": "colder_winter_after_solstice/Seasonal_lag1.txt",
-          "gold": false,
-          "text": "part1 ------------------- Seasonal lag is the phenomenon whereby the date of maximum average air temperature at a geographical location on a planet is delayed until some time after the date of maximum insolation (i.e. the summer solstice). This also applies to the minimum temperature being delayed until some time after ..."
-        },
-        {
-          "id": "colder_march/Seasonal_lag2.txt",
-          "gold": false,
-          "text": "part2 ------------------- On Earth[edit] The amount of Sun energy reaching a location on Earth (\"insolation\", shown in blue) varies through the seasons. As it takes time for the seas and lands to heat or cool, the surface temperatures will lag the primary cycle by roughly a month, although this will vary from location  ..."
-        }
-      ],
       "drift_pr_first_gold_rank": 4
     },
     "vocabulary_gap": {
       "qid": "medicalsciences|ex_34029_turn_1",
-      "how": "manual sample #54, draft label E5",
-      "draft_label": "E5",
-      "draft_reason": "Answer needs the link from mitochondrial localisation to hard enzyme delivery; candidates only define EPP.",
+      "how": "manual sample #54; meets the E5 rule",
       "domain": "medicalsciences",
       "raw_qid": "ex_34029_turn_1",
       "turn": 1,
@@ -253,6 +171,18 @@
       "ndcg10": {
         "S7_drift_pr_seed42": 0.0,
         "S2_bm25_history": 0.0
+      },
+      "category": "E5",
+      "automatic_primary": "E5",
+      "shown_system": {
+        "id": "medicalsciences_ex_34029_google_neg_60",
+        "rank": 1,
+        "gold": false,
+        "text": "Erythropoietic protoporphyria (EPP) is due to an inherited deficiency in the activity of the enzyme ferrochelatase. X-linked protoporphyria (XLPP) is due to an inherited increase in the activity of delta-aminolevulinic acid synthase-2. Enzymes that cause both erythropoietic protoporphyria and X-linked protoporphyria ar ..."
+      },
+      "shown_gold": {
+        "id": "medicalsciences_ex_34029_doc_0",
+        "text": "Ferrochelatase catalyzes the terminal step of heme biosynthesis, the insertion of ferrous iron into protoporphyrin IX to produce heme. In most eukaryotes, except plants, ferrochelatase is localized to the mitochondrial matrix, where substrates are delivered and heme is synthesized for trafficking to multiple cellular l ..."
       },
       "gold": [
         {
@@ -281,30 +211,11 @@
           "text": "Erythropoietic protoporphyria, which comprises about 90% of erythropoietic protoporphyria phenotypic presentations, results from inherited deficiency of the enzyme ferrochelatase. The inheritance pattern is autosomal recessive; thus, clinical manifestations occur only in people with 2 defective FECH alleles, or more co ..."
         }
       ],
-      "bm25_history_top3": [
-        {
-          "id": "medicalsciences_ex_34029_google_neg_60",
-          "gold": false,
-          "text": "Erythropoietic protoporphyria (EPP) is due to an inherited deficiency in the activity of the enzyme ferrochelatase. X-linked protoporphyria (XLPP) is due to an inherited increase in the activity of delta-aminolevulinic acid synthase-2. Enzymes that cause both erythropoietic protoporphyria and X-linked protoporphyria ar ..."
-        },
-        {
-          "id": "medicalsciences_ex_34029_google_neg_1",
-          "gold": false,
-          "text": "The porphyrias are a diverse group of metabolic disorders, each characterized by alterations in 1 of the 8 enzymatic steps in heme biosynthesis (Figure 1). Porphyrias can be classified as hepatic or erythropoietic, reflecting whether porphyrin precursors or porphyrins accumulate initially in the liver or bone marrow. A ..."
-        },
-        {
-          "id": "medicalsciences_ex_34029_google_neg_61",
-          "gold": false,
-          "text": "Erythropoietic protoporphyria, which comprises about 90% of erythropoietic protoporphyria phenotypic presentations, results from inherited deficiency of the enzyme ferrochelatase. The inheritance pattern is autosomal recessive; thus, clinical manifestations occur only in people with 2 defective FECH alleles, or more co ..."
-        }
-      ],
       "drift_pr_first_gold_rank": null
     },
     "plausible_unjudged": {
       "qid": "drones|ex_2324_turn_5",
-      "how": "manual sample #42, draft label E6",
-      "draft_label": "E6",
-      "draft_reason": "Top results compare DJI Minis with Potensic Atom 2 video at the same price, which answers the turn.",
+      "how": "manual sample #42; draft reading by the coding assistant, not checked by the team",
       "domain": "drones",
       "raw_qid": "ex_2324_turn_5",
       "turn": 5,
@@ -314,6 +225,18 @@
       "ndcg10": {
         "S7_drift_pr_seed42": 0.43067655807339306,
         "S2_bm25_history": 0.38685280723454163
+      },
+      "category": "E6",
+      "automatic_primary": "E4",
+      "shown_system": {
+        "id": "drones_ex_2188_google_neg_146",
+        "rank": 1,
+        "gold": false,
+        "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
+      },
+      "shown_gold": {
+        "id": "drones_ex_2324_doc_0",
+        "text": "DJI Mini 4 Pro is an ideal follow-me drone for beginner photographers and videographers looking to capture footage from unique perspectives. It offers advanced features that make it easy to track moving subjects, such as obstacle detection and avoidance sensors and ActiveTrack technology. - Compact and lightweight desi ..."
       },
       "gold": [
         {
@@ -338,24 +261,59 @@
           "text": "Potensic Atom 2 The best DJI Mini 4K alternative for beginners Our expert review: Specifications Best for: Beginners on a budget Camera resolution: 12MP / 48MP Range: 10km / 6.2 miles Weight: 90z / 249g Battery size: 2,230mAh / 32 mins flight Controller: Yes Reasons to buy + Fast, powerful, excellent build + Good subje ..."
         }
       ],
-      "bm25_history_top3": [
+      "drift_pr_first_gold_rank": 4,
+      "draft_label": "E6",
+      "draft_reason": "Top results compare DJI Minis with Potensic Atom 2 video at the same price, which answers the turn."
+    },
+    "history_drift_demo": {
+      "qid": "politics|ex_89563_turn_3",
+      "how": "replaces drones|ex_2662_turn_4 (no passage meets the rule): first turn in sorted id order with primary category E3 that meets the rule",
+      "domain": "politics",
+      "raw_qid": "ex_89563_turn_3",
+      "turn": 3,
+      "question": "Any idea what the city’s actually doing to set up new schools in east Jerusalem once UNRWA pulls out?",
+      "history_tail": "actually lay out a plan for who’s supposed to run the schools after UNRWA leaves? A: No one in the Knesset has laid out a detailed plan for exactly who will run the schools after UNRWA leaves. What’s been explained so far is that Israel expects other international aid groups—like UNICEF, the World Food Programme, or even the Palestinian Authority—to step in and take over responsibilities. The main goal is to have organizations that aren’t linked to extremist groups supporting education in Gaza.",
+      "novelty": 0.5,
+      "ndcg10": {
+        "S7_drift_pr_seed42": 0.0,
+        "S2_bm25_history": 0.0
+      },
+      "category": "E3",
+      "automatic_primary": "E3",
+      "shown_system": {
+        "id": "politics_ex_89563_doc_3",
+        "rank": 1,
+        "gold": false,
+        "text": "The Netanyahu plan also calls for \"de-radicalization\" in the education system, which Israel and its allies have long accused of promoting antisemitism and hatred of Israel. ... The School System Despite international condemnation,the Palestinian school system continues to incite hatred of Israel and the West and encour ..."
+      },
+      "shown_gold": {
+        "id": "politics_ex_89563_doc_2",
+        "text": "Assaf Yazdi, Director General of the Ministry of Jerusalem Affairs and Jewish Heritage, updated the committee members: \"A month and a half ago, we were asked by the National Security Council to lead the interministerial preparations for the day UNRWA will not be in Jerusalem. We started working with the ministries, mai ..."
+      },
+      "gold": [
         {
-          "id": "drones_ex_2188_google_neg_146",
-          "gold": false,
-          "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
-        },
-        {
-          "id": "drones_ex_2188_google_neg_160",
-          "gold": false,
-          "text": "✅ You're a beginner on a budget: The Atom 2 is priced like the DJI Mini 4K but it comes with more flight features, making it one of the best sub-250g drones available. ✅ You want stablized 4K video: The Atom 2 shoots 4K video up to 30fps and its camera stabilized with a 3-axis mechanical gimbal – that's not something y ..."
-        },
-        {
-          "id": "Drones_ex_2324_neg_9",
-          "gold": false,
-          "text": "Potensic Atom 2 The best DJI Mini 4K alternative for beginners Our expert review: Specifications Best for: Beginners on a budget Camera resolution: 12MP / 48MP Range: 10km / 6.2 miles Weight: 90z / 249g Battery size: 2,230mAh / 32 mins flight Controller: Yes Reasons to buy + Fast, powerful, excellent build + Good subje ..."
+          "id": "politics_ex_89563_doc_2",
+          "text": "Assaf Yazdi, Director General of the Ministry of Jerusalem Affairs and Jewish Heritage, updated the committee members: \"A month and a half ago, we were asked by the National Security Council to lead the interministerial preparations for the day UNRWA will not be in Jerusalem. We started working with the ministries, mai ..."
         }
       ],
-      "drift_pr_first_gold_rank": 4
+      "drift_pr_top3": [
+        {
+          "id": "politics_ex_89563_doc_3",
+          "gold": false,
+          "text": "The Netanyahu plan also calls for \"de-radicalization\" in the education system, which Israel and its allies have long accused of promoting antisemitism and hatred of Israel. ... The School System Despite international condemnation,the Palestinian school system continues to incite hatred of Israel and the West and encour ..."
+        },
+        {
+          "id": "politics_ex_89563_google_neg_49",
+          "gold": false,
+          "text": "Following October 7 and the mountain of evidence of UNRWA’s collaboration with Hamas, there is no going back to the status quo. Alternatives to the failed UNRWA model exist and should be supported immediately. USAID, working with OCHA or another organization with a Middle East presence, could coordinate shelter, non-fo ..."
+        },
+        {
+          "id": "politics_ex_89563_neg_8",
+          "gold": false,
+          "text": "Both bills aim not only to remove UNRWA from Israel but also to sharply restrict its activities in Gaza and the West Bank. Israel will no longer issue entry permits for UNRWA workers from those territories or have the Israeli military coordinate on UNRWA operations. 3 View gallery Boaz Bismuth ( Photo: Satview ) Lawmak ..."
+        }
+      ],
+      "drift_pr_first_gold_rank": null
     }
   }
 }

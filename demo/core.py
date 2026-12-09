@@ -22,11 +22,17 @@ from src.ranking import predict  # noqa: E402
 
 CHECKPOINT = ROOT / "checkpoints" / "S7_drift_pr" / "seed42.json"
 DOMAINS = ("drones", "politics")
-CASES = {
-    "Success (Politics)": ("politics", "politics|ex_90388_turn_4"),
-    "History-drift failure (Drones)": ("drones", "drones|ex_2662_turn_4"),
-    "Plausible unjudged (Drones)": ("drones", "drones|ex_2324_turn_5"),
-}
+def _cases():
+    """The three preloaded cases, read from results/errors/examples.json (scripts/select_examples.py),
+    so the demo always shows the same turns as the paper's Table 6."""
+    ex = json.loads((ROOT / "results" / "errors" / "examples.json").read_text(encoding="utf-8"))["examples"]
+    names = {"success": "Success", "history_drift_demo": "History-drift failure (E3)",
+             "plausible_unjudged": "Plausible unjudged (E6, draft reading)"}
+    return {f"{label}: {ex[k]['domain'].capitalize()}, turn {ex[k]['turn']}": (ex[k]["domain"], ex[k]["qid"])
+            for k, label in names.items()}
+
+
+CASES = _cases()
 
 
 @lru_cache(maxsize=None)

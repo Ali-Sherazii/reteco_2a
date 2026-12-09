@@ -482,24 +482,27 @@ def human_label_macros(rows):
 
 def examples_table():
     ex = J("errors/examples.json")["examples"]
-    order = [("success", "Success"), ("history_drift", "History drift"), ("duplicate_text_miss", "Duplicate-text miss"),
-             ("vocabulary_gap", "Vocabulary gap"), ("plausible_unjudged", "Plausible unjudged")]
+    order = [("success", "Success"), ("history_drift", "History drift (E3)"),
+             ("duplicate_text_miss", "Duplicate-text miss (E2)"), ("vocabulary_gap", "Vocabulary gap (E5)"),
+             ("plausible_unjudged", "Plausible unjudged (E6, draft)")]
     L = ["\\begin{table*}[t]\\centering\\footnotesize", "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{2.3cm}>{\\raggedright\\arraybackslash}p{3.7cm}"
          ">{\\raggedright\\arraybackslash}p{4.4cm}>{\\raggedright\\arraybackslash}p{4.4cm}}\\toprule",
-         "Case & Turn & \\sys{} top passage & Gold passage\\\\\\midrule"]
+         "Case & Turn & \\sys{} passage (rank) & Gold passage\\\\\\midrule"]
     for k, nm in order:
         e = ex[k]
-        top = e["drift_pr_top3"][0]
-        gold = e["gold"][0]
+        top, gold = e["shown_system"], e["shown_gold"]
         cut = lambda t, n=190: tex(t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " ...")  # noqa: E731
         L.append(f"{nm} ({DOM[e['domain']]}, turn {e['turn']}; nDCG {f3(e['ndcg10']['S7_drift_pr_seed42'])}) & "
-                 f"{cut(e['question'], 160)} & {'(gold) ' if top['gold'] else ''}{cut(top['text'])} & {cut(gold['text'])}\\\\")
+                 f"{cut(e['question'], 160)} & (rank {top['rank']}{', gold' if top['gold'] else ''}) {cut(top['text'])} & "
+                 f"{cut(gold['text'])}\\\\")
         put(f"ex.{k}.ndcg", f3(e["ndcg10"]["S7_drift_pr_seed42"]))
         put(f"ex.{k}.bm25", f3(e["ndcg10"]["S2_bm25_history"]))
     L += ["\\bottomrule\\end{tabular}",
           "\\caption{Representative dev turns (\\sys{}, seed 42). The success case is chosen by a rule (largest gain over S2 "
-          "among Drones and Politics turns with nDCG@10 $\\ge$ 0.8); the failures are hand-picked from the drafted manual "
-          "sample. Passages are shortened.}\\label{tab:examples}", "\\end{table*}"]
+          "among Drones and Politics turns with nDCG@10 $\\ge$ 0.8). The E2, E3 and E5 rows meet their automatic rules, and "
+          "the passages shown are the ones the rule refers to (for E2, a duplicate and its gold twin). The E6 row is a draft "
+          "reading by the coding assistant, not checked by a team member. Passages are shortened.}\\label{tab:examples}",
+          "\\end{table*}"]
     write("tab_examples", L)
 
 
