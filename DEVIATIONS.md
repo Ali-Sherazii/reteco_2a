@@ -1,7 +1,7 @@
 # Deviations from the Assignment 2 protocol
 
 Each entry states what the Assignment 2 (A2) protocol said, what was done, why, and the likely
-effect on results. Section 6 of the paper summarises this file. Entries are added only once the
+effect on results. Section 5 and Appendix D of the paper summarise this file. Entries are added once the
 team has agreed to them; open questions are listed separately at the end.
 
 ## Agreed entries

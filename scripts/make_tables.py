@@ -286,6 +286,7 @@ def stats_tables():
     fv = J("stats/fold_variation.json")
     rob = J("robustness.json")
     put("rob.minn", str(rob["descriptive_below_turns"]))
+    put("rob.scale", "100")   # the robustness figure prints differences x 100 (make_figures.SCALE)
     names = {"P1": "\\sys{} $-$ BM25 + history (S2)", "P2": "\\sys{} $-$ classical LR (S4)", "P3": "\\sys{} $-$ pairwise base (S5)"}
     fold_of = {"P1": "S2_bm25_history", "P2": "S4_classical_lr", "P3": "S5_pairwise_base"}
     L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{2.6pt}", "\\begin{tabular}{lcccc}\\toprule",
@@ -498,6 +499,9 @@ def human_label_macros(rows):
                   f"\\caption{{Agreement on the {n} human-labelled failures (bootstrap over turns, {draws} draws) "
                   f"and precision of the primary automatic tag against {refs}.}}\\label{{tab:agreement}}",
                   "\\end{table}"]
+    put("man.deveffect", {"none": "No human labels yet; the drafts are treated as unverified",
+                          "one": "One labeller only; no agreement reported",
+                          "both": "Agreement in Table~\\ref{tab:agreement}"}[st])
     put("man.humantext", text)
     put("man.devtext", dev)
     put("man.limittext", limit)
@@ -664,6 +668,13 @@ def reproduction_macros():
     put("repro.ltrC", str(lt["fit"]["C"]))
     pil = J("pilot/reproduction_diff.json")
     put("pilot.trec", str(pil["trec_files"]["rankings_identical"]))
+    put("pilot.bytes", str(pil["trec_files"]["bytes_identical"]))
+    put("pilot.compared", str(pil["trec_files"]["compared"]))
+    ids = re.findall(r"^### (D\d+)\.", (ROOT / "DEVIATIONS.md").read_text(encoding="utf-8"), re.M)
+    words = {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
+    put("dev.n", str(len(ids)))
+    put("dev.nword", words.get(len(ids), str(len(ids))))
+    put("dev.last", ids[-1])
     put("pilot.drift", f"{pil['table6']['proposed']['new_mean']:.4f}")
 
 
