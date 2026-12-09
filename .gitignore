@@ -14,5 +14,7 @@ slides/*.log
 *.fls
 *.fdb_latexmk
 # Excel lock files while a label sheet is open
-analysis/review/~$*
+analysis/~$*
+# hand-in folder, rebuilt from the repository
+submission/
 dist/reteco_2a_a3_code.zip

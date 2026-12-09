@@ -394,7 +394,6 @@ def error_tables():
     rows = list(csv.DictReader(open(ROOT / "analysis" / "manual_sample.csv", encoding="utf-8")))
     cnt = Counter(r["draft_label"] for r in rows)
     put("man.n", str(len(rows)))
-    put("man.human", str(sum(int(r["in_human_subset"]) for r in rows)))
     for k in ("E1", "E2", "E3", "E4", "E5", "E6", "E7"):
         put(f"man.{k}", str(cnt.get(k, 0)))
     e4 = [r for r in rows if r["auto_primary"] == "E4"]
@@ -404,17 +403,20 @@ def error_tables():
 
 
 def human_label_macros(rows):
-    """Sentences on the human labels for the paper, its limitations and the slides, written from
-    results/errors/manual_agreement.json (scripts/manual_review.py score). Their wording follows
-    the labelling state, so the text cannot claim more labellers than there were."""
-    a = J("errors/manual_agreement.json")
-    sub = [r for r in rows if r["in_human_subset"] == "1"]
-    key = [[r["sample_id"], r["draft_label"], r["human1_label"], r["human2_label"]] for r in sub]
+    """Sentences on the human labels for Sections 5, 7 and 9 and the slides, and the appendix table,
+    written from results/errors/human_agreement.json (scripts/human_labels.py score). Their wording
+    follows the labelling state, so the text never claims labels that do not exist."""
+    a = J("errors/human_agreement.json")
+    lab = list(csv.DictReader(open(ROOT / "analysis" / "human_labels_30.csv", encoding="utf-8")))
+    adj_p = ROOT / "analysis" / "adjudication.csv"
+    adj = list(csv.DictReader(open(adj_p, encoding="utf-8"))) if adj_p.exists() else []
+    key = [[r["id"], r["labeller_1"], r["labeller_2"]] for r in lab] + [[x["id"], x["agreed_label"]] for x in adj]
     if hashlib.sha256(json.dumps(key).encode("utf-8")).hexdigest() != a["fingerprint"]:
-        raise SystemExit("results/errors/manual_agreement.json is older than the labels in "
-                         "analysis/manual_sample.csv: run scripts/manual_review.py score")
-    n, st, cite = a["subset_n"], a["state"], "\\citep{cohen1960kappa}"
+        raise SystemExit("results/errors/human_agreement.json is older than analysis/human_labels_30.csv: "
+                         "run scripts/human_labels.py score")
+    n, st, cite = a["n"], a["state"], "\\citep{cohen1960kappa}"
     lvl = f"{round(100 * a['ci_level'])}\\%"
+    put("man.human", str(n))
 
     def k(x):
         return "--" if x is None else f"${x:.2f}$"
@@ -427,48 +429,55 @@ def human_label_macros(rows):
         per = ", ".join(f"{c} {v['correct']} of {v['tagged']}" for c, v in t["per_tag"].items())
         return f"{t['correct']} of its {t['tagged']} tagged turns ({per})"
 
-    def changed():
-        c = a["member1_changes"]["changed"]
-        return "none" if c == 0 else str(c)
-
+    table = ["% no human labels yet: the agreement table appears once scripts/human_labels.py score has both labellers"]
     if st == "none":
-        text = ("No team member has checked these labels, so we use them only to indicate which categories are "
-                "frequent and report no agreement figure.")
-        slide = "Draft labels not checked by a team member; no agreement figure"
-        limit = ("The manual error labels are drafts written by the coding assistant and have not been checked "
-                 "by a team member.")
-    elif st == "member1":
-        p, t = a["draft_vs_member1"], a["tag_precision"]["member1"]
-        text = (f"One team member reviewed the drafts of {n} of these turns and changed {changed()} of them. "
-                f"Because the reviewer saw the drafts, the agreement between drafts and reviewed labels "
-                f"(Cohen's $\\kappa$ {cite} of {k(p['kappa'])}) is an upper bound rather than an inter-annotator "
-                f"measure, and no second member labelled the turns. Against the reviewed labels, the primary "
-                f"automatic tag is correct for {prec(t)}.")
-        slide = f"One member reviewed {n} draft labels and changed {changed()}; no blind second labeller"
-        limit = "The manual error labels rest on one member's review of the drafts, with no blind second labeller."
-    elif st == "member2":
-        p, t = a["draft_vs_member2"], a["tag_precision"]["member2"]
-        text = (f"One team member labelled the {n} marked turns blind, without the drafts or the automatic tags. "
-                f"Between the drafts and these labels, Cohen's $\\kappa$ {cite} is {kci(p)}, with the same label on "
-                f"{p['agree']} of {n} turns. Against the blind labels, the primary automatic tag is correct for "
-                f"{prec(t)}.")
-        slide = f"One member labelled {n} turns blind: $\\kappa$ = {k(p['kappa'])} with the drafts"
-        limit = "The manual error labels rest on one blind labeller, so no agreement between two members is reported."
+        text = ("No team member has checked these drafts, so we report only that plausible but unjudged passages "
+                f"(E6) are their most frequent label (\\R{{man.E6}} of \\R{{man.n}}) and draw no conclusion from it.")
+        dev = "No team member has checked the coding assistant's draft error labels (Section~\\ref{sec:errors})."
+        limit = "The manual error labels are drafts written by the coding assistant that no team member has checked."
+        slide = "Draft labels by the coding assistant, not checked by the team"
+    elif st == "one":
+        m = 1 if "draft_vs_labeller_1" in a else 2
+        p, t = a[f"draft_vs_labeller_{m}"], a["tag_precision"][f"labeller_{m}"]
+        text = (f"One team member labelled {n} of these turns without the drafts or the automatic tags; the second "
+                f"labeller is missing, so no agreement between team members is reported. The drafts give the same "
+                f"label on {p['agree']} of {n} turns, and the primary automatic tag is correct for {prec(t)}.")
+        dev = (f"Only one team member labelled the error sample, so no inter-annotator agreement is reported "
+               "(Section~\\ref{sec:errors}).")
+        limit = "The manual error labels rest on one team member, with no second labeller."
+        slide = f"One member labelled {n} turns; no second labeller"
     else:
-        mm, db, t = a["member1_vs_member2"], a["draft_vs_member2"], a["tag_precision"]["member2"]
-        text = (f"Two team members labelled the {n} marked turns. One reviewed the drafts and changed {changed()} of "
-                f"them; the other labelled blind, without the drafts or the automatic tags. Between the two members, "
-                f"Cohen's $\\kappa$ {cite} is {kci(mm)}, with the same label on {mm['agree']} of {n} turns; between "
-                f"the drafts and the blind labels it is {k(db['kappa'])}. Against the blind labels, the primary "
-                f"automatic tag is correct for {prec(t)}.")
-        slide = (f"Two members labelled {n} turns: $\\kappa$ = {k(mm['kappa'])} between them; automatic tag "
-                 f"correct for {t['correct']} of {t['tagged']}")
-        limit = ("Of the two members who labelled the error sample, one saw the drafts, which may raise the "
-                 "agreement between them.")
+        mm = a["labeller_1_vs_labeller_2"]
+        ref = "agreed" if a.get("adjudication", {}).get("complete") else None
+        refs = ("the agreed labels" if ref else "the first labeller's labels")
+        t = a["tag_precision"][ref or "labeller_1"]
+        text = (f"Two team members labelled {n} of these turns independently, without the drafts or the automatic "
+                f"tags. Cohen's $\\kappa$ {cite} between them is {kci(mm)}, with the same label on {mm['agree']} of "
+                f"{n} turns; Table~\\ref{{tab:agreement}} gives the details. Against {refs}, the primary automatic "
+                f"tag is correct for {prec(t)}.")
+        dev = (f"The error labels come from two team members labelling {n} turns independently "
+               "(Section~\\ref{sec:errors}).")
+        limit = f"The human error labels cover {n} turns, so the category shares are coarse."
+        slide = f"Two members labelled {n} turns: $\\kappa$ = {k(mm['kappa'])}"
+        d1, d2 = a["draft_vs_labeller_1"], a["draft_vs_labeller_2"]
+        draws = num(mm.get("bootstrap", {}).get("draws", 0))
+        table = ["\\begin{table}[t]\\centering\\small", "\\begin{tabular}{lccc}\\toprule",
+                 "Pair & Same label & $\\kappa$ & " + lvl + " interval\\\\\\midrule"]
+        for nm, p in (("Labeller 1 vs labeller 2", mm), ("Drafts vs labeller 1", d1), ("Drafts vs labeller 2", d2)):
+            b = p.get("bootstrap", {}).get("ci", [None, None])
+            table.append(f"{nm} & {p['agree']} of {p['n']} & {k(p['kappa'])} & {k(b[0])} to {k(b[1])}\\\\")
+        table.append("\\midrule Automatic tag & Tagged & Correct & \\\\\\midrule")
+        for c, v in t["per_tag"].items():
+            table.append(f"{c} & {v['tagged']} & {v['correct']} & \\\\")
+        table += ["\\bottomrule\\end{tabular}",
+                  f"\\caption{{Agreement on the {n} human-labelled failures (bootstrap over turns, {draws} draws) "
+                  f"and precision of the primary automatic tag against {refs}.}}\\label{{tab:agreement}}",
+                  "\\end{table}"]
     put("man.humantext", text)
-    put("man.slidetext", slide)
+    put("man.devtext", dev)
     put("man.limittext", limit)
-
+    put("man.slidetext", slide)
+    write("tab_agreement", table)
 
 def examples_table():
     ex = J("errors/examples.json")["examples"]

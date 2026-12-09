@@ -47,7 +47,7 @@ $PY scripts/stats.py
 $PY scripts/cost.py
 $PY scripts/error_analysis3.py
 $PY scripts/select_examples.py
-$PY scripts/manual_review.py score   # labels come from the team's sheets (analysis/review/)
+$PY scripts/human_labels.py score   # labels come from the team (analysis/human_labels_30.csv)
 
 echo "== Phase 7-9: tables, figures, paper, slides, demo fallback, verification"
 $PY scripts/make_tables.py

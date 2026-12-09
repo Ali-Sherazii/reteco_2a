@@ -1,0 +1,18 @@
+{
+ "state": "none",
+ "n": 30,
+ "ci_level": 0.95,
+ "fingerprint": "04f3f7153a45d82c7d9a02068a731f6196ce5733bfad134a6d6848bff863cfb7",
+ "protocol": "two team members label the same 30 turns independently, without the assistant's drafts or the automatic tags; disagreements are adjudicated by the team (DEVIATIONS.md D7)",
+ "counts": {
+  "draft": {
+   "E1": 2,
+   "E2": 1,
+   "E3": 3,
+   "E4": 2,
+   "E5": 6,
+   "E6": 11,
+   "E7": 5
+  }
+ }
+}

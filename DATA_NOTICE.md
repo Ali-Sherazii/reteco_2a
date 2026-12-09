@@ -12,7 +12,7 @@ split manifest): CC BY 4.0.
 **What this repository contains.** It does not redistribute the corpus or the conversations.
 `scripts/download_data.py` downloads them at the pinned revision and checks their hashes.
 Short excerpts of passages and questions do appear in `tables/tab_examples.tex`,
-`analysis/manual_sample.csv`, the label sheets in `analysis/review/`, `results/errors/examples.json`
+`analysis/manual_sample.csv`, `analysis/human_labels_30.*`, `results/errors/examples.json`
 and `demo/fallback/*.png`, for error
 analysis and illustration. They remain under CC BY-SA 4.0 and are attributed here to their
 original authors through the RETECO and RECOR releases.
@@ -20,7 +20,7 @@ original authors through the RETECO and RECOR releases.
 **Not used.** No hidden test data, no inferred gold labels for unreleased data, and no external
 annotation or language-model output enter any experiment. The draft error labels in
 `analysis/manual_sample.csv` (`draft_*` columns) were written by Claude Code and are marked as
-drafts; the human labels are in the `human1_*` and `human2_*` columns (DEVIATIONS.md D7).
+drafts; the team's labels are in `analysis/human_labels_30.csv` (DEVIATIONS.md D7).
 
 **Pretrained models.** `intfloat/e5-small-v2` (revision `ffb93f3bd4047442299a41ebb6fa998a38507c52`)
 and `cross-encoder/ms-marco-MiniLM-L-6-v2` (revision `233902d25c440f23af6f7d6e94d2946bac0bee0a`),

@@ -24,6 +24,7 @@ from src.drift import FEATURES, rank  # noqa: E402
 from src.experiment import BRIGHT, Data  # noqa: E402
 from src.metrics import query_metrics  # noqa: E402
 from src.ranking import dump, predict  # noqa: E402
+from src.sampling import stratified_subset  # noqa: E402
 from src.text_utils import analyze  # noqa: E402
 
 SYSTEM, SEED, FAIL = "S7_drift_pr", 42, 0.5
@@ -191,16 +192,17 @@ def main():
         v = sorted(strata[k], key=lambda f: f["qid"])
         idx = rng.choice(len(v), min(alloc[k], len(v)), replace=False)
         sample += [v[i] for i in sorted(idx)]
-    human = set(rng.choice(len(sample), 30, replace=False).tolist())
+    # 30 of them for the human labels: stratified by the same keys, seed 13 (scripts/human_labels.py)
+    human = set(stratified_subset([(f["source"], f["primary"]) for f in sample], 30, 13))
     path = ROOT / "analysis" / "manual_sample.csv"
-    keep_cols = ("draft_label", "draft_reason", "human1_label", "human1_reason", "human2_label", "human2_reason")
+    keep_cols = ("draft_label", "draft_reason")   # human labels: analysis/human_labels_30.csv
     existing = {}
     if path.exists():   # never discard labels already written by Claude or by the team
         existing = {(r["domain"], r["qid"]): r for r in csv.DictReader(open(path, encoding="utf-8"))}
     with open(path, "w", encoding="utf-8", newline="") as fh:
         cols = ["sample_id", "in_human_subset", "qid", "domain", "source", "turn", "novelty", "ndcg10", "auto_primary",
                 "auto_flags", "question", "history_tail", "gold_passages", "top3_predictions", "draft_label",
-                "draft_reason", "human1_label", "human1_reason", "human2_label", "human2_reason"]
+                "draft_reason"]
         wr = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         wr.writeheader()
         for i, f in enumerate(sample):

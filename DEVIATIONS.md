@@ -87,35 +87,30 @@ team has agreed to them; open questions are listed separately at the end.
   The only language-model output in the paper is the draft error labels written by Claude Code
   (D7).
 
-### D7. Human error labels: one member reviews Claude Code's drafts, a second labels blind (Phase 5)
+### D7. Human error labels: two team members label 30 turns blind (Phase 5)
 
 - **Rubric said** (`analysis/error_rubric.md`): Claude Code writes draft labels for the 60 sampled
   failures; at least two team members re-label 30 of them independently; the paper reports
   Cohen's kappa between them and the precision of each automatic tag against the agreed label.
-- **Done:** on 2026-12-08 the team chose to start from Claude Code's drafts. Member 1 labels in
-  `analysis/review/member1_review.xlsx`, where the drafts (and seven notes from Claude Code's
-  second reading, `analysis/review/claude_second_look.csv`) are pre-filled, and changes whatever
-  they disagree with. Member 2 labels the same 30 turns in `analysis/review/member2_blind.xlsx`,
-  which shows neither the drafts nor the automatic tags. Both sheets give the turn, the history
-  tail, the gold passages, the top three, whether any gold passage was a candidate and the best
-  gold rank, in the same shuffled order (seed 13). `scripts/manual_review.py import` copies the
-  labels into `human1_*` and `human2_*` of `analysis/manual_sample.csv` and refuses a sheet with a
-  missing or invalid label, or the reviewer sheet offered as the blind one.
-  `scripts/manual_review.py score` writes `results/errors/manual_agreement.json`: the drafts the
-  reviewer changed, Cohen's kappa for each pair (member 1 and member 2, drafts and member 2,
-  drafts and member 1) with a 95% bootstrap interval over turns (10,000 draws, seed 13), and the
-  precision of the primary automatic tag against the blind labels, or against the reviewed labels
-  if there are no blind ones.
-- **Why:** reviewing drafts is faster than labelling from scratch. A reviewer who sees the drafts
-  is anchored to them, so a second, blind labeller keeps one independent measurement.
-- **Effect:** agreement between the drafts and member 1 is an upper bound, not an
-  inter-annotator figure, and kappa between the two members may be higher than between two blind
-  labellers if the drafts are good. The paper text is generated from the labelling state
-  (`make_tables.human_label_macros`), so it reports kappa between members only when both sheets
-  are imported and says which member saw the drafts. If no blind labels exist, no
-  inter-annotator kappa is reported. If no member has labelled the turns, the paper says the
-  labels are unchecked drafts and reports no agreement figure, so the rubric's kappa is then
-  missing (the A3 brief itself asks for quantified categories and examples, not for kappa).
+- **Done:** the 30 turns are drawn from the 60, stratified by source and primary automatic
+  category (`src/sampling.py`, seed 13, used by both `scripts/error_analysis3.py` and
+  `scripts/human_labels.py`). This replaces an earlier unstratified draw of 30 that nobody had
+  labelled. `analysis/human_labels_30.csv` and `.xlsx` show each turn (question, end of the
+  history, gold passages, top three with gold marked) without the drafts and without the
+  automatic tags, plus two facts that E1 needs: whether any gold passage was a candidate and the
+  rank of the first gold passage. Each labeller fills their own copy
+  (`analysis/LABELLING_INSTRUCTIONS.md`). `scripts/human_labels.py score` reports kappa between the
+  labellers with a 95% bootstrap interval over turns (10,000 draws, seed 13), each labeller's
+  agreement with the drafts, and the precision of each automatic tag; it lists the disagreements
+  in `analysis/adjudication.md`, and the team writes the agreed labels into
+  `analysis/adjudication.csv`. No script or assistant chooses an agreed label.
+- **Withdrawn before use:** a plan of 2026-12-08 had one member correct pre-filled drafts. It was
+  dropped before anyone labelled, because a reviewer who sees the drafts is anchored by them.
+- **Effect:** until both labellers have finished, the paper treats the drafts as an unverified
+  reading: it reports only that E6 is their most frequent label and draws no conclusion from
+  them. The sentences on the human labels in Sections 5, 7 and 9 and on the slides are generated
+  from the labelling state (`make_tables.human_label_macros`), so they cannot claim labels that do
+  not exist.
 
 ## Decisions on details the A2 protocol left open
 
@@ -157,7 +152,7 @@ team has agreed to them; open questions are listed separately at the end.
   `select.json`. The GPU time includes the cancelled run (`results/gpu/modal_steps.json`).
 - **Manual error labels are drafts.** Claude Code filled `draft_label` and `draft_reason` in
   `analysis/manual_sample.csv`. Agreement (Cohen's kappa) and the precision of the automatic tags
-  must be computed from two team members' independent labels, which are still empty.
+  come only from the team's labels in `analysis/human_labels_30.csv` (D7).
 
 - **Cross-platform reproduction.** The A2 pilot ran on macOS ARM64; Phase 0 ran on Windows
   x86-64 with the same package versions. Every ranking, per-turn metric, seed summary and

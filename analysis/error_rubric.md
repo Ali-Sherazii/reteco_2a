@@ -26,3 +26,8 @@ drawn with seed 13 (`analysis/manual_sample.csv`). Claude Code fills `draft_labe
 `draft_reason`. At least two team members re-label 30 of them independently in the empty
 `human1_label` and `human2_label` columns. The paper reports Cohen's kappa between them, and the
 precision of each automatic tag against the agreed human label.
+
+**Update (2026-12-10, before any human label).** The 30 turns for the human labels are drawn
+stratified by source and primary category (seed 13), and the labels are collected in
+`analysis/human_labels_30.csv` rather than in this sample's columns; see DEVIATIONS.md D7. The
+categories above are unchanged.
