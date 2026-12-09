@@ -302,6 +302,7 @@ def stats_tables():
     put("S7.oof", f3(s7["mean"]))
     put("S7.oofsd", f3(s7["sd"]))
     put("S7.lambda", str(s7["lambda"]))
+    put("S4b.lambda", str(fv["systems"]["S4b_classical_lr_hist100"]["lambda"]))
     L = ["\\begin{table}[t]\\centering\\small", "\\begin{tabular}{lccc}\\toprule",
          "System & $\\lambda$ & OOF nDCG@10 & SD (folds)\\\\\\midrule"]
     base = J("cv/baselines.json")["S2_bm25_history"]
@@ -623,8 +624,17 @@ def reproduction_macros():
     put("repro.cur", f"{a1['dev/bm25_cur']['new']:.4f}")
     put("repro.hist", f"{a1['dev/bm25_hist']['new']:.4f}")
     put("repro.prevq", f"{a1['dev/bm25_prevq']['new']:.4f}")
+    t = J("a1_reproduction/s2_tiebreak.json")   # scripts/check_s2_ties.py
+    if not t["explains_difference"]:
+        raise SystemExit("s2_tiebreak.json no longer explains the S2 / A1 difference: rerun scripts/check_s2_ties.py")
+    put("repro.histrun", f"{t['macro_ndcg10']['run_order']:.4f}")
+    put("repro.tieturns", str(sum(v["turns_changed"] for v in t["per_domain"].values())))
+    put("repro.tieconvs", str(len({(d, g["qid"].split("_turn_")[0]) for d, v in t["per_domain"].items()
+                                   for g in v["changed_turns"]})))
+    put("repro.tiedoms", " and ".join(DOM[d].lower() for d in t["domains_changed"]))
     lt = J("a1_reproduction/ltr_check.json")
     put("repro.ltr", f3(lt["dev_macro_ndcg10"]))
+    put("repro.ltrC", str(lt["fit"]["C"]))
     pil = J("pilot/reproduction_diff.json")
     put("pilot.trec", str(pil["trec_files"]["rankings_identical"]))
     put("pilot.drift", f"{pil['table6']['proposed']['new_mean']:.4f}")

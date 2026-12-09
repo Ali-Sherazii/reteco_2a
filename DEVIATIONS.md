@@ -120,7 +120,11 @@ team has agreed to them; open questions are listed separately at the end.
   domains, which repeat passage texts. On training turns, S2 per domain equals A1's archived values
   to four decimals in all five StackExchange domains and in economics, psychology and sustainable
   living. It differs in the third or fourth decimal in biology, earth science and robotics
-  (`results/bm25_config_train.json` against the A1 archive).
+  (`results/bm25_config_train.json` against the A1 archive). On dev, scoring the same BM25 scores
+  both ways changes 10 turns in two conversations (biology and earth science), whose tied passages
+  repeat each other's text: S2 is 0.4552 in our order and 0.4543, A1's value, in document-ID
+  order (`scripts/check_s2_ties.py`, `results/a1_reproduction/s2_tiebreak.json`). All 3,231
+  tied adjacent pairs in our dev runs are in corpus row order.
 - **Lambda search seed and ties.** The fold fits for the lambda search use seed 42. Fold means
   that are equal at 4 decimals count as a tie and go to the larger lambda (`configs/main.json`).
 - **Folds.** Each domain uses a fresh `numpy.random.default_rng(42)`, so a domain's folds do not

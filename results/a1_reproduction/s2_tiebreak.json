@@ -1,0 +1,179 @@
+{
+ "question": "S2 (BM25 + history, dev) is 0.4552 in Table 2 while the A1 reproduction reports 0.4543.",
+ "method": "Score each dev turn's cached full-history top 100 twice from the same raw BM25 scores: in the order of our run (S2) and with pytrec_eval, which orders exact ties by document identifier as trec_eval and A1 do.",
+ "macro_ndcg10": {
+  "run_order": 0.455160423541475,
+  "docid_ties": 0.4542760825094588,
+  "s2_reported": 0.455160423541475,
+  "a1_reproduction_reported": 0.4542760825094588
+ },
+ "domains_changed": [
+  "biology",
+  "earth_science"
+ ],
+ "tie_order_in_our_runs": {
+  "ascending_row": 3231
+ },
+ "per_domain": {
+  "biology": {
+   "turns": 115,
+   "ndcg10_run_order": 0.625881602584576,
+   "ndcg10_docid_ties": 0.6135477067990667,
+   "turns_changed": 5,
+   "changed_turns": [
+    {
+     "qid": "14_turn_2",
+     "ndcg10_run_order": 1.0,
+     "ndcg10_docid_ties": 0.6309297535714575,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 6,
+     "tied_passages": 6
+    },
+    {
+     "qid": "14_turn_3",
+     "ndcg10_run_order": 0.7039180890341347,
+     "ndcg10_docid_ties": 0.49818925746641285,
+     "gold_among_tied": 2,
+     "tied_passages_with_same_text_as_another": 6,
+     "tied_passages": 6
+    },
+    {
+     "qid": "14_turn_4",
+     "ndcg10_run_order": 1.0,
+     "ndcg10_docid_ties": 0.6309297535714575,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 5
+    },
+    {
+     "qid": "14_turn_5",
+     "ndcg10_run_order": 0.9197207891481876,
+     "ndcg10_docid_ties": 0.6509209298071326,
+     "gold_among_tied": 2,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 5
+    },
+    {
+     "qid": "14_turn_6",
+     "ndcg10_run_order": 0.86034433104172,
+     "ndcg10_docid_ties": 0.6546154994739983,
+     "gold_among_tied": 2,
+     "tied_passages_with_same_text_as_another": 6,
+     "tied_passages": 6
+    }
+   ]
+  },
+  "drones": {
+   "turns": 38,
+   "ndcg10_run_order": 0.30743019104602626,
+   "ndcg10_docid_ties": 0.30743019104602626,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "earth_science": {
+   "turns": 133,
+   "ndcg10_run_order": 0.6278631525662807,
+   "ndcg10_docid_ties": 0.6304692969996116,
+   "turns_changed": 5,
+   "changed_turns": [
+    {
+     "qid": "7_turn_2",
+     "ndcg10_run_order": 0.43067655807339306,
+     "ndcg10_docid_ties": 0.5,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 4
+    },
+    {
+     "qid": "7_turn_3",
+     "ndcg10_run_order": 0.43067655807339306,
+     "ndcg10_docid_ties": 0.5,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 4
+    },
+    {
+     "qid": "7_turn_4",
+     "ndcg10_run_order": 0.43067655807339306,
+     "ndcg10_docid_ties": 0.5,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 4
+    },
+    {
+     "qid": "7_turn_5",
+     "ndcg10_run_order": 0.43067655807339306,
+     "ndcg10_docid_ties": 0.5,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 4
+    },
+    {
+     "qid": "7_turn_6",
+     "ndcg10_run_order": 0.43067655807339306,
+     "ndcg10_docid_ties": 0.5,
+     "gold_among_tied": 1,
+     "tied_passages_with_same_text_as_another": 4,
+     "tied_passages": 4
+    }
+   ]
+  },
+  "economics": {
+   "turns": 92,
+   "ndcg10_run_order": 0.5408517026974745,
+   "ndcg10_docid_ties": 0.5408517026974745,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "hardware": {
+   "turns": 58,
+   "ndcg10_run_order": 0.3603943533235132,
+   "ndcg10_docid_ties": 0.3603943533235132,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "law": {
+   "turns": 66,
+   "ndcg10_run_order": 0.34984530713692924,
+   "ndcg10_docid_ties": 0.34984530713692924,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "medicalsciences": {
+   "turns": 44,
+   "ndcg10_run_order": 0.16755449091535543,
+   "ndcg10_docid_ties": 0.16755449091535543,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "politics": {
+   "turns": 54,
+   "ndcg10_run_order": 0.3666757016693026,
+   "ndcg10_docid_ties": 0.3666757016693026,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "psychology": {
+   "turns": 99,
+   "ndcg10_run_order": 0.6007324396425223,
+   "ndcg10_docid_ties": 0.6007324396425223,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "robotics": {
+   "turns": 75,
+   "ndcg10_run_order": 0.5155758804699543,
+   "ndcg10_docid_ties": 0.5155758804699543,
+   "turns_changed": 0,
+   "changed_turns": []
+  },
+  "sustainable_living": {
+   "turns": 84,
+   "ndcg10_run_order": 0.5439598369042906,
+   "ndcg10_docid_ties": 0.5439598369042906,
+   "turns_changed": 0,
+   "changed_turns": []
+  }
+ },
+ "explains_difference": true
+}
