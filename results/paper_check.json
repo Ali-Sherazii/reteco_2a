@@ -1,0 +1,180 @@
+{
+ "ok": true,
+ "digits": {
+  "ok": true,
+  "review": {
+   "paper/main.tex": [
+    {
+     "line": 23,
+     "remaining": [
+      "\\newcommand{\\todo}[1]{",
+      "#1]}}"
+     ],
+     "text": "\\newcommand{\\todo}[1]{\\textcolor{red}{[TODO: #1]}}"
+    },
+    {
+     "line": 30,
+     "remaining": [
+      "\\texttt{456571,",
+      "459766,",
+      "463673,",
+      "475468}}"
+     ],
+     "text": "\\texttt{456571, 459766, 463673, 475468}}"
+    }
+   ],
+   "slides/slides.tex": [
+    {
+     "line": 12,
+     "remaining": [
+      "\\newcommand{\\todo}[1]{",
+      "#1]}}"
+     ],
+     "text": "\\newcommand{\\todo}[1]{\\textcolor{red}{[TODO: #1]}}"
+    }
+   ],
+   "slides/content.tex": [
+    {
+     "line": 5,
+     "remaining": [
+      "1"
+     ],
+     "text": "\\subtitle{Testing novelty-gated history priors for conversational passage ranking\\\\SemEval-2027 Task 1 (RETECO), sub-track 2a}"
+    },
+    {
+     "line": 8,
+     "remaining": [
+      "3}"
+     ],
+     "text": "\\date{Assignment 3}"
+    },
+    {
+     "line": 24,
+     "remaining": [
+      "1."
+     ],
+     "text": "\\note{Numbers here are dev macro nDCG@10 from our own runs. The history jump was already the main finding of Assignment 1. Drift was the mai"
+    },
+    {
+     "line": 33,
+     "remaining": [
+      "1:"
+     ],
+     "text": "\\item The development split was seen in Assignment 1: we treat it as a reused benchmark."
+    },
+    {
+     "line": 96,
+     "remaining": [
+      "1's"
+     ],
+     "text": "\\note{BM25 settings were chosen on training turns only; Assignment 1's BM25 and LR dev numbers reproduce exactly through this code.}"
+    }
+   ]
+  }
+ },
+ "macros": {
+  "ok": true,
+  "undefined": {
+   "paper/main.tex": [],
+   "slides/slides.tex": [],
+   "slides/content.tex": []
+  }
+ },
+ "log_paper": {
+  "ok": true,
+  "undefined": [],
+  "multiply_defined": [],
+  "rerun": [],
+  "overfull_over_1pt": []
+ },
+ "pages": {
+  "pages": 13,
+  "main_text_pages": 8,
+  "first_post_main_heading": {
+   "page": 9,
+   "starts_page": true,
+   "text": "Use of AI Assistance"
+  },
+  "abstract_words": 177,
+  "ok": true
+ },
+ "bib": {
+  "ok": true,
+  "entries": 24,
+  "duplicate_keys": [],
+  "problems": [],
+  "access_date_formats": [
+   "9 December 9999"
+  ]
+ },
+ "terms": {
+  "ok": true,
+  "Drift-PR": [],
+  "development split": [],
+  "BM25 + history": [],
+  "S-numbers not in Table 2": [],
+  "table2_rows": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S4b",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S8",
+   "S9",
+   "S10",
+   "S11",
+   "S11"
+  ]
+ },
+ "style": {
+  "ok": true,
+  "paper/main.tex": {
+   "banned": [],
+   "em_dashes": 0
+  },
+  "slides/slides.tex": {
+   "banned": [],
+   "em_dashes": 0
+  },
+  "slides/content.tex": {
+   "banned": [],
+   "em_dashes": 0
+  }
+ },
+ "table6": {
+  "ok": true,
+  "output": [
+   "6 of 6 rows pass"
+  ]
+ },
+ "percent": {
+  "ok": true,
+  "checked": [
+   "data.dupshare",
+   "err.E1share",
+   "err.E2share",
+   "err.E3share",
+   "err.E4share",
+   "err.E5share",
+   "err.rate",
+   "err.rate1",
+   "err.ratehinov"
+  ],
+  "mismatch": {}
+ },
+ "slides": {
+  "ok": true,
+  "note": "no slides/numbers.json yet"
+ },
+ "log_slides": {
+  "ok": true,
+  "undefined": [],
+  "multiply_defined": [],
+  "rerun": [],
+  "overfull_over_1pt": []
+ }
+}
