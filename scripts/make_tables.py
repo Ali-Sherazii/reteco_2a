@@ -62,6 +62,13 @@ def pct(x, d=1):
     return f"{100 * x:.{d}f}\\%"
 
 
+def bold_best(values, fmt):
+    """Format values with fmt and bold every one equal to the best at that displayed precision."""
+    shown = [fmt(v) for v in values]
+    best = max(float(s) for s in shown)
+    return [f"\\textbf{{{s}}}" if float(s) == best else s for s in shown]
+
+
 def pval(p):
     return "<0.001" if p < 0.001 else f"{p:.3f}"
 
@@ -100,6 +107,8 @@ DOM = {"biology": "Biology", "earth_science": "Earth science", "economics": "Eco
        "robotics": "Robotics", "sustainable_living": "Sustainable living", "drones": "Drones", "hardware": "Hardware",
        "law": "Law", "medicalsciences": "Medical sciences", "politics": "Politics"}
 DOM_ORDER = list(DOM)
+from src.experiment import BRIGHT as BRIGHT_DOMS  # noqa: E402
+SE_DOMS = set(DOM_ORDER) - BRIGHT_DOMS
 
 
 def config_macros():
@@ -149,6 +158,10 @@ def data_tables():
     put("data.passages", num(t["passages"]))
     put("data.dup", num(t["duplicate_texts"]))
     put("data.dupshare", pct(a["duplicate_share_total"]))
+    for src, key in (("BRIGHT", "bright"), ("StackExchange", "se")):
+        med = [v["passage_words_median"] for v in a["domains"].values() if v["source"] == src]
+        put(f"data.{key}medlo", f"{min(med):.0f}")
+        put(f"data.{key}medhi", f"{max(med):.0f}")
     put("data.convtr", num(t["train_conversations"]))
     put("data.convdev", num(t["dev_conversations"]))
     put("data.turnstr", num(t["train_scored_turns"]))
@@ -213,26 +226,28 @@ def main_tables():
     from src.drift import BASE_FEATURES, FEATURES
     put("feat.base", str(len(BASE_FEATURES)))
     put("feat.all", str(len(FEATURES)))
-    best = max(mt[n]["ndcg10"]["mean"] for n in SYS if n in mt)
     L = ["\\begin{table}[t]\\centering\\small\\setlength{\\tabcolsep}{3.2pt}",
          "\\begin{tabular}{lccccc}\\toprule", "System & nDCG@10 & SD & R@10 & R@100 & MRR@10\\\\\\midrule"]
     groups = [("Lexical", ["S1_bm25_current", "S2_bm25_history", "S3_bm25_prev_questions"]),
               ("Learned re-rankers", ["S4_classical_lr", "S4b_classical_lr_hist100", "S5_pairwise_base", "S6_pointwise_all", "S7_drift_pr"]),
               ("Pretrained", ["S8_e5_current", "S8_e5_history", "S9_rrf_bm25_e5", "S10_ce_minilm", "S11_e5ft_current", "S11_e5ft_history"])]
+    shown = [n for _, names in groups for n in names]
+    cell = {m: dict(zip(shown, bold_best([mt[n][m]["mean"] for n in shown], f3)))
+            for m in ("ndcg10", "recall10", "recall100", "mrr10")}
     for gi, (g, names) in enumerate(groups):
         if gi:
             L.append("\\midrule")
         L.append(f"\\multicolumn{{6}}{{l}}{{\\emph{{{g}}}}}\\\\")
         for n in names:
             e = mt[n]
-            nd = f3(e["ndcg10"]["mean"])
-            nd = f"\\textbf{{{nd}}}" if e["ndcg10"]["mean"] == best else nd
             sd = f4(e["ndcg10"]["sd"]) if e["ndcg10"]["sd"] is not None else "--"
-            L.append(f"{SYS[n]} & {nd} & {sd} & {f3(e['recall10']['mean'])} & {f3(e['recall100']['mean'])} & {f3(e['mrr10']['mean'])}\\\\")
+            L.append(f"{SYS[n]} & {cell['ndcg10'][n]} & {sd} & {cell['recall10'][n]} & {cell['recall100'][n]} & "
+                     f"{cell['mrr10'][n]}\\\\")
     L += ["\\bottomrule\\end{tabular}",
           "\\caption{Official dev split (a reused benchmark), domain-macro averages. Learned systems: mean over three seeds; "
           "SD is the sample SD of nDCG@10 over seeds, shown to four decimals (an SD of 0.0000 means identical rankings, not zero "
-          "uncertainty). Re-rankers S4--S7 order the union candidates $C_t$ except S4b.}\\label{tab:main}", "\\end{table}"]
+          "uncertainty). Bold: best in the column at the precision shown, ties included. Re-rankers S4--S7 order the union "
+          "candidates $C_t$ except S4b.}\\label{tab:main}", "\\end{table}"]
     write("tab_main", L, scale="\\columnwidth")
     # per-domain (appendix, four decimals)
     cols = ["S2_bm25_history", "S4_classical_lr", "S5_pairwise_base", "S7_drift_pr", "S8_e5_history", "S9_rrf_bm25_e5",
@@ -243,14 +258,20 @@ def main_tables():
         if i == 6:
             L.append("\\midrule")
         vals = [mt[c]["per_domain_ndcg10"][d] for c in cols]
-        b = max(vals)
-        L.append(DOM[d] + " & " + " & ".join(f"\\textbf{{{f4(v)}}}" if v == b else f4(v) for v in vals) + "\\\\")
+        L.append(DOM[d] + " & " + " & ".join(bold_best(vals, f4)) + "\\\\")
+    ft, bm = mt["S11_e5ft_history"], mt["S2_bm25_history"]
+    for s, key in (("BRIGHT", "bright"), ("StackExchange", "se")):
+        doms = [d for d in DOM_ORDER if d in (BRIGHT_DOMS if s == "BRIGHT" else SE_DOMS)]
+        put(f"S11h.{key}", f3(ft["by_source_ndcg10"][s]))
+        put(f"S2.{key}", f3(bm["by_source_ndcg10"][s]))
+        put(f"S11h.{key}wins", str(sum(ft["per_domain_ndcg10"][d] > bm["per_domain_ndcg10"][d] for d in doms)))
+        put(f"S11h.{key}n", str(len(doms)))
     src = {s: [mt[c]["by_source_ndcg10"][s] for c in cols] for s in ("BRIGHT", "StackExchange")}
-    L += ["\\midrule"] + [f"{s} (macro) & " + " & ".join(f4(v) for v in vals) + "\\\\" for s, vals in src.items()]
-    L += ["All (macro) & " + " & ".join(f4(mt[c]["ndcg10"]["mean"]) for c in cols) + "\\\\",
+    L += ["\\midrule"] + [f"{s} (macro) & " + " & ".join(bold_best(vals, f4)) + "\\\\" for s, vals in src.items()]
+    L += ["All (macro) & " + " & ".join(bold_best([mt[c]["ndcg10"]["mean"] for c in cols], f4)) + "\\\\",
           "\\bottomrule\\end{tabular}",
-          "\\caption{Dev nDCG@10 per domain (learned systems: mean over seeds); BRIGHT domains first. Best per row in bold. "
-          "S8h, S11h: E5 with history.}\\label{tab:domains}", "\\end{table*}"]
+          "\\caption{Dev nDCG@10 per domain (learned systems: mean over seeds); BRIGHT domains first. Bold: best in the row "
+          "at the precision shown, ties included. S8h, S11h: E5 with history.}\\label{tab:domains}", "\\end{table*}"]
     write("tab_domains", L)
     for s in ("BRIGHT", "StackExchange"):
         for c in ("S2_bm25_history", "S4_classical_lr", "S7_drift_pr", "S9_rrf_bm25_e5", "S11_e5ft_history"):
@@ -289,6 +310,7 @@ def stats_tables():
         put(f"{pid}.cells", str(rc["cells_total"]))
         put(f"{pid}.bright", sg(rc["source"]["BRIGHT"]["delta"]))
         put(f"{pid}.se", sg(rc["source"]["StackExchange"]["delta"]))
+        put(f"{pid}.r100", sg(rc["metric"]["recall100"]["delta"], 4))
         L.append(f"{pid}: {names[pid]} & {sg(c['delta'], 4)} & {ci(c['ci95'], 4)} & {f3(c['share_le_zero'])} & {fd['folds_positive']}/5\\\\")
     L += ["\\bottomrule\\end{tabular}",
           f"\\caption{{Primary comparisons, declared before the dev runs. $\\Delta$: dev domain-macro nDCG@10 difference on "
@@ -373,6 +395,8 @@ def error_tables():
         put(f"err.{k}prim", str(o["primary_counts"].get(k, 0)))
     put("err.E7prim", str(o["primary_counts"].get("E7", 0)))
     put("err.rate1", pct(s["by_depth"]["1"]["failure_rate"]))
+    put("err.fail1", str(s["by_depth"]["1"]["failures"]))
+    put("err.turns1", str(s["by_depth"]["1"]["turns"]))
     put("err.ratehinov", pct(s["by_novelty"]["[0.75,1]"]["failure_rate"]))
     wo = w["overall"]
     put("wl.better", str(wo["better"]))
@@ -643,6 +667,21 @@ def reproduction_macros():
     put("pilot.drift", f"{pil['table6']['proposed']['new_mean']:.4f}")
 
 
+def unsigned_macros():
+    """Prose states a direction in words ("falls by 0.142"), so signed differences get two companions:
+    KEY.abs, the magnitude, and KEY.plain, the value without a leading plus (intervals too).
+    Signed values stay in tables and figures, where the sign convention is defined."""
+    num_re = re.compile(r"[+-]\d+(\.\d+)?")
+    ci_re = re.compile(r"\[([+-]\d+(?:\.\d+)?), ([+-]\d+(?:\.\d+)?)\]")
+    for k, v in list(MAC.items()):
+        if num_re.fullmatch(v):
+            put(f"{k}.abs", v[1:])
+            put(f"{k}.plain", v.lstrip("+"))
+        elif ci_re.fullmatch(v):
+            a, b = ci_re.fullmatch(v).groups()
+            put(f"{k}.plain", f"[{a.lstrip('+')}, {b.lstrip('+')}]")
+
+
 def main():
     config_macros()
     data_tables()
@@ -656,6 +695,7 @@ def main():
     cost_table()
     gap_table()
     reproduction_macros()
+    unsigned_macros()
     lines = ["% Generated by scripts/make_tables.py from results/ -- do not edit by hand.",
              "\\makeatletter",
              "\\providecommand{\\R}[1]{\\@ifundefined{res@#1}{\\textbf{??#1}\\PackageWarning{results}{Undefined result #1}}"
