@@ -113,7 +113,9 @@ team has agreed to them; open questions are listed separately at the end.
   labellers if the drafts are good. The paper text is generated from the labelling state
   (`make_tables.human_label_macros`), so it reports kappa between members only when both sheets
   are imported and says which member saw the drafts. If no blind labels exist, no
-  inter-annotator kappa is reported.
+  inter-annotator kappa is reported. If no member has labelled the turns, the paper says the
+  labels are unchecked drafts and reports no agreement figure, so the rubric's kappa is then
+  missing (the A3 brief itself asks for quantified categories and examples, not for kappa).
 
 ## Decisions on details the A2 protocol left open
 

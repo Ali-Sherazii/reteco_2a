@@ -432,10 +432,11 @@ def human_label_macros(rows):
         return "none" if c == 0 else str(c)
 
     if st == "none":
-        text = (f"\\todo{{human labels pending: one member reviews the drafts of the {n} marked turns, a second "
-                "labels them blind, and scripts/manual\\_review.py reports kappa and tag precision}")
-        slide = f"\\todo{{human labels for {n} turns pending}}"
-        limit = "The manual error labels are drafts until the team's labels are in."
+        text = ("No team member has checked these labels, so we use them only to indicate which categories are "
+                "frequent and report no agreement figure.")
+        slide = "Draft labels not checked by a team member; no agreement figure"
+        limit = ("The manual error labels are drafts written by the coding assistant and have not been checked "
+                 "by a team member.")
     elif st == "member1":
         p, t = a["draft_vs_member1"], a["tag_precision"]["member1"]
         text = (f"One team member reviewed the drafts of {n} of these turns and changed {changed()} of them. "

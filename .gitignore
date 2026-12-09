@@ -15,3 +15,4 @@ slides/*.log
 *.fdb_latexmk
 # Excel lock files while a label sheet is open
 analysis/review/~$*
+dist/reteco_2a_a3_code.zip

@@ -257,7 +257,7 @@
    "text": "We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-track 2a. It improves on full-history BM25 by less than our practical threshold and"
   },
   {
-   "line": 256,
+   "line": 260,
    "remaining": [
     "BM25",
     "BM25",
@@ -267,7 +267,7 @@
    "text": "The base features reconstruct the feature families of our first assignment under one definition per feature: the raw and maximum-normalised full-history BM25 sc"
   },
   {
-   "line": 276,
+   "line": 280,
    "remaining": [
     "BM25"
    ],

@@ -11,14 +11,13 @@ do; `[ ]` not done.
 - [x] **Ablations A1-A10 completed, each with its hypothesis and outcome.** Hypotheses registered
   before fitting in `results/ablations.json` (committed in bd935b5, before any ablation ran);
   outcomes in `results/stats/ablations.json`; `tables/tab_ablation.tex`, `figures/fig_ablation.pdf`.
-- [~] **Quantitative error analysis, with category counts, kappa and examples.** Rubric fixed
-  first (`analysis/error_rubric.md`, commit 7d5c512); counts in `results/errors/summary.json` and
-  `tables/tab_errors.tex`; win/loss in `results/errors/win_loss.json`; examples in
-  `results/errors/examples.json` and `tables/tab_examples.tex`. Label sheets for the 30 marked
-  turns are in `analysis/review/` (DEVIATIONS.md D7). **Pending:** member 1 reviews
-  `member1_review.xlsx` (Claude Code's drafts pre-filled), member 2 labels `member2_blind.xlsx`
-  blind; `scripts/manual_review.py import` and `score` then replace the TODO in the paper with
-  kappa and tag precision.
+- [x] **Quantitative error analysis, with category counts and examples** (as the A3 brief asks).
+  Rubric fixed first (`analysis/error_rubric.md`, commit 7d5c512); counts in
+  `results/errors/summary.json` and `tables/tab_errors.tex`; win/loss in
+  `results/errors/win_loss.json`; examples in `results/errors/examples.json` and
+  `tables/tab_examples.tex`. **Kappa (our own plan, not the brief) is not yet available:** the
+  label sheets for the 30 marked turns are in `analysis/review/` (DEVIATIONS.md D7). Until they
+  are filled, the paper says the manual labels are unchecked drafts and reports no agreement.
 - [x] **Comparison with baselines and relevant work, with comparability labels.**
   `tables/tab_compare.tex`, sources in `results/external_reference.json` (organisers' data card;
   RECOR Table 3, checked on 2026-12-08).
@@ -40,14 +39,27 @@ do; `[ ]` not done.
   identical to the scored runs), `demo/fallback/case1-3.png`, `demo/README.md`.
 - [x] **References, tables, figures and cross-references consistent.** `paper/refs.bib`; the
   build log has no undefined references; `scripts/verify.py` checks every used macro is defined.
-- [x] **DEVIATIONS.md complete.** D1-D6 plus decisions on details the protocol left open.
+- [x] **DEVIATIONS.md complete.** D1-D7 plus decisions on details the protocol left open.
+- [x] **Paper sections as in the brief.** Sections 1-11 of `paper/main.tex` carry the brief's titles
+  (Introduction and Research Questions, ..., Conclusion and Future Work), then References.
+- [x] **Use of AI assistance disclosed.** Unnumbered section after the conclusion of
+  `paper/main.tex`, and a line on the last slide.
+
+## Files to hand in
+
+- Paper: `paper/main.pdf` (Overleaf source: `dist/paper_overleaf.zip`).
+- Slides: `slides/slides.pdf`; speaker notes: `slides/slides_notes.pdf`.
+- Demo: `demo/` (run with `python demo/app.py`), fallback screenshots `demo/fallback/case1-3.png`.
+- Code and results: the repository at the final commit of branch `a3` (a link, once pushed), or
+  `dist/reteco_2a_a3_code.zip`, made with `git archive` from that commit (not tracked in git).
 
 ## Open items for the team
 
-1. Label the 30 marked turns: one member corrects `analysis/review/member1_review.xlsx`, a second
-   member fills `analysis/review/member2_blind.xlsx` without looking at the drafts. Then run
-   `scripts/manual_review.py import --member 1 ...`, `import --member 2 ...`, `score`,
-   `make_tables.py` and the LaTeX build.
-2. Decide whether the public repository should carry the course PDFs (`docs/*.pdf`, git-ignored)
-   and whether to push branch `a3`.
-3. Optionally record the two-minute demo video described in `demo/README.md`.
+1. Optional, for kappa: one member corrects `analysis/review/member1_review.xlsx` (drafts
+   pre-filled), a second fills `analysis/review/member2_blind.xlsx` without looking at the drafts.
+   Then run `scripts/manual_review.py import --member 1 ...`, `import --member 2 ...`, `score`,
+   `make_tables.py`, the LaTeX build and `make_overleaf.py`; the paper text updates itself.
+2. Decide whether to push branch `a3` to the public repository. The course PDFs (`docs/*.pdf`)
+   stay out of git.
+3. Optionally record the two-minute demo video described in `demo/README.md`; the screenshots
+   already serve as the brief's fallback.
