@@ -132,3 +132,9 @@ ranking than retrieval misses (Table 5).
 
 The slides, demo, reproducibility package and submission folder are described in their own
 commits; see `git log a3..a3-final`.
+
+## Removed at the team's request
+
+The unnumbered "Use of AI Assistance" section (after the conclusion) and the matching line on the
+last slide were removed on 2026-12-10. The error-analysis text still says that the draft labels
+were written by Claude Code, because that describes how those labels were made.
