@@ -125,7 +125,10 @@ def check_pages():
     half = p.rect.width / 2
     blocks = sorted((b for b in p.get_text("blocks") if b[4].strip()), key=lambda b: (b[0] >= half, b[1]))
     first = blocks.index(block) == 0
-    res["main_text_pages"] = page - 1 if first else page
+    tex = (PAPER / "main.tex").read_text(encoding="utf-8")
+    cover = 1 if re.search(r"\\coverpage\b", tex.split("\\begin{document}")[1]) else 0   # unnumbered cover
+    res["cover_pages"] = cover
+    res["main_text_pages"] = (page - 1 if first else page) - cover
     res["first_post_main_heading"] = {"page": page, "starts_page": first, "text": block[4].strip()}
     tex = (PAPER / "main.tex").read_text(encoding="utf-8")
     ab = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S).group(1)

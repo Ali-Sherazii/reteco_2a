@@ -23,7 +23,7 @@ def main():
             z.write(ROOT / "paper" / f, f)
         for p in sorted((ROOT / "tables").glob("*.tex")):
             z.write(p, f"tables/{p.name}")
-        for p in sorted((ROOT / "figures").glob("*.pdf")):
+        for p in sorted((ROOT / "figures").glob("*.pdf")) + [ROOT / "figures" / "nust_logo.png"]:
             z.write(p, f"figures/{p.name}")
     print(out.relative_to(ROOT), out.stat().st_size, "bytes;", len(zipfile.ZipFile(out).namelist()), "files")
 

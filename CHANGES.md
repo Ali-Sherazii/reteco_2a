@@ -234,3 +234,11 @@ now A Features, B Reproducibility, C Deviations, D Settings, E Error Categories,
 Results. The paper went from 16 to 13 pages. Appendix tables are renumbered: 8 deviations,
 9 settings, 10 error rules, 11 per domain, 12 folds, 13 coefficients, 14 train-dev gap, 15 cost,
 16 agreement. The checklist, README, and Q&A notes follow the new numbers.
+
+## Cover page (2026-12-10)
+
+An unnumbered cover page now comes before the paper, following the team's design: the NUST logo
+(`figures/nust_logo.png`), the university and school, "SemEval-2027 Task 1: RETECO, Sub-track 2a
+(Conversational Retrieval)", the four authors with registration numbers, and the instructor. The
+paper starts on page 1 after it; `check_paper.py` counts the main text without the cover (still
+8 pages), and the checklist cites printed page numbers. The Overleaf zip includes the logo.
