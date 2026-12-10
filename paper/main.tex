@@ -244,52 +244,26 @@ We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-tra
 \clearpage
 \appendix
 \raggedbottom
-
-\section{Features}
-\label{app:features}
-
-The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those of Tables~\ref{tab:ablation} and~\ref{tab:coef}. They are the raw and maximum-normalised BM25 + history score (\texttt{bm25}, \texttt{bm25\_norm}), the reciprocal BM25 + history rank (\texttt{recip\_rank}), the share of query and history IDF mass present in the passage (\texttt{idf\_cov}), the normalised current-question BM25 score (\texttt{bm25\_cur\_norm}), the share of current-question terms present (\texttt{term\_cov}), the normalised BM25 score for the two most recent earlier questions (\texttt{bm25\_prevq\_norm}), the logarithm of one plus the number of history-only terms matched (\texttt{hist\_match\_log}), the logarithm of one plus the passage length in words (\texttt{doc\_len\_log}), a pronoun cue multiplied by the current-question score and by the history-only match (\texttt{ana\_x\_cur}, \texttt{ana\_x\_hist}), and the logarithm of one plus the turn index multiplied by the current-question score (\texttt{depth\_x\_cur}). The three history features (\texttt{prior}, \texttt{gated\_prior}, \texttt{drift\_match}) are defined in the method section. No identifier pattern is ever a feature.
-
-\section{Additional Results}
-\label{app:results}
-
-Table~\ref{tab:domains} gives nDCG@10 per domain for the main systems, with the BRIGHT domains first. Table~\ref{tab:coef} gives the standardised weights of \sys{} and their spread across seeds. Table~\ref{tab:folds} gives the $\lambda$ chosen for each learned head on the training folds, with its out-of-fold score. Table~\ref{tab:gap} compares training and development scores for systems that were never fitted on either split, and Table~\ref{tab:cost} gives the measured run times and GPU hours. Figure~\ref{fig:novelty} breaks nDCG@10 down by the lexical novelty of the question; like Figure~\ref{fig:depth}, it averages over turns, not domains, so its values differ from the domain-macro tables. By lexical novelty bin, \sys{} has \R{wl.bins} against the classical LR. The smallest $\lambda$ in the grid, \R{lam.min}, was chosen for \R{lam.nmin} of the \R{lam.n} heads in Table~\ref{tab:folds}, so a wider grid might move these fits slightly. Finally, the history carries the gold vocabulary: on training turns after the first, the best gold passage shares \R{data.ovq} distinct analysed terms with the question alone and \R{data.ovqh} with the question plus the history.
-
-Figure~\ref{fig:robust} gives the robustness grid that Section~\ref{sec:errors} summarises. Table~\ref{tab:agreement} gives the agreement between the two team members who labelled the error sample, and how often each automatic tag matches their agreed label.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_robustness}
-\caption{Robustness of the primary comparisons: \sys{} minus each comparator, multiplied by \R{rob.scale}, per seed, source, turn position, novelty bin and metric. Blue: \sys{} better; red: worse. Cells marked with an asterisk have fewer than \R{rob.minn} turns and are descriptive only.}
-\label{fig:robust}
-\end{figure}
-
-\input{../tables/tab_domains}
-\input{../tables/tab_coef}
-\input{../tables/tab_folds}
-\input{../tables/tab_gap}
-\input{../tables/tab_cost}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_novelty}
-\caption{Dev nDCG@10 by lexical novelty of the question, for turns after the first (seed-averaged). The three systems overlap in every bin.}
-\label{fig:novelty}
-\end{figure}
-
-\input{../tables/tab_agreement}
-
-\FloatBarrier
-
-\section{Reproducibility}
-\label{app:repro}
-
-Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 development scores reproduce on every turn (\R{repro.cur}, \R{repro.hist} and \R{repro.prevq} for the three query views) when exact score ties are ordered by document identifier, the trec\_eval convention that assignment used. Our runs keep corpus order for exact ties, as the Assignment~2 protocol specifies. This changes \R{repro.tieturns} turns in \R{repro.tieconvs} conversations of \R{repro.tiedoms}, whose tied passages repeat each other's text, and is why S2 scores \R{repro.histrun} rather than \R{repro.hist}. Re-running the first assignment's logistic-regression re-ranker with its own settings (scikit-learn, $C=\R{repro.ltrC}$, history top~\R{cfg.candk}) reproduces its development score of \R{repro.ltr} and its coefficients to three decimals. S4b is our version of that model within this study's protocol: the same features and candidates, with $\lambda=\R{S4b.lambda}$ chosen on our training folds and our own solver; it scores \R{S4b.ndcg10}. The Drones pilot of the second assignment, re-run through the merged code, reproduces with \R{pilot.bytes} of \R{pilot.compared} run files byte-identical and no metric difference in any system. The repository holds the configurations, the fold definitions, the input hashes, every TREC run, the per-turn metrics, the linear-head checkpoints and the scripts that regenerate each table and figure; the fine-tuned encoder stays on the Modal volume and is regenerated by one documented step. The code is at \url{https://github.com/Ali-Sherazii/reteco_2a} (branch \texttt{a3-final}, tag \texttt{a3-submission}), and Table~\ref{tab:settings} lists the settings of every system.
-
-\section{Deviations from the Protocol}
-\label{app:dev}
-
-Table~\ref{tab:dev} lists the departures from the Assignment~2 protocol, \R{dev.n} in all, with the reason for each and its likely effect. The repository's deviation file gives the details and the evidence.
+% The appendix is mostly floats: define them all here, in reading order, so each can
+% go to the first column or page top with room. Float-only columns stack from the top.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{14pt plus 2pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.2}
+\renewcommand{\floatpagefraction}{0.5}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.5}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{3}
 
 \begin{table*}[t]
 \centering\small
@@ -308,24 +282,60 @@ D7 & Error labels from two members labelling blind; a draft-review plan withdraw
 \label{tab:dev}
 \end{table*}
 
-\FloatBarrier
+\input{../tables/tab_settings}
+\input{../tables/tab_rules}
+\input{../tables/tab_domains}
+\input{../tables/tab_folds}
+\input{../tables/tab_coef}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_robustness}
+\caption{Robustness of the primary comparisons: \sys{} minus each comparator, multiplied by \R{rob.scale}, per seed, source, turn position, novelty bin and metric. Blue: \sys{} better; red: worse. Cells marked with an asterisk have fewer than \R{rob.minn} turns and are descriptive only.}
+\label{fig:robust}
+\end{figure}
+
+\input{../tables/tab_gap}
+\input{../tables/tab_cost}
+\input{../tables/tab_agreement}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_novelty}
+\caption{Dev nDCG@10 by lexical novelty of the question, for turns after the first (seed-averaged). The three systems overlap in every bin.}
+\label{fig:novelty}
+\end{figure}
+
+\section{Features}
+\label{app:features}
+
+The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those of Tables~\ref{tab:ablation} and~\ref{tab:coef}. They are the raw and maximum-normalised BM25 + history score (\texttt{bm25}, \texttt{bm25\_norm}), the reciprocal BM25 + history rank (\texttt{recip\_rank}), the share of query and history IDF mass present in the passage (\texttt{idf\_cov}), the normalised current-question BM25 score (\texttt{bm25\_cur\_norm}), the share of current-question terms present (\texttt{term\_cov}), the normalised BM25 score for the two most recent earlier questions (\texttt{bm25\_prevq\_norm}), the logarithm of one plus the number of history-only terms matched (\texttt{hist\_match\_log}), the logarithm of one plus the passage length in words (\texttt{doc\_len\_log}), a pronoun cue multiplied by the current-question score and by the history-only match (\texttt{ana\_x\_cur}, \texttt{ana\_x\_hist}), and the logarithm of one plus the turn index multiplied by the current-question score (\texttt{depth\_x\_cur}). The three history features (\texttt{prior}, \texttt{gated\_prior}, \texttt{drift\_match}) are defined in the method section. No identifier pattern is ever a feature.
+
+\section{Reproducibility}
+\label{app:repro}
+
+Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 development scores reproduce on every turn (\R{repro.cur}, \R{repro.hist} and \R{repro.prevq} for the three query views) when exact score ties are ordered by document identifier, the trec\_eval convention that assignment used. Our runs keep corpus order for exact ties, as the Assignment~2 protocol specifies. This changes \R{repro.tieturns} turns in \R{repro.tieconvs} conversations of \R{repro.tiedoms}, whose tied passages repeat each other's text, and is why S2 scores \R{repro.histrun} rather than \R{repro.hist}. Re-running the first assignment's logistic-regression re-ranker with its own settings (scikit-learn, $C=\R{repro.ltrC}$, history top~\R{cfg.candk}) reproduces its development score of \R{repro.ltr} and its coefficients to three decimals. S4b is our version of that model within this study's protocol: the same features and candidates, with $\lambda=\R{S4b.lambda}$ chosen on our training folds and our own solver; it scores \R{S4b.ndcg10}. The Drones pilot of the second assignment, re-run through the merged code, reproduces with \R{pilot.bytes} of \R{pilot.compared} run files byte-identical and no metric difference in any system. The repository holds the configurations, the fold definitions, the input hashes, every TREC run, the per-turn metrics, the linear-head checkpoints and the scripts that regenerate each table and figure; the fine-tuned encoder stays on the Modal volume and is regenerated by one documented step. The code is at \url{https://github.com/Ali-Sherazii/reteco_2a} (branch \texttt{a3-final}, tag \texttt{a3-submission}), and Table~\ref{tab:settings} lists the settings of every system.
+
+\section{Deviations from the Protocol}
+\label{app:dev}
+
+Table~\ref{tab:dev} lists the departures from the Assignment~2 protocol, \R{dev.n} in all, with the reason for each and its likely effect. The repository's deviation file gives the details and the evidence.
 
 \section{Settings}
 \label{app:settings}
 
 Table~\ref{tab:settings} gives the settings needed to rerun every system.
 
-\input{../tables/tab_settings}
-
-\FloatBarrier
-
 \section{Error Categories}
 \label{app:rules}
 
 Table~\ref{tab:rules} gives the exact rule for each error category of Table~\ref{tab:errors}.
 
-\input{../tables/tab_rules}
+\section{Additional Results}
+\label{app:results}
 
-\FloatBarrier
+Table~\ref{tab:domains} gives nDCG@10 per domain for the main systems, with the BRIGHT domains first. Table~\ref{tab:folds} gives the $\lambda$ chosen for each learned head on the training folds, with its out-of-fold score. Table~\ref{tab:coef} gives the standardised weights of \sys{} and their spread across seeds. Table~\ref{tab:gap} compares training and development scores for systems that were never fitted on either split, and Table~\ref{tab:cost} gives the measured run times and GPU hours. Figure~\ref{fig:novelty} breaks nDCG@10 down by the lexical novelty of the question; like Figure~\ref{fig:depth}, it averages over turns, not domains, so its values differ from the domain-macro tables. By lexical novelty bin, \sys{} has \R{wl.bins} against the classical LR. The smallest $\lambda$ in the grid, \R{lam.min}, was chosen for \R{lam.nmin} of the \R{lam.n} heads in Table~\ref{tab:folds}, so a wider grid might move these fits slightly. Finally, the history carries the gold vocabulary: on training turns after the first, the best gold passage shares \R{data.ovq} distinct analysed terms with the question alone and \R{data.ovqh} with the question plus the history.
+
+Figure~\ref{fig:robust} gives the robustness grid that Section~\ref{sec:errors} summarises. Table~\ref{tab:agreement} gives the agreement between the two team members who labelled the error sample, and how often each automatic tag matches their agreed label.
 
 \end{document}

@@ -224,3 +224,13 @@ length feature (A6, hypothesis not supported), the frozen-E5 gap between trainin
 and the fine-tuned encoder's split by source; the pairwise-vs-pointwise result is A5 in Table 4.
 The one sentence not stated elsewhere, the untested passage-form hypothesis for the source split
 (short BRIGHT chunks vs longer StackExchange answers), went with it.
+
+## Appendix layout from the team (2026-12-10)
+
+The team supplied a reformatted appendix for `paper/main.tex`; the main text is unchanged. All
+appendix floats are now placed first, in reading order, with float-placement settings that let
+them stack at the tops of columns and pages, and the `\FloatBarrier`s are gone. The sections are
+now A Features, B Reproducibility, C Deviations, D Settings, E Error Categories, F Additional
+Results. The paper went from 16 to 13 pages. Appendix tables are renumbered: 8 deviations,
+9 settings, 10 error rules, 11 per domain, 12 folds, 13 coefficients, 14 train-dev gap, 15 cost,
+16 agreement. The checklist, README, and Q&A notes follow the new numbers.

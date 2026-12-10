@@ -50,14 +50,14 @@ def checklist():
                       "so the paper reports no agreement figure and treats the drafts as unverified.",
               "one": "**Open:** only one labeller's labels are in; the second is missing.",
               "both": "Human labels from two members, labelled independently and adjudicated by the team, with "
-                      "Cohen's kappa (agreement table in Appendix B)."}[state]
+                      "Cohen's kappa (agreement in Table 16, p. " + str(cap('Table', 16)) + ")."}[state]
     rows = [
         ("Completed primary experiments",
          f"Paper Section 5 (p. {sec(r'5 Experimental Setup')}) and Table 2 (p. {cap('Table', 2)}): systems S1-S11, "
          "each scored on the development split once (`results/dev/scoring_log.json`); "
          f"slide {sl('Learned re-rankers land just above')}."),
         ("All comparison systems reported",
-         f"Table 2 (p. {cap('Table', 2)}), per domain in Table 8 (p. {cap('Table', 8)}); "
+         f"Table 2 (p. {cap('Table', 2)}), per domain in Table 11 (p. {cap('Table', 11)}); "
          f"slide {sl('Experimental design')} lists them."),
         ("Ablations completed and interpreted",
          f"Table 4 (hypothesis vs outcome, p. {cap('Table', 4)}), Figure 3 (p. {cap('Figure', 3)}), Section 7 "
@@ -75,7 +75,7 @@ def checklist():
          f"pytrec_eval on every turn (Table 2, p. {cap('Table', 2)}; `results/verification.json`)."),
         ("Repeated-run or statistical reliability analysis where feasible",
          f"Three seeds with SD (Table 2), conversation bootstrap CIs (Table 3, p. {cap('Table', 3)}), Holm-corrected "
-         f"ablation tests (Table 4), fold variation (Table 10, p. {cap('Table', 10)}), robustness by seed, source, turn, "
+         f"ablation tests (Table 4), fold variation (Table 12, p. {cap('Table', 12)}), robustness by seed, source, turn, "
          f"novelty and metric (Figure 4, p. {cap('Figure', 4)}); slides {sl('A consistent but negligible gain')} and "
          f"{sl('P1 holds in every slice')}."),
         ("Clear findings, limitations, and threats to validity",
@@ -85,7 +85,7 @@ def checklist():
          "compiles as uploaded (tested by unzipping into an empty folder and building)."),
         ("Reproducibility package with code, configurations, and results",
          f"`{P}Code.zip` (README with execution order and runtimes, configs, splits, runs, linear checkpoints, "
-         f"logs, scripts); Appendix C (p. {app('C', 'Reproducibility')}). Tested from a fresh clone: "
+         f"logs, scripts); Appendix B (p. {app('B', 'Reproducibility')}). Tested from a fresh clone: "
          "`scripts/verify.py` 8 of 8, generated macros and tables byte-identical."),
         ("Presentation slides",
          f"`{P}Slides.pdf` (handout, {len(sp)} slides), `{P}Slides_Presenting.pdf` (with builds), "

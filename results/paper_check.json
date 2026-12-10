@@ -23,7 +23,91 @@
      "text": "\\texttt{456571, 459766, 463673, 475468}}"
     },
     {
-     "line": 251,
+     "line": 252,
+     "remaining": [
+      "1fil}"
+     ],
+     "text": "\\setlength{\\@fpbot}{0pt plus 1fil}"
+    },
+    {
+     "line": 255,
+     "remaining": [
+      "1fil}"
+     ],
+     "text": "\\setlength{\\@dblfpbot}{0pt plus 1fil}"
+    },
+    {
+     "line": 257,
+     "remaining": [
+      "\\renewcommand{\\topfraction}{0.95}"
+     ],
+     "text": "\\renewcommand{\\topfraction}{0.95}"
+    },
+    {
+     "line": 258,
+     "remaining": [
+      "\\renewcommand{\\bottomfraction}{0.9}"
+     ],
+     "text": "\\renewcommand{\\bottomfraction}{0.9}"
+    },
+    {
+     "line": 259,
+     "remaining": [
+      "\\renewcommand{\\textfraction}{0.2}"
+     ],
+     "text": "\\renewcommand{\\textfraction}{0.2}"
+    },
+    {
+     "line": 260,
+     "remaining": [
+      "\\renewcommand{\\floatpagefraction}{0.5}"
+     ],
+     "text": "\\renewcommand{\\floatpagefraction}{0.5}"
+    },
+    {
+     "line": 261,
+     "remaining": [
+      "\\renewcommand{\\dbltopfraction}{0.95}"
+     ],
+     "text": "\\renewcommand{\\dbltopfraction}{0.95}"
+    },
+    {
+     "line": 262,
+     "remaining": [
+      "\\renewcommand{\\dblfloatpagefraction}{0.5}"
+     ],
+     "text": "\\renewcommand{\\dblfloatpagefraction}{0.5}"
+    },
+    {
+     "line": 263,
+     "remaining": [
+      "\\setcounter{topnumber}{4}"
+     ],
+     "text": "\\setcounter{topnumber}{4}"
+    },
+    {
+     "line": 264,
+     "remaining": [
+      "\\setcounter{bottomnumber}{2}"
+     ],
+     "text": "\\setcounter{bottomnumber}{2}"
+    },
+    {
+     "line": 265,
+     "remaining": [
+      "\\setcounter{totalnumber}{6}"
+     ],
+     "text": "\\setcounter{totalnumber}{6}"
+    },
+    {
+     "line": 266,
+     "remaining": [
+      "\\setcounter{dbltopnumber}{3}"
+     ],
+     "text": "\\setcounter{dbltopnumber}{3}"
+    },
+    {
+     "line": 312,
      "remaining": [
       "(\\texttt{bm25},",
       "\\texttt{bm25\\_norm}),",
@@ -33,7 +117,7 @@
      "text": "The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those"
     },
     {
-     "line": 287,
+     "line": 317,
      "remaining": [
       "\\url{https://github.com/Ali-Sherazii/reteco_2a}",
       "\\texttt{a3-final},",
@@ -340,7 +424,7 @@
   "overfull_over_1pt": []
  },
  "pages": {
-  "pages": 16,
+  "pages": 13,
   "main_text_pages": 8,
   "first_post_main_heading": {
    "page": 8,

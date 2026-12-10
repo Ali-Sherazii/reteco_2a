@@ -64,7 +64,7 @@ step.
 Tie-breaking only. Our runs keep corpus order for exactly tied scores, as the Assignment 2
 protocol says; Assignment 1 ordered ties by document id. Scored the same way, the same BM25 scores
 give A1's number exactly. The difference sits in 10 turns of 2 conversations whose tied passages
-are duplicates (Appendix C).
+are duplicates (Appendix B).
 
 **11. Do the seeds matter?**
 Hardly. Any learned system's score moves by at most 0.0001 across the three seeds, and each
@@ -84,7 +84,7 @@ E1 to E5 are automatic rules fixed before we read any failure (`analysis/error_r
 counts are reproducible. Against the team's agreed labels, the retrieval-miss rule (E1) is right on
 5 of 5 tagged turns and the vocabulary-gap rule (E5) on 6 of 7, but the drift (E3) and prior (E4)
 rules are never confirmed (0 of 4 and 0 of 10). So trust E1 and E5, and read E3 and E4 as loose
-proxies (Appendix Table 13).
+proxies (Appendix Table 16).
 
 **15. Can someone reproduce this?**
 Yes. The repository has the configurations, fold definitions, input hashes, every run, the
