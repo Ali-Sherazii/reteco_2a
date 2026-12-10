@@ -1,0 +1,6 @@
+# The demo only (CPU, no torch): python -m pip install -r demo/requirements.txt
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+nltk==3.10.4
+gradio==6.33.0

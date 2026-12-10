@@ -74,7 +74,7 @@ twice (`results/dev/scoring_log.json`), so delete `results/dev/` before a full r
 | 5 Errors | `scripts/error_analysis3.py`; `scripts/select_examples.py` | `results/errors/`, `analysis/manual_sample.csv` |
 | 5 Human labels | `scripts/human_labels.py sheets`, then `import --labeller 1/2 <sheet>`, then `score` (DEVIATIONS.md D7) | `analysis/human_labels_30.*`, `analysis/adjudication.*`, `results/errors/human_agreement.json` |
 | 7-8 Paper, slides | `scripts/make_tables.py`; `scripts/make_figures.py`; `modal run modal_latex.py`; `scripts/make_overleaf.py` | `tables/`, `figures/`, `paper/main.pdf`, `slides/*.pdf`, `dist/` |
-| 8 Demo fallback | `demo/render_fallback.py` | `demo/fallback/` |
+| 8 Demo fallback | `demo/run_offline.py`, then `demo/screenshot_fallback.py` (Playwright, Edge or Chrome) | `demo/fallback/` |
 | 9 Checks | `scripts/write_env.py`; `scripts/verify.py`; `scripts/check_numbers.py` | `results/env.json`, `results/verification.json`, `results/number_audit.json` |
 
 Approximate runtimes are measured in `results/cost.json` (CPU) and `results/gpu/modal_steps.json`

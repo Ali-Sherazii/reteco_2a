@@ -53,7 +53,8 @@ echo "== Phase 7-9: tables, figures, paper, slides, demo fallback, verification"
 $PY scripts/make_tables.py
 $PY scripts/make_figures.py
 modal run modal_latex.py
-$PY demo/render_fallback.py
+# demo fallback screenshots need the running app and a browser:
+#   python demo/run_offline.py &  python demo/screenshot_fallback.py
 $PY scripts/make_overleaf.py
 $PY scripts/write_env.py
 $PY scripts/verify.py

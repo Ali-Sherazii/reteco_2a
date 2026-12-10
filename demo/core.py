@@ -1,6 +1,6 @@
 """Demo core: explain one development turn with the SAVED Drift-PR checkpoint (no training).
 
-Shared by demo/app.py (Gradio) and demo/render_fallback.py (PNG screenshots).
+Used by demo/app.py (Gradio); the preloaded cases come from results/errors/examples.json.
 """
 from __future__ import annotations
 

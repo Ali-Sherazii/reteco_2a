@@ -1,29 +1,32 @@
 {
-  "Success (Politics)": {
-    "qid": "politics|ex_90388_turn_4",
-    "png": "case1.png",
-    "ndcg10": {
-      "drift_pr": 0.8385465274895063,
-      "bm25_history": 0.8278123145308894
-    },
-    "novelty": 0.5
+ "cases": [
+  {
+   "file": "demo/fallback/case1.png",
+   "case": "Success: Politics, turn 4",
+   "qid": "politics|ex_90388_turn_4",
+   "drift_pr_ndcg10_shown": 0.839,
+   "drift_pr_ndcg10_examples_json": 0.839,
+   "bm25_history_ndcg10_shown": 0.828,
+   "matches_table6_and_slides": true
   },
-  "History-drift failure (Drones)": {
-    "qid": "drones|ex_2662_turn_4",
-    "png": "case2.png",
-    "ndcg10": {
-      "drift_pr": 0.38685280723454163,
-      "bm25_history": 0.38685280723454163
-    },
-    "novelty": 0.375
+  {
+   "file": "demo/fallback/case2.png",
+   "case": "History-drift failure (E3): Politics, turn 3",
+   "qid": "politics|ex_89563_turn_3",
+   "drift_pr_ndcg10_shown": 0.0,
+   "drift_pr_ndcg10_examples_json": 0.0,
+   "bm25_history_ndcg10_shown": 0.0,
+   "matches_table6_and_slides": true
   },
-  "Plausible unjudged (Drones)": {
-    "qid": "drones|ex_2324_turn_5",
-    "png": "case3.png",
-    "ndcg10": {
-      "drift_pr": 0.43067655807339306,
-      "bm25_history": 0.38685280723454163
-    },
-    "novelty": 0.45454545454545453
+  {
+   "file": "demo/fallback/case3.png",
+   "case": "Plausible unjudged (E6, draft reading): Drones, turn 5",
+   "qid": "drones|ex_2324_turn_5",
+   "drift_pr_ndcg10_shown": 0.431,
+   "drift_pr_ndcg10_examples_json": 0.431,
+   "bm25_history_ndcg10_shown": 0.387,
+   "matches_table6_and_slides": true
   }
+ ],
+ "blocked_external_requests": []
 }
