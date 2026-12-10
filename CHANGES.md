@@ -216,3 +216,11 @@ gaps (E5) in 23 of 30; drift tag never confirmed"; "Two members labelled 30 turn
 or reasoning gap (E5, team label)", instead of "Plausible unjudged (E6, draft reading)". The
 screenshots, `demo/RECORDING.md`, `slides/PRESENTER_SCRIPT.md`, `slides/QA_PREP.md` (questions 6
 and 14) and `DEVIATIONS.md` (D6, D7) follow.
+
+## Removed at the team's request: "Unexpected results" (2026-12-10)
+
+The "Unexpected results" paragraph of Section 9 was removed. Its points remain in Section 6: the
+length feature (A6, hypothesis not supported), the frozen-E5 gap between training and development,
+and the fine-tuned encoder's split by source; the pairwise-vs-pointwise result is A5 in Table 4.
+The one sentence not stated elsewhere, the untested passage-form hypothesis for the source split
+(short BRIGHT chunks vs longer StackExchange answers), went with it.
