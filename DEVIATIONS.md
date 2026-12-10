@@ -84,8 +84,7 @@ team has agreed to them; open questions are listed separately at the end.
   extensions.
 - **Done:** not run. The A3 plan keeps them off unless the team asks and provides an API budget.
 - **Effect:** they remain future work. No retrieval result in the paper uses a language model.
-  The only language-model output in the paper is the draft error labels written by Claude Code
-  (D7).
+  The draft error labels written by Claude Code were replaced by the team's labels (D7).
 
 ### D7. Human error labels: two team members label 30 turns blind (Phase 5)
 
@@ -106,9 +105,15 @@ team has agreed to them; open questions are listed separately at the end.
   `analysis/adjudication.csv`. No script or assistant chooses an agreed label.
 - **Withdrawn before use:** a plan of 2026-12-08 had one member correct pre-filled drafts. It was
   dropped before anyone labelled, because a reviewer who sees the drafts is anchored by them.
-- **Effect:** until both labellers have finished, the paper treats the drafts as an unverified
-  reading: it reports only that E6 is their most frequent label and draws no conclusion from
-  them. The sentences on the human labels in Sections 5, 7 and 9 and on the slides are generated
+- **Labelled:** two team members labelled the 30 turns by hand, independently and without AI
+  help, and returned `human_labels_30_completed.csv` (kept in `analysis/labels_received/`). They
+  agreed on 21 of 30 (kappa 0.41, 95% interval 0.13 to 0.66). The team settled the 9
+  disagreements together on 2026-12-10 and wrote the agreed labels into
+  `analysis/adjudication.csv`.
+- **Effect:** the paper's error analysis now rests on the agreed labels: E5 is the main cause (23
+  of 30), E6 occurs once, and the automatic drift and prior tags are never confirmed. The drafts
+  match the agreed label on 9 of 30 turns, so the paper does not use them. Table 6's E6 row is the
+  team's E6 turn, and the demo's third case carries the team's label (E5). The sentences on the human labels in Sections 5, 7 and 9 and on the slides are generated
   from the labelling state (`make_tables.human_label_macros`), so they cannot claim labels that do
   not exist.
 
@@ -154,9 +159,10 @@ team has agreed to them; open questions are listed separately at the end.
   Windows hit its memory commit limit. That run saved nothing. The same step was re-run in a
   spawned call (`dense_ft_finish`) with the same seed and the same epoch count read from
   `select.json`. The GPU time includes the cancelled run (`results/gpu/modal_steps.json`).
-- **Manual error labels are drafts.** Claude Code filled `draft_label` and `draft_reason` in
-  `analysis/manual_sample.csv`. Agreement (Cohen's kappa) and the precision of the automatic tags
-  come only from the team's labels in `analysis/human_labels_30.csv` (D7).
+- **Manual error labels.** Claude Code filled `draft_label` and `draft_reason` in
+  `analysis/manual_sample.csv`; the paper does not use them. Agreement (Cohen's kappa), the
+  category shares and the precision of the automatic tags come only from the team's labels in
+  `analysis/human_labels_30.csv` and `analysis/adjudication.csv` (D7).
 
 - **Cross-platform reproduction.** The A2 pilot ran on macOS ARM64; Phase 0 ran on Windows
   x86-64 with the same package versions. Every ranking, per-turn metric, seed summary and

@@ -40,8 +40,8 @@ Before the talk: `python demo/app.py` and open http://127.0.0.1:7860 (it needs n
    Show the Drift-PR top 10 with the gold marks next to BM25 + history, and the two nDCG@10 values.
 2. Pick the **history-drift failure**. Show that the top passages answer the earlier turn, and that
    the gold passage sits lower.
-3. Pick the **plausible-unjudged** case. Say clearly that this label is a draft reading, not a
-   checked one. Open the feature contributions for the top passage and show which features push
+3. Pick the **vocabulary-gap** case (team label E5). Point at the top three, which review specific
+   drones, and at the first gold mark lower down. Open the feature contributions for the top passage and show which features push
    it up.
 4. Say that the app uses the saved checkpoint and does no training.
 

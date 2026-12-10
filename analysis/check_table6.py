@@ -36,7 +36,27 @@ from src.text_utils import analyze  # noqa: E402
 DATA = ROOT / "work" / "reteco_data"
 FAIL = 0.5
 CODE = {"success": None, "history_drift": "E3", "history_drift_demo": "E3", "duplicate_text_miss": "E2",
-        "vocabulary_gap": "E5", "plausible_unjudged": "E6"}
+        "vocabulary_gap": "E5", "plausible_unjudged": "E6", "demo_vocab_gap": "E5h"}   # E5h: E5 by human label
+
+
+def human_labels():
+    """The team's final label per labelled turn (agreed, or adjudicated where the labellers differed)."""
+    import csv
+    p = ROOT / "analysis" / "human_labels_30.csv"
+    if not p.exists():
+        return {}
+    sample = {r["sample_id"]: r for r in csv.DictReader(open(ROOT / "analysis" / "manual_sample.csv", encoding="utf-8"))}
+    adj_p = ROOT / "analysis" / "adjudication.csv"
+    adj = {r["id"]: r["agreed_label"] for r in csv.DictReader(open(adj_p, encoding="utf-8"))} if adj_p.exists() else {}
+    out = {}
+    for r in csv.DictReader(open(p, encoding="utf-8")):
+        if not (r["labeller_1"] and r["labeller_2"]):
+            continue
+        final = r["labeller_1"] if r["labeller_1"] == r["labeller_2"] else adj.get(r["id"], "")
+        s = sample[r["id"]]
+        out[f"{s['domain']}|{s['qid']}"] = {"label": final, "sample_id": r["id"],
+                                            "reasons": {1: (r["labeller_1"], r["reason_1"]), 2: (r["labeller_2"], r["reason_2"])}}
+    return out
 DEMO_DOMAINS = ("drones", "politics")
 
 
@@ -64,6 +84,7 @@ class Turns:
                          for f in json.loads((ROOT / "results" / "errors" / "failures.json").read_text(encoding="utf-8"))}
         self.e5_threshold = json.loads((ROOT / "results" / "errors" / "summary.json").read_text(
             encoding="utf-8"))["e5_threshold_terms_train_p25"]
+        self.human = human_labels()
 
     def domain(self, dom):
         if dom not in self.cache:
@@ -129,10 +150,15 @@ def check(T, key, e):
         return bad
     if nd >= FAIL:
         bad.append(f"nDCG@10 {nd:.3f} is not a failure")
-    if code != "E6":
+    if code not in ("E6", "E5h"):
         f = T.failures.get(qid)
         if f is None or f["primary"] != code:
             bad.append(f"primary automatic category is {f and f['primary']}, not {code}")
+    if code in ("E6", "E5h"):
+        want = code[:2]
+        h = T.human.get(qid)
+        if T.human and (h is None or h["label"] != want):
+            bad.append(f"the team's label is {h and h['label']}, not {want}")
     if sys_id in x["gold"]:
         bad.append("shown system passage is gold")
     if code == "E2":
@@ -159,7 +185,8 @@ def main():
     for key, e in ex.items():
         bad = check(T, key, e)
         failed += bool(bad)
-        note = " (manual category: only the necessary conditions are checked)" if CODE[key] == "E6" else ""
+        note = (" (manual category: checked against the team's label and the necessary conditions)"
+                if CODE[key] in ("E6", "E5h") else "")
         print(f"{'FAIL' if bad else 'pass'}  {key:20s} {e['domain']}|{e['raw_qid']}{note}")
         for b in bad:
             print(f"      - {b}")

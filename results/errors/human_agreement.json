@@ -1,8 +1,8 @@
 {
- "state": "none",
+ "state": "both",
  "n": 30,
  "ci_level": 0.95,
- "fingerprint": "04f3f7153a45d82c7d9a02068a731f6196ce5733bfad134a6d6848bff863cfb7",
+ "fingerprint": "10e166a57ecc034354805b668c71395fb61695838a0d9b40453d3bb5af15f0c9",
  "protocol": "two team members label the same 30 turns independently, without the assistant's drafts or the automatic tags; disagreements are adjudicated by the team (DEVIATIONS.md D7)",
  "counts": {
   "draft": {
@@ -13,6 +13,258 @@
    "E5": 6,
    "E6": 11,
    "E7": 5
+  },
+  "labeller_1": {
+   "E1": 4,
+   "E3": 2,
+   "E5": 17,
+   "E6": 7
+  },
+  "labeller_2": {
+   "E1": 5,
+   "E5": 25
+  },
+  "agreed": {
+   "E1": 5,
+   "E3": 1,
+   "E5": 23,
+   "E6": 1
+  }
+ },
+ "draft_vs_labeller_1": {
+  "n": 30,
+  "agree": 10,
+  "kappa": 0.1513,
+  "bootstrap": {
+   "ci": [
+    -0.0268,
+    0.3334
+   ],
+   "draws": 10000,
+   "seed": 13,
+   "undefined_draws": 0
+  },
+  "confusion": {
+   "E1": {
+    "E1": 2
+   },
+   "E2": {
+    "E3": 1
+   },
+   "E3": {
+    "E5": 1,
+    "E6": 2
+   },
+   "E4": {
+    "E5": 2
+   },
+   "E5": {
+    "E5": 5,
+    "E6": 1
+   },
+   "E6": {
+    "E1": 2,
+    "E5": 6,
+    "E6": 3
+   },
+   "E7": {
+    "E3": 1,
+    "E5": 3,
+    "E6": 1
+   }
+  }
+ },
+ "tag_precision": {
+  "labeller_1": {
+   "per_tag": {
+    "E1": {
+     "tagged": 5,
+     "correct": 4
+    },
+    "E2": {
+     "tagged": 1,
+     "correct": 0
+    },
+    "E3": {
+     "tagged": 4,
+     "correct": 0
+    },
+    "E4": {
+     "tagged": 10,
+     "correct": 0
+    },
+    "E5": {
+     "tagged": 7,
+     "correct": 6
+    }
+   },
+   "tagged": 27,
+   "correct": 10
+  },
+  "labeller_2": {
+   "per_tag": {
+    "E1": {
+     "tagged": 5,
+     "correct": 5
+    },
+    "E2": {
+     "tagged": 1,
+     "correct": 0
+    },
+    "E3": {
+     "tagged": 4,
+     "correct": 0
+    },
+    "E4": {
+     "tagged": 10,
+     "correct": 0
+    },
+    "E5": {
+     "tagged": 7,
+     "correct": 7
+    }
+   },
+   "tagged": 27,
+   "correct": 12
+  },
+  "agreed": {
+   "per_tag": {
+    "E1": {
+     "tagged": 5,
+     "correct": 5
+    },
+    "E2": {
+     "tagged": 1,
+     "correct": 0
+    },
+    "E3": {
+     "tagged": 4,
+     "correct": 0
+    },
+    "E4": {
+     "tagged": 10,
+     "correct": 0
+    },
+    "E5": {
+     "tagged": 7,
+     "correct": 6
+    }
+   },
+   "tagged": 27,
+   "correct": 11
+  }
+ },
+ "draft_vs_labeller_2": {
+  "n": 30,
+  "agree": 8,
+  "kappa": 0.1081,
+  "bootstrap": {
+   "ci": [
+    0.012,
+    0.2242
+   ],
+   "draws": 10000,
+   "seed": 13,
+   "undefined_draws": 0
+  },
+  "confusion": {
+   "E1": {
+    "E1": 2
+   },
+   "E2": {
+    "E5": 1
+   },
+   "E3": {
+    "E1": 1,
+    "E5": 2
+   },
+   "E4": {
+    "E5": 2
+   },
+   "E5": {
+    "E5": 6
+   },
+   "E6": {
+    "E1": 2,
+    "E5": 9
+   },
+   "E7": {
+    "E5": 5
+   }
+  }
+ },
+ "labeller_1_vs_labeller_2": {
+  "n": 30,
+  "agree": 21,
+  "kappa": 0.4066,
+  "bootstrap": {
+   "ci": [
+    0.1346,
+    0.6571
+   ],
+   "draws": 10000,
+   "seed": 13,
+   "undefined_draws": 0
+  },
+  "confusion": {
+   "E1": {
+    "E1": 4
+   },
+   "E3": {
+    "E5": 2
+   },
+   "E5": {
+    "E5": 17
+   },
+   "E6": {
+    "E1": 1,
+    "E5": 6
+   }
+  }
+ },
+ "adjudication": {
+  "disagreements": 9,
+  "decided": 9,
+  "complete": true
+ },
+ "draft_vs_agreed": {
+  "n": 30,
+  "agree": 9,
+  "kappa": 0.1463,
+  "bootstrap": {
+   "ci": [
+    0.0349,
+    0.2837
+   ],
+   "draws": 10000,
+   "seed": 13,
+   "undefined_draws": 0
+  },
+  "confusion": {
+   "E1": {
+    "E1": 2
+   },
+   "E2": {
+    "E3": 1
+   },
+   "E3": {
+    "E1": 1,
+    "E5": 2
+   },
+   "E4": {
+    "E5": 2
+   },
+   "E5": {
+    "E5": 6
+   },
+   "E6": {
+    "E1": 2,
+    "E5": 8,
+    "E6": 1
+   },
+   "E7": {
+    "E5": 5
+   }
   }
  }
 }

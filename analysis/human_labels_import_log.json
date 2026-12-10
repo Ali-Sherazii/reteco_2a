@@ -1,0 +1,16 @@
+{
+ "labeller_1": {
+  "file": "human_labels_30_completed.csv",
+  "sha256": "c00f59cabdcc0c41ee1136a954ca0baeb69fc38f520c04231be91870609faa07",
+  "imported_utc": "2026-12-10T10:20:04Z",
+  "rows": 30,
+  "empty_reasons": 0
+ },
+ "labeller_2": {
+  "file": "human_labels_30_completed.csv",
+  "sha256": "c00f59cabdcc0c41ee1136a954ca0baeb69fc38f520c04231be91870609faa07",
+  "imported_utc": "2026-12-10T10:20:06Z",
+  "rows": 30,
+  "empty_reasons": 0
+ }
+}

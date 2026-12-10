@@ -267,11 +267,13 @@ def cmd_sheets(args):
 # ----------------------------------------------------------------------------- import
 
 def cmd_import(args):
-    from openpyxl import load_workbook
-
     k, path = args.labeller, Path(args.path).resolve()
-    ws = load_workbook(path, read_only=True, data_only=True)["Labels"]
-    it = ws.iter_rows(values_only=True)
+    if path.suffix.lower() == ".csv":   # a filled copy of analysis/human_labels_30.csv
+        with open(path, encoding="utf-8-sig", newline="") as fh:
+            it = iter(list(csv.reader(fh)))
+    else:
+        from openpyxl import load_workbook
+        it = load_workbook(path, read_only=True, data_only=True)["Labels"].iter_rows(values_only=True)
     header = [str(h).strip() if h is not None else "" for h in next(it)]
     lab_col, why_col = f"labeller_{k}", f"reason_{k}"
     for c in ("id", lab_col, why_col):

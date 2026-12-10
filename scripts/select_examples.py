@@ -9,14 +9,17 @@ Failures: the first picks came from the drafted manual sample (analysis/manual_s
 pick is checked against its category's rule with analysis/check_table6.py. A pick that fails is
 replaced by the first failing turn, in sorted turn-id order, whose primary automatic category is
 that code and that meets the rule. The demo's history-drift case is drawn the same way from the
-Drones and Politics turns. The plausible-unjudged case (E6) has no automatic rule: it stays a
-draft reading by the coding assistant, checked only for the necessary conditions.
+Drones and Politics turns. The plausible-unjudged case (E6) has no automatic rule: it is the turn
+two team members' adjudicated label calls E6 (first in sorted id order), and the passage shown is
+the top-3 non-gold rank the E6 labeller names. The demo's third case is a fixed Drones turn,
+labelled with the team's label (E5).
 
 The passages shown are fixed by rule: for E2 the highest-ranked duplicate and its gold twin, for
 E3 the highest-ranked top-3 passage that is gold for an earlier turn, otherwise the highest-ranked
 non-gold passage; the gold passage shown is the twin (E2) or the first gold passage by id.
 """
 import csv
+import re
 import importlib.util
 import sys
 from pathlib import Path
@@ -30,8 +33,9 @@ _spec = importlib.util.spec_from_file_location("check_table6", ROOT / "analysis"
 ct = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ct)
 
-FIRST_PICKS = {"duplicate_text_miss": 7, "vocabulary_gap": 54, "plausible_unjudged": 42}
+FIRST_PICKS = {"duplicate_text_miss": 7, "vocabulary_gap": 54}
 FIRST_DEMO_DRIFT = "drones|ex_2662_turn_4"
+DEMO_THIRD = "drones|ex_2324_turn_5"   # the demo's third case; its label is the team's (E5)
 
 
 def snip(t, n=320):
@@ -48,12 +52,20 @@ def shown(x, code):
         return r, d, sorted(x["gold"])[0]
     if code is None:
         return 1, x["top10"][0], x["top10"][0]
+    if code == "E6" and x.get("human"):
+        # the passage the E6 labeller points to: the first non-gold top-3 rank named in their reason
+        for k, (lab, why) in x["human"]["reasons"].items():
+            for m in re.findall(r"[Rr]ank (\d+)", why) if lab == "E6" else []:
+                r = int(m)
+                if r <= 3 and x["top10"][r - 1] not in x["gold"]:
+                    return r, x["top10"][r - 1], sorted(x["gold"])[0]
     r = next(i for i, d in enumerate(x["top10"], 1) if d not in x["gold"])
     return r, x["top10"][r - 1], sorted(x["gold"])[0]
 
 
 def build(T, key, qid, how):
     x = T.turn(qid)
+    x["human"] = T.human.get(qid)
     code = ct.CODE[key]
     try:
         r, d, g = shown(x, code)
@@ -101,19 +113,28 @@ def main():
     for key, sid in FIRST_PICKS.items():
         r = sample[sid]
         code = ct.CODE[key]
-        what = (f"manual sample #{sid}; draft reading by the coding assistant, not checked by the team"
-                if code == "E6" else f"manual sample #{sid}; meets the {code} rule")
         pool = [q for q, f in T.failures.items() if f["primary"] == code]
-        ex[key] = pick(T, key, f"{r['domain']}|{r['qid']}", pool, what)
-        if code == "E6":
-            ex[key]["draft_label"], ex[key]["draft_reason"] = r["draft_label"], r["draft_reason"]
+        ex[key] = pick(T, key, f"{r['domain']}|{r['qid']}", pool, f"manual sample #{sid}; meets the {code} rule")
+    # E6 has no automatic rule: the turn the team labelled E6 (first in sorted id order if several)
+    e6 = sorted(q for q, h in T.human.items() if h["label"] == "E6")
+    if not e6:
+        raise SystemExit("no turn carries the team's E6 label")
+    ex["plausible_unjudged"] = build(T, "plausible_unjudged", e6[0],
+                                     f"the team's E6 label (manual sample #{T.human[e6[0]]['sample_id']})")
     pool = [q for q, f in T.failures.items() if f["primary"] == "E3" and f["domain"] in ct.DEMO_DOMAINS]
     ex["history_drift_demo"] = pick(T, "history_drift_demo", FIRST_DEMO_DRIFT, pool, "meets the E3 rule")
     # one history-drift case everywhere: the paper's row is the demo's case
     ex["history_drift"] = {**ex["history_drift_demo"],
                            "how": "same turn as the demo's history-drift case: " + ex["history_drift_demo"]["how"]}
-    out = {"note": "E2, E3 and E5 rows meet their automatic rules (analysis/check_table6.py). The plausible-"
-                   "unjudged row is a draft reading by the coding assistant, not checked by a team member.",
+    ex["demo_vocab_gap"] = build(T, "demo_vocab_gap", DEMO_THIRD,
+                                 f"the demo's third case; the team labelled it E5 "
+                                 f"(manual sample #{T.human.get(DEMO_THIRD, {}).get('sample_id')})")
+    for k, e in ex.items():   # record the team's label wherever a shown turn was labelled
+        h = T.human.get(e["qid"])
+        if h:
+            e["team_label"] = h["label"]
+    out = {"note": "E2, E3 and E5 rows meet their automatic rules, and the E6 row and the demo's third case carry "
+                   "the team's labels (analysis/check_table6.py).",
            "examples": ex}
     dump(ROOT / "results" / "errors" / "examples.json", out)
     for k, e in ex.items():

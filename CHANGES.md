@@ -184,3 +184,35 @@ candidate and ordering effects (B4, a new ablation variant chosen after seeing d
 the rules exclude); Holm-adjusted p-values for P1-P3 (registered with intervals and a practical
 threshold, so not added after the fact); renaming E1-E7 to avoid the clash with the E5 encoder
 (B10; captions now disambiguate instead, since the labelling sheet already uses E1-E7).
+
+## 8. Human labels imported (2026-12-10)
+
+Two team members labelled the 30 turns by hand, independently and without AI help, and the team
+settled the 9 disagreements (`analysis/adjudication.csv`). The file they returned is kept as
+`analysis/labels_received/human_labels_30_completed.csv`. `scripts/human_labels.py score` gives
+kappa 0.41 (95% bootstrap interval 0.13 to 0.66; 21 of 30 the same); after adjudication E5 23,
+E1 5, E3 1, E6 1. The drafts match the agreed label on 9 of 30.
+
+| Where | Before | After |
+|---|---|---|
+| Abstract | "Error analysis shows that ranking errors outnumber missing evidence." | "Ranking errors outnumber missing evidence, and two team members' labels of 30 failures (κ = 0.41) make vocabulary gaps, not drift, the main cause." |
+| Section 5, deviations | "No team member has checked the coding assistant's draft error labels." | "The error labels come from two team members labelling 30 turns independently." |
+| Section 7, manual reading | "No team member has checked these drafts, so we report only that plausible but unjudged passages (E6) are their most frequent label (20 of 60) and draw no conclusion from it." | "Two team members labelled 30 of them independently ... Cohen's κ is 0.41 (95% bootstrap interval 0.13 to 0.66) (Table 13). In this stratified sample, vocabulary or reasoning gaps (E5) are the main cause, 23 of 30 turns (E1 5, E3 1, E6 1). Against the agreed labels, the E1 and E5 tags are right on 5 of 5 and 6 of 7 turns, while the drift and prior tags (E3, E4) are never confirmed. Our coding assistant's draft labels match on only 9 of 30, so we do not use them." |
+| Section 7, artifacts | "...counts as non-relevant." | "...counts as non-relevant. The team labelled 1 of the 30 sampled failures this way (E6)." |
+| Section 9, why gating fails | "...while the vocabulary-gap proxy flags 175." | "...while the vocabulary-gap proxy flags 175. The team's labels agree (Section 7)." |
+| Section 9, threats | "The manual error labels are drafts written by the coding assistant that no team member has checked." | "The human error labels cover 30 turns, so the category shares are coarse." |
+| Conclusion | "Turns with a genuine change of focus need a semantic signal, such as a question rewritten by a language model, and the strict drift proxy shows where to test it." | "Most labelled failures are vocabulary or reasoning gaps, which a semantic signal, such as a question rewritten by a language model, could close." |
+| Table 6, E6 row | Drones, turn 5, "Draft reading: the top passage seems to answer the turn but is not judged." | Medical sciences, turn 1 (the team's only E6 turn), rank 3 as named in the labeller's reason: "Team label: rank 3 answers part of the question but is not judged." |
+| Table 6, E2 row | "Rank 3 has the gold text under another identifier." | "...; the team labelled the turn E3." |
+| Appendix B | no agreement table | Table 13: kappa for labeller pairs and drafts, and the precision of each automatic tag |
+
+To stay within 8 pages, two conclusion sentences were shortened ("selected on training folds, not
+development data"; "Pooled judgements over several systems would measure annotation sparsity
+directly").
+
+**Slides.** Slide 13's last bullet and note now give the team's result ("Team labels: vocabulary
+gaps (E5) in 23 of 30; drift tag never confirmed"; "Two members labelled 30 turns independently:
+κ = 0.41"); slide 16 and the demo's third case are the Drones turn under its team label, "Vocabulary
+or reasoning gap (E5, team label)", instead of "Plausible unjudged (E6, draft reading)". The
+screenshots, `demo/RECORDING.md`, `slides/PRESENTER_SCRIPT.md`, `slides/QA_PREP.md` (questions 6
+and 14) and `DEVIATIONS.md` (D6, D7) follow.

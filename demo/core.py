@@ -27,7 +27,7 @@ def _cases():
     so the demo always shows the same turns as the paper's Table 6."""
     ex = json.loads((ROOT / "results" / "errors" / "examples.json").read_text(encoding="utf-8"))["examples"]
     names = {"success": "Success", "history_drift_demo": "History-drift failure (E3)",
-             "plausible_unjudged": "Plausible unjudged (E6, draft reading)"}
+             "demo_vocab_gap": "Vocabulary or reasoning gap (E5, team label)"}
     return {f"{label}: {ex[k]['domain'].capitalize()}, turn {ex[k]['turn']}": (ex[k]["domain"], ex[k]["qid"])
             for k, label in names.items()}
 

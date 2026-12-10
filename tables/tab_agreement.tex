@@ -1,1 +1,18 @@
-% no human labels yet: the agreement table appears once scripts/human_labels.py score has both labellers
+\begin{table}[t]\centering\small
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccc}\toprule
+Pair & Same label & $\kappa$ & 95\% interval\\\midrule
+Labeller 1 vs labeller 2 & 21 of 30 & $0.41$ & $0.13$ to $0.66$\\
+Drafts vs labeller 1 & 10 of 30 & $0.15$ & $-0.03$ to $0.33$\\
+Drafts vs labeller 2 & 8 of 30 & $0.11$ & $0.01$ to $0.22$\\
+Drafts vs agreed & 9 of 30 & $0.15$ & $0.03$ to $0.28$\\
+\midrule Automatic tag & Tagged & Correct & \\\midrule
+E1 & 5 & 5 & \\
+E2 & 1 & 0 & \\
+E3 & 4 & 0 & \\
+E4 & 10 & 0 & \\
+E5 & 7 & 6 & \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Agreement on the 30 human-labelled failures (bootstrap over turns, 10{,}000 draws) and precision of the primary automatic tag against the agreed labels.}\label{tab:agreement}
+\end{table}

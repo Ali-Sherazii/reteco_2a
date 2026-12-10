@@ -340,14 +340,14 @@
   "overfull_over_1pt": []
  },
  "pages": {
-  "pages": 16,
+  "pages": 17,
   "main_text_pages": 8,
   "first_post_main_heading": {
-   "page": 8,
-   "starts_page": false,
+   "page": 9,
+   "starts_page": true,
    "text": "References"
   },
-  "abstract_words": 181,
+  "abstract_words": 198,
   "main_floats_after_main_text": [],
   "ok": true
  },
@@ -397,7 +397,7 @@
  "table6": {
   "ok": true,
   "output": [
-   "6 of 6 rows pass"
+   "7 of 7 rows pass"
   ]
  },
  "percent": {

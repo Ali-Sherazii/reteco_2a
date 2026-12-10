@@ -38,7 +38,7 @@ paper's examples table and slide 14, so they cannot drift apart:
 |---|---|---|
 | Success | Politics, `ex_90388_turn_4` | largest gain over BM25 + history among Drones/Politics turns with nDCG@10 >= 0.8 |
 | History-drift failure (E3) | Politics, `ex_89563_turn_3` | first E3 turn in sorted id order among the two demo domains |
-| Plausible unjudged (E6) | Drones, `ex_2324_turn_5` | a draft reading by the coding assistant, not checked by the team |
+| Vocabulary or reasoning gap (E5) | Drones, `ex_2324_turn_5` | in the 30-turn human sample; both team labellers chose E5 |
 
 Their scores match the evaluated runs exactly, because the app uses the same code path and
 checkpoint (`demo/fallback/cases.json`).

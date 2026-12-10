@@ -36,10 +36,13 @@ fine-tuned encoder's candidates for Drift-PR, because it had seen the training t
 passages (D5).
 
 **6. What does κ tell us about your error analysis?**
-Cohen's κ measures agreement between two labellers beyond chance. Two team members label 30
-failures blind, without the assistant's drafts or the automatic tags, and disagreements are
-settled together (D7). Until that is done, the paper treats the draft labels as unverified and
-draws no conclusion from them; the counts in Table 5 come from automatic rules fixed in advance.
+Cohen's κ measures agreement between two labellers beyond chance. Two team members labelled 30
+failures independently, without the assistant's drafts or the automatic tags: they agreed on 21
+of 30, κ = 0.41 with a wide 95% interval (0.13 to 0.66), and settled the other 9 together (D7).
+After adjudication, 23 of the 30 are vocabulary or reasoning gaps (E5), 5 are retrieval misses,
+one is history drift and one is a plausible unjudged passage. So the main failure cause is
+vocabulary, not drift. The assistant's drafts matched the agreed label on only 9 of 30, so the
+paper does not use them. The counts in Table 5 still come from the automatic rules.
 
 **7. What would you do with two more weeks?**
 Cross-fitted fine-tuned encoders (one per fold), so dense candidates can feed Drift-PR without
@@ -78,8 +81,10 @@ reported the same drop on its questions; S10 confirms it here (0.359 against 0.4
 
 **14. Are the error categories reliable?**
 E1 to E5 are automatic rules fixed before we read any failure (`analysis/error_rubric.md`), so the
-counts are reproducible. The prior over-persistence rule (E4) is permissive, so its count is an
-upper bound. E6 needs a human reader, and that is what the 30-turn labelling checks.
+counts are reproducible. Against the team's agreed labels, the retrieval-miss rule (E1) is right on
+5 of 5 tagged turns and the vocabulary-gap rule (E5) on 6 of 7, but the drift (E3) and prior (E4)
+rules are never confirmed (0 of 4 and 0 of 10). So trust E1 and E5, and read E3 and E4 as loose
+proxies (Appendix Table 13).
 
 **15. Can someone reproduce this?**
 Yes. The repository has the configurations, fold definitions, input hashes, every run, the

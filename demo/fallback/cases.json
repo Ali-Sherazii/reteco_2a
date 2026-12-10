@@ -20,7 +20,7 @@
   },
   {
    "file": "demo/fallback/case3.png",
-   "case": "Plausible unjudged (E6, draft reading): Drones, turn 5",
+   "case": "Vocabulary or reasoning gap (E5, team label): Drones, turn 5",
    "qid": "drones|ex_2324_turn_5",
    "drift_pr_ndcg10_shown": 0.431,
    "drift_pr_ndcg10_examples_json": 0.431,

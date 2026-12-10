@@ -1,5 +1,5 @@
 {
-  "note": "E2, E3 and E5 rows meet their automatic rules (analysis/check_table6.py). The plausible-unjudged row is a draft reading by the coding assistant, not checked by a team member.",
+  "note": "E2, E3 and E5 rows meet their automatic rules, and the E6 row and the demo's third case carry the team's labels (analysis/check_table6.py).",
   "examples": {
     "success": {
       "qid": "politics|ex_90388_turn_4",
@@ -107,7 +107,8 @@
           "text": "part2 ------------------- On Earth[edit] The amount of Sun energy reaching a location on Earth (\"insolation\", shown in blue) varies through the seasons. As it takes time for the seas and lands to heat or cool, the surface temperatures will lag the primary cycle by roughly a month, although this will vary from location  ..."
         }
       ],
-      "drift_pr_first_gold_rank": 4
+      "drift_pr_first_gold_rank": 4,
+      "team_label": "E3"
     },
     "vocabulary_gap": {
       "qid": "medicalsciences|ex_34029_turn_1",
@@ -166,56 +167,63 @@
       "e5_threshold": 8.0
     },
     "plausible_unjudged": {
-      "qid": "drones|ex_2324_turn_5",
-      "how": "manual sample #42; draft reading by the coding assistant, not checked by the team",
-      "domain": "drones",
-      "raw_qid": "ex_2324_turn_5",
-      "turn": 5,
-      "question": "Is there a big difference in how smooth and sharp the videos look between these Minis and other brands at this price?",
-      "history_tail": "nis actually hold up better than the cheaper drones? A: Yeah, the Mini drones like the DJI Mini 2 SE and Mini 3 actually do a great job in wind compared to a lot of cheaper options. They have a three-axis gimbal that keeps video smooth even in heavy gusts, so your footage looks steady and professional. Plus, they tend to have longer flight times, which is handy if you're out in challenging conditions. So if you’re worried about wind, these Minis definitely hold up better than most budget drones.",
-      "novelty": 0.45454545454545453,
+      "qid": "medicalsciences|ex_34329_turn_1",
+      "how": "the team's E6 label (manual sample #55)",
+      "domain": "medicalsciences",
+      "raw_qid": "ex_34329_turn_1",
+      "turn": 1,
+      "question": "In condom sizing, what exactly does 'nominal width' mean and how do manufacturers figure it out?",
+      "history_tail": "",
+      "novelty": 1.0,
       "ndcg10": {
-        "S7_drift_pr_seed42": 0.43067655807339306,
-        "S2_bm25_history": 0.38685280723454163
+        "S7_drift_pr_seed42": 0.20210734650054757,
+        "S2_bm25_history": 0.20210734650054757
       },
       "category": "E6",
-      "automatic_primary": "E4",
+      "automatic_primary": "E5",
       "shown_system": {
-        "id": "drones_ex_2188_google_neg_146",
-        "rank": 1,
+        "id": "medicalsciences_ex_34329_neg_0",
+        "rank": 3,
         "gold": false,
-        "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
+        "text": "Which nominal width is right for me? - Nominal width - Condoms The store will not work correctly in the case when cookies are disabled. Home Condoms Nominal width Which nominal width is right for me? Which nominal width is right for me? Which nominal width is right for me? Nominal width is a condom industry term. It me ..."
       },
       "shown_gold": {
-        "id": "drones_ex_2324_doc_0",
-        "text": "DJI Mini 4 Pro is an ideal follow-me drone for beginner photographers and videographers looking to capture footage from unique perspectives. It offers advanced features that make it easy to track moving subjects, such as obstacle detection and avoidance sensors and ActiveTrack technology. - Compact and lightweight desi ..."
+        "id": "medicalsciences_ex_34329_doc_0",
+        "text": "To measure a condom width accurately, you must lay the condom flat and measure it from side to side, as you can see on the picture below. Measuring Condom Width As the width is measured when the condom is unrolled and lying flat this means that the width is equal to half of the circumference. If you want to compare the ..."
       },
       "gold": [
         {
-          "id": "drones_ex_2324_doc_0",
-          "text": "DJI Mini 4 Pro is an ideal follow-me drone for beginner photographers and videographers looking to capture footage from unique perspectives. It offers advanced features that make it easy to track moving subjects, such as obstacle detection and avoidance sensors and ActiveTrack technology. - Compact and lightweight desi ..."
+          "id": "medicalsciences_ex_34329_doc_0",
+          "text": "To measure a condom width accurately, you must lay the condom flat and measure it from side to side, as you can see on the picture below. Measuring Condom Width As the width is measured when the condom is unrolled and lying flat this means that the width is equal to half of the circumference. If you want to compare the ..."
+        },
+        {
+          "id": "medicalsciences_ex_34329_doc_2",
+          "text": "The condoms \"Flat Width\" (not the same as width) x 2 equals the condoms \"Circumference\" or measurement around the shaft. (this is approximate with minimal stretch factored in) To determine condom width, we lay each unrolled condom flat across a flat ruler and measure it from side edge to side edge. The image below demo ..."
+        },
+        {
+          "id": "medicalsciences_ex_34329_doc_3",
+          "text": "Nominal width is a condom industry term. It measures the diameter (width) at or near the open end of a particular condom size, when it is laid (squished) flat. Snug condoms have a width of under 52 mm meaning they'll fit those with a girth of around 100 – 110mm. Regular sized condoms usually range from around 52 – 54mm ..."
         }
       ],
       "drift_pr_top3": [
         {
-          "id": "drones_ex_2188_google_neg_146",
+          "id": "medicalsciences_ex_34329_neg_1",
           "gold": false,
-          "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
+          "text": "How Condom Width is Measured (Nominal Condom Width) When choosing the right condoms for you and your partner, you might come across a lot of information about condoms. There are many different aspects you would want to take into consideration. Like what material you would prefer or what type of thickness you should cho ..."
         },
         {
-          "id": "drones_ex_2188_google_neg_160",
+          "id": "medicalsciences_ex_34329_neg_3",
           "gold": false,
-          "text": "✅ You're a beginner on a budget: The Atom 2 is priced like the DJI Mini 4K but it comes with more flight features, making it one of the best sub-250g drones available. ✅ You want stablized 4K video: The Atom 2 shoots 4K video up to 30fps and its camera stabilized with a 3-axis mechanical gimbal – that's not something y ..."
+          "text": "In 2012 he published an e-book called 'How to Find Your Perfect Condom' which is still available on Amazon Read More 7 Comments Stacey Reply Thank you so much for this site, it’s been a real education for me! My boyfriend doesn’t like wearing a condom as he says they’re tight and uncomfortabIe and he can’t feel much du ..."
         },
         {
-          "id": "Drones_ex_2324_neg_9",
+          "id": "medicalsciences_ex_34329_neg_0",
           "gold": false,
-          "text": "Potensic Atom 2 The best DJI Mini 4K alternative for beginners Our expert review: Specifications Best for: Beginners on a budget Camera resolution: 12MP / 48MP Range: 10km / 6.2 miles Weight: 90z / 249g Battery size: 2,230mAh / 32 mins flight Controller: Yes Reasons to buy + Fast, powerful, excellent build + Good subje ..."
+          "text": "Which nominal width is right for me? - Nominal width - Condoms The store will not work correctly in the case when cookies are disabled. Home Condoms Nominal width Which nominal width is right for me? Which nominal width is right for me? Which nominal width is right for me? Nominal width is a condom industry term. It me ..."
         }
       ],
       "drift_pr_first_gold_rank": 4,
-      "draft_label": "E6",
-      "draft_reason": "Top results compare DJI Minis with Potensic Atom 2 video at the same price, which answers the turn."
+      "team_label": "E6"
     },
     "history_drift_demo": {
       "qid": "politics|ex_89563_turn_3",
@@ -322,6 +330,57 @@
       "earlier_turns_with_shown_passage": [
         1
       ]
+    },
+    "demo_vocab_gap": {
+      "qid": "drones|ex_2324_turn_5",
+      "how": "the demo's third case; the team labelled it E5 (manual sample #42)",
+      "domain": "drones",
+      "raw_qid": "ex_2324_turn_5",
+      "turn": 5,
+      "question": "Is there a big difference in how smooth and sharp the videos look between these Minis and other brands at this price?",
+      "history_tail": "nis actually hold up better than the cheaper drones? A: Yeah, the Mini drones like the DJI Mini 2 SE and Mini 3 actually do a great job in wind compared to a lot of cheaper options. They have a three-axis gimbal that keeps video smooth even in heavy gusts, so your footage looks steady and professional. Plus, they tend to have longer flight times, which is handy if you're out in challenging conditions. So if you’re worried about wind, these Minis definitely hold up better than most budget drones.",
+      "novelty": 0.45454545454545453,
+      "ndcg10": {
+        "S7_drift_pr_seed42": 0.43067655807339306,
+        "S2_bm25_history": 0.38685280723454163
+      },
+      "category": "E5h",
+      "automatic_primary": "E4",
+      "shown_system": {
+        "id": "drones_ex_2188_google_neg_146",
+        "rank": 1,
+        "gold": false,
+        "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
+      },
+      "shown_gold": {
+        "id": "drones_ex_2324_doc_0",
+        "text": "DJI Mini 4 Pro is an ideal follow-me drone for beginner photographers and videographers looking to capture footage from unique perspectives. It offers advanced features that make it easy to track moving subjects, such as obstacle detection and avoidance sensors and ActiveTrack technology. - Compact and lightweight desi ..."
+      },
+      "gold": [
+        {
+          "id": "drones_ex_2324_doc_0",
+          "text": "DJI Mini 4 Pro is an ideal follow-me drone for beginner photographers and videographers looking to capture footage from unique perspectives. It offers advanced features that make it easy to track moving subjects, such as obstacle detection and avoidance sensors and ActiveTrack technology. - Compact and lightweight desi ..."
+        }
+      ],
+      "drift_pr_top3": [
+        {
+          "id": "drones_ex_2188_google_neg_146",
+          "gold": false,
+          "text": "✅ You’re a first time buyer: The DJI Mini 4K is a great starting point if you’re new to drones, with decent 4K video and flight features. ✅ You’re want the best cheap drone: For less than $300 / £300, you get a well equipped 4K drone with 3-axis gimbal and decent flight performance. ❌ You're typically gung ho: The Mini ..."
+        },
+        {
+          "id": "drones_ex_2188_google_neg_160",
+          "gold": false,
+          "text": "✅ You're a beginner on a budget: The Atom 2 is priced like the DJI Mini 4K but it comes with more flight features, making it one of the best sub-250g drones available. ✅ You want stablized 4K video: The Atom 2 shoots 4K video up to 30fps and its camera stabilized with a 3-axis mechanical gimbal – that's not something y ..."
+        },
+        {
+          "id": "Drones_ex_2324_neg_9",
+          "gold": false,
+          "text": "Potensic Atom 2 The best DJI Mini 4K alternative for beginners Our expert review: Specifications Best for: Beginners on a budget Camera resolution: 12MP / 48MP Range: 10km / 6.2 miles Weight: 90z / 249g Battery size: 2,230mAh / 32 mins flight Controller: Yes Reasons to buy + Fast, powerful, excellent build + Good subje ..."
+        }
+      ],
+      "drift_pr_first_gold_rank": 4,
+      "team_label": "E5"
     }
   }
 }

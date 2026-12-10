@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 URL = "http://127.0.0.1:7860"
-KEYS = ["success", "history_drift_demo", "plausible_unjudged"]
+KEYS = ["success", "history_drift_demo", "demo_vocab_gap"]
 
 
 def main():

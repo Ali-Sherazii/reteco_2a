@@ -24,8 +24,8 @@
     "checkpoints_replayed": 36,
     "trec_files": 495,
     "macros": {
-      "used": 164,
-      "defined": 750,
+      "used": 171,
+      "defined": 763,
       "missing": []
     }
   }

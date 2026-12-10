@@ -652,6 +652,11 @@
 \@namedef{res@err.retr}{68}
 \@namedef{res@err.turns}{858}
 \@namedef{res@err.turns1}{211}
+\@namedef{res@ex.demo_vocab_gap.dom}{Drones}
+\@namedef{res@ex.demo_vocab_gap.domshort}{Drones}
+\@namedef{res@ex.demo_vocab_gap.ndcg}{0.431}
+\@namedef{res@ex.demo_vocab_gap.rank}{1}
+\@namedef{res@ex.demo_vocab_gap.turn}{5}
 \@namedef{res@ex.duplicate_text_miss.bm25}{0.431}
 \@namedef{res@ex.duplicate_text_miss.dom}{Earth science}
 \@namedef{res@ex.duplicate_text_miss.domshort}{Earth sci.}
@@ -669,12 +674,12 @@
 \@namedef{res@ex.history_drift_demo.ndcg}{0.000}
 \@namedef{res@ex.history_drift_demo.rank}{1}
 \@namedef{res@ex.history_drift_demo.turn}{3}
-\@namedef{res@ex.plausible_unjudged.bm25}{0.387}
-\@namedef{res@ex.plausible_unjudged.dom}{Drones}
-\@namedef{res@ex.plausible_unjudged.domshort}{Drones}
-\@namedef{res@ex.plausible_unjudged.ndcg}{0.431}
-\@namedef{res@ex.plausible_unjudged.rank}{1}
-\@namedef{res@ex.plausible_unjudged.turn}{5}
+\@namedef{res@ex.plausible_unjudged.bm25}{0.202}
+\@namedef{res@ex.plausible_unjudged.dom}{Medical sciences}
+\@namedef{res@ex.plausible_unjudged.domshort}{Medical}
+\@namedef{res@ex.plausible_unjudged.ndcg}{0.202}
+\@namedef{res@ex.plausible_unjudged.rank}{3}
+\@namedef{res@ex.plausible_unjudged.turn}{1}
 \@namedef{res@ex.success.bm25}{0.828}
 \@namedef{res@ex.success.dom}{Politics}
 \@namedef{res@ex.success.domshort}{Politics}
@@ -718,18 +723,26 @@
 \@namedef{res@man.E4}{5}
 \@namedef{res@man.E5}{9}
 \@namedef{res@man.E6}{20}
+\@namedef{res@man.E6h}{1}
 \@namedef{res@man.E7}{7}
-\@namedef{res@man.deveffect}{No human labels yet; the drafts are treated as unverified}
-\@namedef{res@man.devtext}{No team member has checked the coding assistant's draft error labels (Section~\ref{sec:errors}).}
+\@namedef{res@man.abstract}{Ranking errors outnumber missing evidence, and two team members' labels of \R{man.human} failures ($\kappa$ = \R{man.kappa}) make vocabulary gaps, not drift, the main cause.}
+\@namedef{res@man.deveffect}{Drafts replaced by team labels; agreement in Table~\ref{tab:agreement}}
+\@namedef{res@man.devtext}{The error labels come from two team members labelling 30 turns independently (Section~\ref{sec:errors}).}
 \@namedef{res@man.e4agree}{4}
 \@namedef{res@man.e4n}{19}
 \@namedef{res@man.human}{30}
-\@namedef{res@man.humantext}{No team member has checked these drafts, so we report only that plausible but unjudged passages (E6) are their most frequent label (\R{man.E6} of \R{man.n}) and draw no conclusion from it.}
-\@namedef{res@man.limittext}{The manual error labels are drafts written by the coding assistant that no team member has checked.}
+\@namedef{res@man.humantext}{Two team members labelled 30 of them independently, without the drafts or the automatic tags, and settled the 9 disagreements together. Cohen's $\kappa$ \citep{cohen1960kappa} is $0.41$ (95\% bootstrap interval $0.13$ to $0.66$) (Table~\ref{tab:agreement}). In this stratified sample, vocabulary or reasoning gaps (E5) are the main cause, 23 of 30 turns (E1 5, E3 1, E6 1). Against the agreed labels, the E1 and E5 tags are right on 5 of 5 and 6 of 7 turns, while the drift and prior tags (E3, E4) are never confirmed. Our coding assistant's draft labels match on only 9 of 30, so we do not use them.}
+\@namedef{res@man.kappa}{$0.41$}
+\@namedef{res@man.limittext}{The human error labels cover 30 turns, so the category shares are coarse.}
 \@namedef{res@man.n}{60}
-\@namedef{res@man.slidebullet}{The coding assistant drafted labels for \R{man.n} sampled failures; no conclusion is drawn from them.}
-\@namedef{res@man.slidelimit}{Error labels are unchecked drafts.}
-\@namedef{res@man.slidetext}{Draft labels by the coding assistant, not checked by the team}
+\@namedef{res@man.nextstep}{Most labelled failures are vocabulary or reasoning gaps, which a semantic signal, such as a question rewritten by a language model, could close.}
+\@namedef{res@man.slidebullet}{Team labels: vocabulary gaps (E5) in \R{man.topn} of 30; drift tag never confirmed.}
+\@namedef{res@man.slidelimit}{Human error labels cover only 30 turns.}
+\@namedef{res@man.slidetext}{Two members labelled 30 turns independently: $\kappa$ = $0.41$}
+\@namedef{res@man.sparsetext}{ The team labelled \R{man.E6h} of the \R{man.human} sampled failures this way (E6).}
+\@namedef{res@man.top}{E5}
+\@namedef{res@man.topn}{23}
+\@namedef{res@man.whytext}{ The team's labels agree (Section~\ref{sec:errors}).}
 \@namedef{res@pilot.bytes}{20}
 \@namedef{res@pilot.compared}{20}
 \@namedef{res@pilot.drift}{0.3724}

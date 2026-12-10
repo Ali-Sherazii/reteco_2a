@@ -483,19 +483,38 @@ def human_label_macros(rows):
         ref = "agreed" if a.get("adjudication", {}).get("complete") else None
         refs = ("the agreed labels" if ref else "the first labeller's labels")
         t = a["tag_precision"][ref or "labeller_1"]
-        text = (f"Two team members labelled {n} of these turns independently, without the drafts or the automatic "
-                f"tags. Cohen's $\\kappa$ {cite} between them is {kci(mm)}, with the same label on {mm['agree']} of "
-                f"{n} turns; Table~\\ref{{tab:agreement}} gives the details. Against {refs}, the primary automatic "
-                f"tag is correct for {prec(t)}.")
+        ag = a["counts"]["agreed" if ref else "labeller_1"]
+        top = max(ag, key=ag.get)
+        rest = ", ".join(f"{c} {v}" for c, v in sorted(ag.items()) if c != top)
+        names = {"E1": "retrieval misses", "E2": "duplicate-text misses", "E3": "history drift",
+                 "E4": "prior over-persistence", "E5": "vocabulary or reasoning gaps",
+                 "E6": "plausible unjudged passages", "E7": "other"}
+        put("man.top", top)
+        put("man.topn", str(ag[top]))
+        put("man.E6h", str(ag.get("E6", 0)))
+        put("man.kappa", k(mm["kappa"]))
+        dv = a.get("draft_vs_agreed")
+        pt = t["per_tag"]
+        text = (f"Two team members labelled {n} of them independently, without the drafts or the automatic tags, "
+                f"and settled the {a['adjudication']['disagreements']} disagreements together. Cohen's $\\kappa$ "
+                f"{cite} is {kci(mm)} (Table~\\ref{{tab:agreement}}). In this stratified sample, {names[top]} "
+                f"({top}) are the main cause, {ag[top]} of {n} turns ({rest}). Against the agreed labels, the E1 and "
+                f"E5 tags are right on {pt['E1']['correct']} of {pt['E1']['tagged']} and {pt['E5']['correct']} of "
+                f"{pt['E5']['tagged']} turns, while the drift and prior tags (E3, E4) are never confirmed."
+                + (f" Our coding assistant's draft labels match on only {dv['agree']} of {n}, so we do not use them."
+                   if dv else ""))
         dev = (f"The error labels come from two team members labelling {n} turns independently "
                "(Section~\\ref{sec:errors}).")
         limit = f"The human error labels cover {n} turns, so the category shares are coarse."
-        slide = f"Two members labelled {n} turns: $\\kappa$ = {k(mm['kappa'])}"
+        slide = f"Two members labelled {n} turns independently: $\\kappa$ = {k(mm['kappa'])}"
         d1, d2 = a["draft_vs_labeller_1"], a["draft_vs_labeller_2"]
         draws = num(mm.get("bootstrap", {}).get("draws", 0))
         table = ["\\begin{table}[t]\\centering\\small", "\\begin{tabular}{lccc}\\toprule",
                  "Pair & Same label & $\\kappa$ & " + lvl + " interval\\\\\\midrule"]
-        for nm, p in (("Labeller 1 vs labeller 2", mm), ("Drafts vs labeller 1", d1), ("Drafts vs labeller 2", d2)):
+        pairs = [("Labeller 1 vs labeller 2", mm), ("Drafts vs labeller 1", d1), ("Drafts vs labeller 2", d2)]
+        if a.get("draft_vs_agreed"):
+            pairs.append(("Drafts vs agreed", a["draft_vs_agreed"]))
+        for nm, p in pairs:
             b = p.get("bootstrap", {}).get("ci", [None, None])
             table.append(f"{nm} & {p['agree']} of {p['n']} & {k(p['kappa'])} & {k(b[0])} to {k(b[1])}\\\\")
         table.append("\\midrule Automatic tag & Tagged & Correct & \\\\\\midrule")
@@ -508,13 +527,25 @@ def human_label_macros(rows):
     put("man.slidebullet", {
         "none": f"The coding assistant drafted labels for \\R{{man.n}} sampled failures; no conclusion is drawn from them.",
         "one": f"One team member labelled {n} failures; a second labeller is missing.",
-        "both": f"Two members labelled {n} failures independently (Cohen's $\\kappa$ in the paper)."}[st])
+        "both": (f"Team labels: vocabulary gaps (E5) in \\R{{man.topn}} of {n}; drift tag never confirmed.") if st == "both" and a["counts"].get("agreed") else
+                f"Two members labelled {n} failures independently."}[st])
     put("man.slidelimit", {"none": "Error labels are unchecked drafts.",
                            "one": "Error labels from one labeller only.",
                            "both": f"Human error labels cover only {n} turns."}[st])
     put("man.deveffect", {"none": "No human labels yet; the drafts are treated as unverified",
                           "one": "One labeller only; no agreement reported",
-                          "both": "Agreement in Table~\\ref{tab:agreement}"}[st])
+                          "both": "Drafts replaced by team labels; agreement in Table~\\ref{tab:agreement}"}[st])
+    both = st == "both" and a["counts"].get("agreed")
+    put("man.abstract", "Ranking errors outnumber missing evidence, and two team members' labels of \\R{man.human} "
+        "failures ($\\kappa$ = \\R{man.kappa}) make vocabulary gaps, not drift, the main cause." if both else
+        "Error analysis shows that ranking errors outnumber missing evidence.")
+    put("man.whytext", " The team's labels agree (Section~\\ref{sec:errors})." if both else "")
+    put("man.sparsetext", " The team labelled \\R{man.E6h} of the \\R{man.human} sampled failures this way (E6)."
+        if both else "")
+    put("man.nextstep", "Most labelled failures are vocabulary or reasoning gaps, which a semantic signal, such as a "
+        "question rewritten by a language model, could close." if both else
+        "Turns with a genuine change of focus need a semantic signal, such as a question rewritten by a language "
+        "model, and the strict drift proxy shows where to test it.")
     put("man.humantext", text)
     put("man.devtext", dev)
     put("man.limittext", limit)
@@ -525,7 +556,7 @@ def examples_table():
     ex = J("errors/examples.json")["examples"]
     order = [("success", "Success"), ("history_drift", "History drift (E3)"),
              ("duplicate_text_miss", "Duplicate-text miss (E2)"), ("vocabulary_gap", "Vocabulary gap (E5)"),
-             ("plausible_unjudged", "Plausible unjudged (E6, draft)")]
+             ("plausible_unjudged", "Plausible unjudged (E6)")]
     L = ["\\begin{table*}[t]\\centering\\footnotesize", "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{2.3cm}>{\\raggedright\\arraybackslash}p{3.7cm}"
          ">{\\raggedright\\arraybackslash}p{4.4cm}>{\\raggedright\\arraybackslash}p{4.4cm}}\\toprule",
          "Case & Turn & \\sys{} passage (rank) & Gold passage\\\\\\midrule"]
@@ -537,10 +568,14 @@ def examples_table():
             "success": f"Gold at rank {top['rank']}; BM25 + history scores {f3(e['ndcg10']['S2_bm25_history'])}.",
             "history_drift": (f"Rank {top['rank']} was gold for turn "
                               f"{', '.join(map(str, e.get('earlier_turns_with_shown_passage', [])))}; this turn's gold is new."),
-            "duplicate_text_miss": f"Rank {top['rank']} has the gold text under another identifier.",
+            "duplicate_text_miss": (f"Rank {top['rank']} has the gold text under another identifier"
+                                    + (f"; the team labelled the turn {e['team_label']}." if e.get("team_label")
+                                       and e["team_label"] != "E2" else ".")),
             "vocabulary_gap": (f"The best gold passage shares {e.get('e5_overlap')} terms with question and history "
                                f"(rule: fewer than {e.get('e5_threshold', 0):.0f})."),
-            "plausible_unjudged": "Draft reading: the top passage seems to answer the turn but is not judged.",
+            "plausible_unjudged": (f"Team label: rank {top['rank']} answers part of the question but is not judged."
+                                   if e.get("team_label") == "E6" else
+                                   "Draft reading: the top passage seems to answer the turn but is not judged."),
         }[k]
         L.append(f"{nm} ({DOM[e['domain']]}, turn {e['turn']}; nDCG {f3(e['ndcg10']['S7_drift_pr_seed42'])}) & "
                  f"{cut(e['question'], 130)} & (rank {top['rank']}{', gold' if top['gold'] else ''}) {cut(top['text'])} & "
@@ -552,8 +587,11 @@ def examples_table():
           "\\caption{Representative dev turns (\\sys{}, seed 42). The success case is chosen by a rule (largest gain over S2 "
           "among turns with nDCG@10 $\\ge$ 0.8 in Drones and Politics, the two domains of the demo), and the E3 row is the "
           "demo's history-drift case. The E2, E3 and E5 rows meet their automatic rules, and "
-          "the passages shown are the ones the rule refers to (for E2, a duplicate and its gold twin). The E6 row is a draft "
-          "reading by the coding assistant, not checked by a team member. Passages are shortened.}\\label{tab:examples}",
+          "the passages shown are the ones the rule refers to (for E2, a duplicate and its gold twin). " + (
+              "The E6 row is the one turn the team labelled E6, and the passage shown is the one their reason names. "
+              if ex["plausible_unjudged"].get("team_label") == "E6" else
+              "The E6 row is a draft reading by the coding assistant, not checked by a team member. ") +
+          "Passages are shortened.}\\label{tab:examples}",
           "\\end{table*}"]
     write("tab_examples", L)
 

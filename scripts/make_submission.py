@@ -49,7 +49,8 @@ def checklist():
     labels = {"none": "**Open:** the two team members' labels (analysis/human_labels_30.xlsx) are not in yet, "
                       "so the paper reports no agreement figure and treats the drafts as unverified.",
               "one": "**Open:** only one labeller's labels are in; the second is missing.",
-              "both": "Human labels from two members, with Cohen's kappa (agreement table in Appendix B)."}[state]
+              "both": "Human labels from two members, labelled independently and adjudicated by the team, with "
+                      "Cohen's kappa (agreement table in Appendix B)."}[state]
     rows = [
         ("Completed primary experiments",
          f"Paper Section 5 (p. {sec(r'5 Experimental Setup')}) and Table 2 (p. {cap('Table', 2)}): systems S1-S11, "
@@ -103,13 +104,14 @@ def checklist():
          "| Brief's checklist item | Where | Status |", "|---|---|---|"]
     for item, where in rows:
         L.append(f"| {item} | {where} | {'open item' if '**Open:**' in where else 'done'} |")
-    L += ["", "## Still needs a person", "",
-          "1. Two team members label the 30 turns in `analysis/human_labels_30.xlsx` (about an hour each, "
-          "`analysis/LABELLING_INSTRUCTIONS.md`); Claude Code then imports them, computes kappa and rewrites "
-          "the affected sentences.",
-          "2. A team member records the 90-second demo video (`demo/RECORDING.md`).",
-          "3. The team rehearses with `slides/PRESENTER_SCRIPT.md` and `slides/QA_PREP.md`.",
-          "4. Approve pushing branch `a3-final` and the tag `a3-submission` to GitHub.", ""]
+    todo = ([] if state == "both" else
+            ["Two team members label the 30 turns in `analysis/human_labels_30.xlsx` (about an hour each, "
+             "`analysis/LABELLING_INSTRUCTIONS.md`); Claude Code then imports them, computes kappa and rewrites "
+             "the affected sentences."])
+    todo += ["A team member records the 90-second demo video (`demo/RECORDING.md`).",
+             "The team rehearses with `slides/PRESENTER_SCRIPT.md` and `slides/QA_PREP.md`.",
+             "Approve pushing branch `a3-final` and the tag `a3-submission` to GitHub."]
+    L += ["", "## Still needs a person", ""] + [f"{i}. {t}" for i, t in enumerate(todo, 1)] + [""]
     text = "\n".join(L)
     (ROOT / "SUBMISSION_CHECKLIST.md").write_text(text, encoding="utf-8", newline="\n")
     return text
