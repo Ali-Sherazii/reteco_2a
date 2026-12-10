@@ -7,9 +7,9 @@ the printed ones in `RETECO2a_A3_Paper.pdf` (after its unnumbered cover page), s
 |---|---|---|
 | Completed primary experiments | Paper Section 5 (p. 3) and Table 2 (p. 5): systems S1-S11, each scored on the development split once (`results/dev/scoring_log.json`); slide 8. | done |
 | All comparison systems reported | Table 2 (p. 5), per domain in Table 11 (p. 12); slide 7 lists them. | done |
-| Ablations completed and interpreted | Table 4 (hypothesis vs outcome, p. 6), Figure 3 (p. 6), Section 7 (p. 5); slide 10. | done |
+| Ablations completed and interpreted | Table 4 (hypothesis vs outcome, p. 6), Figure 3 (p. 5), Section 7 (p. 4); slide 10. | done |
 | Quantitative error analysis with representative examples | Categories fixed first (`analysis/error_rubric.md`); counts in Table 5 (p. 6); examples with question, prediction and gold in Table 6 (p. 7), each row checked against its rule (`analysis/check_table6.py`); slides 13-14. Human labels from two members, labelled independently and adjudicated by the team, with Cohen's kappa (agreement in Table 16, p. 13). | done |
-| Comparison with baselines and relevant work | Section 8 and Table 7 with direct / approximate / not comparable labels (p. 8); slide 15. | done |
+| Comparison with baselines and relevant work | Section 8 and Table 7 with direct / approximate / not comparable labels (p. 7); slide 15. | done |
 | Official and secondary metrics reported consistently | nDCG@10 (official) with Recall@10, Recall@100 and MRR@10 from one evaluator, which agrees with pytrec_eval on every turn (Table 2, p. 5; `results/verification.json`). | done |
 | Repeated-run or statistical reliability analysis where feasible | Three seeds with SD (Table 2), conversation bootstrap CIs (Table 3, p. 5), Holm-corrected ablation tests (Table 4), fold variation (Table 12, p. 12), robustness by seed, source, turn, novelty and metric (Figure 4, p. 10); slides 9 and 11. | done |
 | Clear findings, limitations, and threats to validity | Section 9 (p. 8); slide 18. | done |
