@@ -242,3 +242,9 @@ An unnumbered cover page now comes before the paper, following the team's design
 (Conversational Retrieval)", the four authors with registration numbers, and the instructor. The
 paper starts on page 1 after it; `check_paper.py` counts the main text without the cover (still
 8 pages), and the checklist cites printed page numbers. The Overleaf zip includes the logo.
+
+## Author block moved to the cover only (2026-12-10)
+
+At the team's request, the names, registration numbers and school were removed from the paper's
+first page; they appear only on the cover. The paper's first page starts with the title, and the
+ACL title box was shortened (`\titlebox` 6 lines) so no blank gap is left under it.

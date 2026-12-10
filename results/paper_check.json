@@ -21,101 +21,98 @@
      "text": "{\\large\\bfseries SemEval-2027 Task 1: RETECO, Sub-track 2a (Conversational Retrieval)\\par}"
     },
     {
-     "line": 52,
+     "line": 51,
      "remaining": [
-      "\\texttt{456571,",
-      "459766,",
-      "463673,",
-      "475468}}"
+      "\\setlength\\titlebox{6\\baselineskip}"
      ],
-     "text": "\\texttt{456571, 459766, 463673, 475468}}"
+     "text": "\\setlength\\titlebox{6\\baselineskip}"
     },
     {
-     "line": 275,
+     "line": 274,
      "remaining": [
       "1fil}"
      ],
      "text": "\\setlength{\\@fpbot}{0pt plus 1fil}"
     },
     {
-     "line": 278,
+     "line": 277,
      "remaining": [
       "1fil}"
      ],
      "text": "\\setlength{\\@dblfpbot}{0pt plus 1fil}"
     },
     {
-     "line": 280,
+     "line": 279,
      "remaining": [
       "\\renewcommand{\\topfraction}{0.95}"
      ],
      "text": "\\renewcommand{\\topfraction}{0.95}"
     },
     {
-     "line": 281,
+     "line": 280,
      "remaining": [
       "\\renewcommand{\\bottomfraction}{0.9}"
      ],
      "text": "\\renewcommand{\\bottomfraction}{0.9}"
     },
     {
-     "line": 282,
+     "line": 281,
      "remaining": [
       "\\renewcommand{\\textfraction}{0.2}"
      ],
      "text": "\\renewcommand{\\textfraction}{0.2}"
     },
     {
-     "line": 283,
+     "line": 282,
      "remaining": [
       "\\renewcommand{\\floatpagefraction}{0.5}"
      ],
      "text": "\\renewcommand{\\floatpagefraction}{0.5}"
     },
     {
-     "line": 284,
+     "line": 283,
      "remaining": [
       "\\renewcommand{\\dbltopfraction}{0.95}"
      ],
      "text": "\\renewcommand{\\dbltopfraction}{0.95}"
     },
     {
-     "line": 285,
+     "line": 284,
      "remaining": [
       "\\renewcommand{\\dblfloatpagefraction}{0.5}"
      ],
      "text": "\\renewcommand{\\dblfloatpagefraction}{0.5}"
     },
     {
-     "line": 286,
+     "line": 285,
      "remaining": [
       "\\setcounter{topnumber}{4}"
      ],
      "text": "\\setcounter{topnumber}{4}"
     },
     {
-     "line": 287,
+     "line": 286,
      "remaining": [
       "\\setcounter{bottomnumber}{2}"
      ],
      "text": "\\setcounter{bottomnumber}{2}"
     },
     {
-     "line": 288,
+     "line": 287,
      "remaining": [
       "\\setcounter{totalnumber}{6}"
      ],
      "text": "\\setcounter{totalnumber}{6}"
     },
     {
-     "line": 289,
+     "line": 288,
      "remaining": [
       "\\setcounter{dbltopnumber}{3}"
      ],
      "text": "\\setcounter{dbltopnumber}{3}"
     },
     {
-     "line": 335,
+     "line": 334,
      "remaining": [
       "(\\texttt{bm25},",
       "\\texttt{bm25\\_norm}),",
@@ -125,7 +122,7 @@
      "text": "The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those"
     },
     {
-     "line": 340,
+     "line": 339,
      "remaining": [
       "\\url{https://github.com/Ali-Sherazii/reteco_2a}",
       "\\texttt{a3-final},",
