@@ -133,7 +133,21 @@ def check_pages():
     ab = re.sub(r"\\R\{([^}]+)\}", lambda m: mac.get(m.group(1), "X"), ab)
     ab = re.sub(r"\\[a-zA-Z]+\{\}|\\[a-zA-Z]+|[{}~]", " ", ab)
     res["abstract_words"] = len(ab.split())
-    res["ok"] = res["main_text_pages"] <= 8 and res["abstract_words"] <= 200
+    # floats of the main text (numbered before the appendix's) must not drift past the main text
+    body = tex.split("\\appendix")[0]
+    n_tab = body.count("\\begin{table") + sum(
+        (PAPER / ".." / "tables" / f"{m}.tex").read_text(encoding="utf-8").count("\\begin{table")
+        for m in re.findall(r"\\input\{\.\./tables/(\w+)\}", body))
+    n_fig = body.count("\\begin{figure")
+    texts = [" ".join(p.get_text().split()) for p in d]
+    late = []
+    for kind, n in (("Table", n_tab), ("Figure", n_fig)):
+        for k in range(1, n + 1):
+            pg = next((i + 1 for i, t in enumerate(texts) if f"{kind} {k}:" in t), None)
+            if pg is None or pg > page:
+                late.append(f"{kind} {k} on page {pg}")
+    res["main_floats_after_main_text"] = late
+    res["ok"] = res["main_text_pages"] <= 8 and res["abstract_words"] <= 200 and not late
     return res
 
 

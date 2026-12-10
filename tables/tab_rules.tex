@@ -1,0 +1,15 @@
+\begin{table*}[t]\centering\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{11.6cm}}\toprule
+Code & Category & Rule\\\midrule
+E1 & Retrieval miss & No gold passage is in $C_t$ (candidate recall 0).\\
+E2 & Duplicate-text miss & A passage in the top 10 is not gold but has exactly the same normalised text (lower-cased, whitespace-normalised) as a gold passage of the turn.\\
+E3 & History drift & The turn is not the first. Its gold set is disjoint from the previous turn's gold set, and at least one of the top 3 passages is non-gold for this turn but gold for an earlier turn of the same conversation.\\
+E4 & Prior over-persistence & Some gold passage is in $C_t$. Let g be the best-ranked gold candidate. At least one non-gold passage in the top 10 ranked above g has a larger prior contribution than g. The prior contribution is w\_prior$\cdot$z\_prior + w\_gated$\cdot$z\_gated, with the seed-42 weights and standardised features.\\
+E5 & Vocabulary or reasoning gap & Let o be the maximum, over the turn's gold passages, of the number of distinct analysed terms (the first assignment's analyser) that a gold passage shares with the question plus the supplied history. E5 holds when o is below the 25th percentile of the same quantity over all training turns.\\
+E6 & Plausible unjudged & Manual only: a top-ranked non-gold passage that a reader judges to answer the turn (annotation sparsity).\\
+E7 & Other & Manual: none of the above.\\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Error categories, as fixed in \texttt{analysis/error\_rubric.md} before any failure was read. They are applied to the failing dev turns of \sys{} (seed 42). E1--E7 are error codes, unrelated to the E5 encoder.}\label{tab:rules}
+\end{table*}

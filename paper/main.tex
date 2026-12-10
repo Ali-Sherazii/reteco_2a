@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Conversational passage retrieval must decide how much of the dialogue history to trust for each new question. We test \sys{}, a linear pairwise re-ranker that adds a ranking prior from the previous turn and gates it by the lexical novelty of the question, on sub-track 2a of SemEval-2027 Task~1 (RETECO), with \R{data.domains} domains and \R{data.turnsdev} reused development turns. Every choice was made on training folds and each system was scored once. \sys{} improves on BM25 + history by \R{P1.delta4.abs} nDCG@10 (\R{cfg.ninetyfive} CI \R{P1.ci4.plain}), which is below our pre-declared threshold for a practical difference, and it does not differ from the same ranker without its history features (difference \R{P3.delta4.abs}, CI \R{P3.ci4.plain}). None of the prior or gating ablations has an effect. Two changes do matter: removing the earlier answers from the history lowers nDCG@10 by \R{A7.delta.abs}, and fine-tuning the dense retriever raises it by \R{A10.delta.abs} over its frozen version. Error analysis shows that ranking errors outnumber missing evidence. History helps through the vocabulary of the answers, not through a learned decision about when to forget it.
+Conversational passage retrieval must decide how much of the dialogue history to trust for each new question. We test \sys{}, a linear pairwise re-ranker that adds a ranking prior from the previous turn and gates it by the lexical novelty of the question, on sub-track 2a of SemEval-2027 Task~1 (RETECO), with \R{data.domains} domains and \R{data.turnsdev} reused development turns. Every choice was made on training folds and each system was scored once. \sys{} improves on BM25 + history by \R{P1.delta4.abs} nDCG@10 (\R{cfg.ninetyfive} CI \R{P1.ci4.plain}), which is below our pre-declared threshold for a practical difference, and it does not differ from the same ranker without its history features (difference \R{P3.delta4.abs}, CI \R{P3.ci4.plain}). None of the prior or gating ablations has an effect. Two changes do matter: removing the earlier answers from the history lowers nDCG@10 by \R{A7.delta.abs}, and fine-tuning the dense retriever raises it by \R{A10.delta.abs} over its frozen version. Error analysis shows that ranking errors outnumber missing evidence. History helps through the vocabulary of the earlier answers, partly an artifact of how the conversations were built, not through lexical-novelty gating.
 \end{abstract}
 
 \section{Introduction and Research Questions}
@@ -116,7 +116,7 @@ which gives every domain, and every query within it, the same weight. Queries wi
   box/.style={draw=black!55, rounded corners=2pt, align=center, font=\scriptsize, text width=6.9cm, inner sep=3pt},
   arr/.style={-{Stealth[length=1.6mm]}, black!60}]
 \node[box, fill=black!4] (in) {Current question $q_t$, supplied history $H_t$ (earlier questions and answers), domain corpus};
-\node[box, below=of in] (bm) {BM25 with A1 analysis: $B_c$ for $q_t$, $B_h$ for $q_t\oplus H_t$ \hfill \emph{fixed}};
+\node[box, below=of in] (bm) {BM25, first-assignment analyser: $B_c$ for $q_t$, $B_h$ for $q_t\oplus H_t$ \hfill \emph{fixed}};
 \node[box, below=of bm] (cand) {Candidates $C_t$: union of both top-$k$ lists (Eq.~\ref{eq:cand}) \hfill \emph{fixed}};
 \node[box, below=of cand] (feat) {Base features (BM25 views, coverage, length, cue interactions) plus prior, gated prior and drift match from novelty and the previous turn's $B_h$ list (Eqs.~\ref{eq:nov}--\ref{eq:prior}) \hfill \emph{fixed}};
 \node[box, fill=teal!10, below=of feat] (model) {Fit-only standardisation and linear scorer $w^\top z$, pairwise logistic loss (Eq.~\ref{eq:loss}) \hfill \emph{trained}};
@@ -130,10 +130,10 @@ which gives every domain, and every query within it, the same weight. Queries wi
 \section{Experimental Setup}
 
 \paragraph{Lexical first stage.}
-BM25 uses $k_1=\R{cfg.k1}$ and $b=\R{cfg.b}$ with the analyser and query weighting of our first assignment. The Assignment~2 protocol specified a different analyser and raw query term frequency. Following a rule agreed before any other run, we compared the two on training turns only and kept the stronger, which scored \R{bm25cfg.a1} against \R{bm25cfg.a2} for BM25 + history. Through this code, the first assignment's BM25 development scores reproduce on every turn when exact score ties are ordered as that assignment ordered them (Appendix~\ref{app:repro}).
+BM25 uses $k_1=\R{cfg.k1}$ and $b=\R{cfg.b}$ with the analyser and query weighting of our first assignment (Appendix~\ref{app:settings} lists all settings). The Assignment~2 protocol specified a different analyser and raw query term frequency. Following a rule agreed before any other run, we compared the two on training turns only and kept the stronger, which scored \R{bm25cfg.a1} against \R{bm25cfg.a2} for BM25 + history. Through this code, the first assignment's BM25 development scores reproduce on every turn when exact score ties are ordered as that assignment ordered them (Appendix~\ref{app:repro}).
 
 \paragraph{Comparison systems.}
-Table~\ref{tab:main} lists all systems. S1 to S3 are BM25 with the current question, with the question and the full history, and with the question and the earlier questions only. S4 is a pointwise logistic regression on the base features (the classical baseline); S4b is the same model on the history top-$k$ only, as in our first assignment. S5 applies the pairwise loss to the base features, S6 the pointwise loss to all features, and S7 is \sys{}. S8 is frozen E5-small-v2 with the current question, or with the question plus the newest history that fits \R{cfg.window} tokens. S9 fuses S2 and S8 by reciprocal rank fusion ($k=\R{cfg.rrfk}$), and S10 re-ranks the top \R{cfg.cek} of S9 with a MiniLM cross-encoder. S11 is E5-small-v2 fine-tuned with InfoNCE on the training conversations, using AdamW \citep{loshchilov2019adamw} with learning rate $\R{cfg.ftlr}$, batch size \R{cfg.ftbatch} and at most \R{cfg.ftepochs} epochs.
+Table~\ref{tab:main} lists all systems. S1 to S3 are BM25 with the current question, with the question and the full history, and with the question and the earlier questions only. S4 is a pointwise logistic regression on the base features (the classical baseline); S4b is the same model on the history top-$k$ only, as in our first assignment. S5 applies the pairwise loss to the base features, S6 the pointwise loss to all features, and S7 is \sys{}. S8c and S8h are frozen E5-small-v2 with the current question or with the question plus the newest history that fits \R{cfg.window} tokens. S9 fuses S2 and S8h by reciprocal rank fusion ($k=\R{cfg.rrfk}$), and S10 re-ranks the top \R{cfg.cek} of S9 with a MiniLM cross-encoder. S11c and S11h are E5-small-v2 fine-tuned with InfoNCE on the training conversations, using AdamW \citep{loshchilov2019adamw} with learning rate $\R{cfg.ftlr}$, batch size \R{cfg.ftbatch} and at most \R{cfg.ftepochs} epochs, in one training run.
 
 \paragraph{Model selection.}
 For every learned head and every ablation, $\lambda\in\{\R{cfg.lambdas}\}$ is chosen by the mean out-of-fold domain-macro nDCG@10 over the training folds, and ties at four decimals go to the larger $\lambda$. The chosen configuration is refitted on all training conversations with seeds \R{cfg.seeds}, which control the initialisation and the negative sampling. The fine-tuned encoder's epoch count was chosen on one held-out training fold (\R{ft.epochs} epochs), after which the encoder was retrained on all training conversations.
@@ -151,7 +151,7 @@ The lexical pipeline runs on a laptop CPU. The dense systems used one NVIDIA L4 
 
 \input{../tables/tab_main}
 
-Table~\ref{tab:main} gives the development results. BM25 + history reaches \R{S2.ndcg10}, close to our first assignment and above the organisers' Lucene run (Section~\ref{sec:compare}). The learned re-rankers land in a narrow band at or above it. \sys{} reaches \R{S7.ndcg10}, level with the pairwise base, and the seeds change any learned score by at most \R{sd.max}.
+Table~\ref{tab:main} gives the development results. BM25 + history reaches \R{S2.ndcg10}, close to our first assignment and above the organisers' Lucene run (Section~\ref{sec:compare}). The learned re-rankers land in a narrow band at or above it. \sys{} reaches \R{S7.ndcg10}, level with the pairwise base, and the seed standard deviation of any learned score is at most \R{sd.max}.
 
 Table~\ref{tab:primary} gives the primary comparisons. \sys{} beats BM25 + history by \R{P1.delta4.abs}, with an interval of \R{P1.ci4.plain} that excludes zero; the difference is positive on \R{P1.foldpos} of the \R{cfg.nfolds} training folds but stays below the practical threshold. Against the classical LR, \sys{} is higher by \R{P2.delta4.abs}, and the interval \R{P2.ci4.plain} includes zero. Against the pairwise base it is higher by only \R{P3.delta4.abs}. Turn by turn, the changes are small and run both ways: against BM25 + history, \sys{} is better on \R{P1.better} turns and worse on \R{P1.worse}.
 
@@ -189,17 +189,10 @@ Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} set each registered hypot
 The hypothesis for A6 was that the length feature is a shortcut that helps where gold passages are long. It is not supported: removing the feature changes nDCG@10 by \R{A6.delta.abs}, with an interval of \R{A6.ci.plain} that includes zero. By quartile of gold length, removing it lowers nDCG@10 by \R{A6.q1.abs} where gold passages are shortest and raises it by \R{A6.q4.abs} where they are longest; this breakdown was not registered in advance and is descriptive only. The learned length weight is negative (\R{coef.doclenlog}), so \sys{} slightly prefers shorter passages.
 
 \paragraph{Answers and fine-tuning.}
-Without the earlier answers (A7), the history views keep only the earlier questions; candidate recall falls from \R{cand.uniondev} to \R{cand.a7dev}, and nDCG@10 falls by \R{A7.delta.abs}. Fine-tuning E5 (A10) raises nDCG@10 by \R{A10.delta.abs} over the frozen encoder.
+Without the earlier answers (A7), the history views keep only the earlier questions; candidate recall falls from \R{cand.uniondev} to \R{cand.a7dev}, and nDCG@10 falls by \R{A7.delta.abs}; this mixes lost candidates with a changed order, which we did not separate. Fine-tuning E5 (A10) raises nDCG@10 by \R{A10.delta.abs} over the frozen encoder.
 
 \paragraph{Robustness.}
-Figure~\ref{fig:robust} shows each primary difference across seeds, sources, turn positions, novelty bins and metrics. P1 is positive in \R{P1.cellspos} of the \R{P1.cells} cells; the smallest difference, for Recall@100, is \R{P1.r100.abs}. P2 is positive overall, but its advantage comes from the StackExchange domains, where \sys{} is higher by \R{P2.se.abs}, and reverses slightly on BRIGHT, where it is lower by \R{P2.bright.abs}. P3 changes sign across cells and stays near zero. No comparison grows with novelty, although that is where gating should help most (Appendix Figure~\ref{fig:novelty}).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_robustness}
-\caption{Robustness of the primary comparisons: \sys{} minus each comparator, multiplied by \R{rob.scale}, per seed, source, turn position, novelty bin and metric. Blue: \sys{} better; red: worse. Cells marked with an asterisk have fewer than \R{rob.minn} turns and are descriptive only.}
-\label{fig:robust}
-\end{figure}
+Appendix Figure~\ref{fig:robust} shows each primary difference across seeds, sources, turn positions, novelty bins and metrics. P1 is positive in \R{P1.cellspos} of the \R{P1.cells} cells; the smallest difference, for Recall@100, is \R{P1.r100.abs}. P2 is positive overall, but its advantage comes from the StackExchange domains, where \sys{} is higher by \R{P2.se.abs}, and reverses slightly on BRIGHT, where it is lower by \R{P2.bright.abs}. P3 changes sign across cells and stays near zero. No comparison grows with novelty, although that is where gating should help most (Appendix Figure~\ref{fig:novelty}).
 
 \paragraph{Error categories.}
 We fixed the categories before reading any failure (Table~\ref{tab:errors}). Of the \R{err.n} development turns where \sys{} scores below \R{cfg.failthr}, \R{err.retr} are retrieval misses with no gold candidate, and the rest are ranking misses. First turns fail most often (\R{err.fail1} of \R{err.turns1}, or \R{err.rate1}). History drift in the strict sense, a gold set disjoint from the previous turn's with earlier evidence in the top three, accounts for \R{err.E3} failures. The prior over-persistence proxy fires most often, but its rule is permissive: any non-gold passage above the best gold one with a larger prior contribution triggers it.
@@ -207,7 +200,7 @@ We fixed the categories before reading any failure (Table~\ref{tab:errors}). Of 
 \input{../tables/tab_errors}
 
 \paragraph{Wins and losses.}
-Against the classical LR, \sys{} improves \R{wl.better} turns, worsens \R{wl.worse} and ties the rest. The wins and losses are spread evenly over novelty bins and turn positions, so the gating does not act where it was designed to act.
+Against the classical LR, \sys{} improves \R{wl.better} turns, worsens \R{wl.worse} and ties the rest. The wins and losses are spread evenly over novelty bins (Appendix~\ref{app:results}) and turn positions, so the gating does not act where it was designed to act.
 
 \paragraph{Manual reading.}
 We drew \R{man.n} failing turns, stratified by source and primary category, and Claude Code, the coding assistant used in this project, wrote a draft label with a one-line reason for each. \R{man.humantext} Table~\ref{tab:examples} shows representative cases.
@@ -220,7 +213,7 @@ Three properties of the data limit what any ranker can show. Relevance judgement
 \section{Comparison with Relevant Work}
 \label{sec:compare}
 
-Table~\ref{tab:compare} labels each comparison by how well it is aligned. The organisers' BM25 runs use the same split, corpus, qrels and metric with Lucene's analyser. Our BM25 + history scores \R{S2.ndcg10} against their \R{ext.orghist}; the gap comes from the analyser, the query weighting and tie-breaking, not from learning. RECOR reports \R{ext.recorbm25} for BM25 + history and \R{ext.recore5} for E5 + history over the same domains, but its split and E5 size are not stated, so these comparisons are approximate. Our frozen E5-small is clearly weaker, and fine-tuning closes most of the difference. BRIGHT is single-turn and not comparable; we cite it only for the point that an MS MARCO cross-encoder can hurt on reasoning-heavy questions, as S10 does here. We made no SemEval submission, so no hidden-test number exists.
+Table~\ref{tab:compare} labels each comparison by how well it is aligned. The organisers' BM25 runs use the same split, corpus, qrels and metric with Lucene's analyser. Our BM25 + history scores \R{S2.ndcg10} against their \R{ext.orghist}; no learning is involved, so the gap most likely comes from the analyser, the query weighting and tie-breaking. RECOR reports \R{ext.recorbm25} for BM25 + history and \R{ext.recore5} for E5 + history over the same domains, but its split and E5 size are not stated, so these comparisons are approximate. Our frozen E5-small is clearly weaker, and fine-tuning lifts it above RECOR's figure (\R{S11h.ndcg10}). BRIGHT is single-turn and not comparable; we cite it only for the point that an MS MARCO cross-encoder can hurt on reasoning-heavy questions, as S10 does here. We made no SemEval submission, so no hidden-test number exists.
 
 \input{../tables/tab_compare}
 
@@ -242,11 +235,11 @@ We can offer explanations only as hypotheses. Lexical novelty is a weak proxy fo
 The length feature, expected to act as a shortcut for long gold passages, shows no such effect, and its quartile pattern, descriptive only, points the other way. The pairwise objective gains only slightly over the pointwise one. Frozen dense retrieval with history again scores higher on training than on development conversations; the model is frozen, so the gap does not come from our training, and it remains unexplained. The fine-tuned encoder wins on StackExchange and loses on BRIGHT. One untested hypothesis is passage form: BRIGHT corpora are cut into short chunks (median \R{data.brightmedlo} to \R{data.brightmedhi} words per domain), where the exact words of earlier answers pick the right chunk, while StackExchange passages are longer, self-contained answers (\R{data.semedlo} to \R{data.semedhi} words) that suit a semantic match.
 
 \paragraph{Threats to validity.}
-The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every selection here used training folds. Novelty is measured lexically. Judgements are sparse, so absolute scores understate quality and some differences reflect which passages were judged. Only \R{data.shared} passage is shared across the split, but conversations in a domain share topics. Our BM25 analyser approximates Lucene's. The dense gap between training and development is unexplained. \R{man.limittext} All conclusions concern English questions in these domains and one way of building conversations.
+The development split was examined in our first assignment, so it is a reused benchmark, and our choices may still reflect that earlier look even though every selection here used training folds. Novelty is measured lexically. Judgements are sparse, so absolute scores understate quality and some differences reflect which passages were judged. Only \R{data.shared} passage is shared across the split, but conversations in a domain share topics. Our BM25 analyser approximates Lucene's. The dense gap between training and development is unexplained. The fine-tuned encoder was trained once, so its results carry training noise we did not measure, and the linear heads are convex, so their low seed variation is expected. \R{man.limittext} All conclusions concern English questions in these domains and one way of building conversations.
 
 \section{Conclusion and Future Work}
 
-We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-track 2a. It improves on BM25 + history by less than our practical threshold (P1) and does not improve on a pairwise ranker without its history features (P3); the answers in the history (A7) and task-specific fine-tuning of dense retrieval (A10) are what matter. Four next steps follow. A cross-fitted fine-tuned encoder, one per fold, would let its candidates be used without leakage and raise the recall ceiling of every re-ranker. Turns with a genuine change of focus need a semantic signal, such as a question rewritten by a language model, and the strict drift proxy shows where to test it. The source split of the fine-tuned encoder suggests a source-aware mix of dense and lexical retrieval, selected on cross-fitted training folds rather than on development data. Pooling and judging the top results of several systems would measure how much error is annotation sparsity.
+We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-track 2a. It improves on BM25 + history by less than our practical threshold (P1) and does not improve on a pairwise ranker without its history features (P3); the answers in the history (A7), partly a product of how the conversations were built, and task-specific fine-tuning of dense retrieval (A10) are what matter. Four next steps follow. A cross-fitted fine-tuned encoder, one per fold, would let its candidates be used without leakage and raise the recall ceiling of every re-ranker. Turns with a genuine change of focus need a semantic signal, such as a question rewritten by a language model, and the strict drift proxy shows where to test it. The source split of the fine-tuned encoder suggests a source-aware mix of dense and lexical retrieval, selected on cross-fitted training folds rather than on development data. Pooling and judging the top results of several systems would measure how much error is annotation sparsity.
 
 
 \bibliography{refs}
@@ -258,12 +251,21 @@ We ran the full protocol for a novelty-gated history re-ranker on RETECO sub-tra
 \section{Features}
 \label{app:features}
 
-The base features reconstruct the feature families of our first assignment under one definition per feature: the raw and maximum-normalised BM25 + history score, the reciprocal BM25 + history rank, the share of query and history IDF mass present in the passage, the normalised current-question BM25 score, the share of current-question terms present, the normalised BM25 score for the two most recent earlier questions, the logarithm of one plus the number of history-only terms matched, the logarithm of one plus the passage length in words, a pronoun cue multiplied by the current-question score and by the history-only match, and the logarithm of one plus the turn index multiplied by the current-question score. The three history features are defined in the method section. No identifier pattern is ever a feature.
+The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those of Tables~\ref{tab:ablation} and~\ref{tab:coef}. They are the raw and maximum-normalised BM25 + history score (\texttt{bm25}, \texttt{bm25\_norm}), the reciprocal BM25 + history rank (\texttt{recip\_rank}), the share of query and history IDF mass present in the passage (\texttt{idf\_cov}), the normalised current-question BM25 score (\texttt{bm25\_cur\_norm}), the share of current-question terms present (\texttt{term\_cov}), the normalised BM25 score for the two most recent earlier questions (\texttt{bm25\_prevq\_norm}), the logarithm of one plus the number of history-only terms matched (\texttt{hist\_match\_log}), the logarithm of one plus the passage length in words (\texttt{doc\_len\_log}), a pronoun cue multiplied by the current-question score and by the history-only match (\texttt{ana\_x\_cur}, \texttt{ana\_x\_hist}), and the logarithm of one plus the turn index multiplied by the current-question score (\texttt{depth\_x\_cur}). The three history features (\texttt{prior}, \texttt{gated\_prior}, \texttt{drift\_match}) are defined in the method section. No identifier pattern is ever a feature.
 
 \section{Additional Results}
 \label{app:results}
 
-Table~\ref{tab:domains} gives nDCG@10 per domain for the main systems, with the BRIGHT domains first. Table~\ref{tab:coef} gives the standardised weights of \sys{} and their spread across seeds. Table~\ref{tab:folds} gives the $\lambda$ chosen for each learned head on the training folds, with its out-of-fold score. Table~\ref{tab:gap} compares training and development scores for systems that were never fitted on either split, and Table~\ref{tab:cost} gives the measured run times and GPU hours. Figure~\ref{fig:novelty} breaks nDCG@10 down by the lexical novelty of the question.
+Table~\ref{tab:domains} gives nDCG@10 per domain for the main systems, with the BRIGHT domains first. Table~\ref{tab:coef} gives the standardised weights of \sys{} and their spread across seeds. Table~\ref{tab:folds} gives the $\lambda$ chosen for each learned head on the training folds, with its out-of-fold score. Table~\ref{tab:gap} compares training and development scores for systems that were never fitted on either split, and Table~\ref{tab:cost} gives the measured run times and GPU hours. Figure~\ref{fig:novelty} breaks nDCG@10 down by the lexical novelty of the question; like Figure~\ref{fig:depth}, it averages over turns, not domains, so its values differ from the domain-macro tables. By lexical novelty bin, \sys{} has \R{wl.bins} against the classical LR. The smallest $\lambda$ in the grid, \R{lam.min}, was chosen for \R{lam.nmin} of the \R{lam.n} heads in Table~\ref{tab:folds}, so a wider grid might move these fits slightly. Finally, the history carries the gold vocabulary: on training turns after the first, the best gold passage shares \R{data.ovq} distinct analysed terms with the question alone and \R{data.ovqh} with the question plus the history.
+
+Figure~\ref{fig:robust} gives the robustness grid that Section~\ref{sec:errors} summarises.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_robustness}
+\caption{Robustness of the primary comparisons: \sys{} minus each comparator, multiplied by \R{rob.scale}, per seed, source, turn position, novelty bin and metric. Blue: \sys{} better; red: worse. Cells marked with an asterisk have fewer than \R{rob.minn} turns and are descriptive only.}
+\label{fig:robust}
+\end{figure}
 
 \input{../tables/tab_domains}
 \input{../tables/tab_coef}
@@ -285,29 +287,47 @@ Table~\ref{tab:domains} gives nDCG@10 per domain for the main systems, with the 
 \section{Reproducibility}
 \label{app:repro}
 
-Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 development scores reproduce on every turn (\R{repro.cur}, \R{repro.hist} and \R{repro.prevq} for the three query views) when exact score ties are ordered by document identifier, the trec\_eval convention that assignment used. Our runs keep corpus order for exact ties, as the Assignment~2 protocol specifies. This changes \R{repro.tieturns} turns in \R{repro.tieconvs} conversations of \R{repro.tiedoms}, whose tied passages repeat each other's text, and is why S2 scores \R{repro.histrun} rather than \R{repro.hist}. Re-running the first assignment's logistic-regression re-ranker with its own settings (scikit-learn, $C=\R{repro.ltrC}$, history top~\R{cfg.candk}) reproduces its development score of \R{repro.ltr} and its coefficients to three decimals. S4b is our version of that model within this study's protocol: the same features and candidates, with $\lambda=\R{S4b.lambda}$ chosen on our training folds and our own solver; it scores \R{S4b.ndcg10}. The Drones pilot of the second assignment, re-run through the merged code, reproduces with \R{pilot.bytes} of \R{pilot.compared} run files byte-identical and no metric difference in any system. The repository holds the configurations, the fold definitions, the input hashes, every TREC run, the per-turn metrics, the linear-head checkpoints and the scripts that regenerate each table and figure; the fine-tuned encoder stays on the Modal volume and is regenerated by one documented step.
+Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 development scores reproduce on every turn (\R{repro.cur}, \R{repro.hist} and \R{repro.prevq} for the three query views) when exact score ties are ordered by document identifier, the trec\_eval convention that assignment used. Our runs keep corpus order for exact ties, as the Assignment~2 protocol specifies. This changes \R{repro.tieturns} turns in \R{repro.tieconvs} conversations of \R{repro.tiedoms}, whose tied passages repeat each other's text, and is why S2 scores \R{repro.histrun} rather than \R{repro.hist}. Re-running the first assignment's logistic-regression re-ranker with its own settings (scikit-learn, $C=\R{repro.ltrC}$, history top~\R{cfg.candk}) reproduces its development score of \R{repro.ltr} and its coefficients to three decimals. S4b is our version of that model within this study's protocol: the same features and candidates, with $\lambda=\R{S4b.lambda}$ chosen on our training folds and our own solver; it scores \R{S4b.ndcg10}. The Drones pilot of the second assignment, re-run through the merged code, reproduces with \R{pilot.bytes} of \R{pilot.compared} run files byte-identical and no metric difference in any system. The repository holds the configurations, the fold definitions, the input hashes, every TREC run, the per-turn metrics, the linear-head checkpoints and the scripts that regenerate each table and figure; the fine-tuned encoder stays on the Modal volume and is regenerated by one documented step. The code is at \url{https://github.com/Ali-Sherazii/reteco_2a} (branch \texttt{a3-final}, tag \texttt{a3-submission}), and Table~\ref{tab:settings} lists the settings of every system.
 
 \section{Deviations from the Protocol}
 \label{app:dev}
 
-Table~\ref{tab:dev} lists the departures from the Assignment~2 protocol, \R{dev.n} in all, with their likely effects. The repository's deviation file gives the details and the evidence for each.
+Table~\ref{tab:dev} lists the departures from the Assignment~2 protocol, \R{dev.n} in all, with the reason for each and its likely effect. The repository's deviation file gives the details and the evidence.
 
-\begin{table}[h!]
+\begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}p{0.5cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.85cm}@{}}\toprule
- & Departure & Effect\\\midrule
-D1 & One BM25 index for both assignments' configurations & Assignment~2 pilot reproduces with byte-identical runs\\
-D2 & Order-independent sum in the IDF-coverage feature & Same pilot check\\
-D3 & First assignment's analyser and query weighting, chosen on training turns & Stronger first stage; development split not used\\
-D4 & Fine-tuning epoch count chosen on one inner fold, not five & Noisier choice; development split not used\\
-D5 & Fine-tuned encoder not used as a candidate source for \sys{} & Avoids in-sample candidates; no claim made\\
-D6 & Query rewriting and re-ranking with a language model not run & Left for future work\\
-D7 & Error labels from two members labelling blind; a draft-review plan withdrawn before use & \R{man.deveffect}\\
+\begin{tabular}{@{}p{0.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}\toprule
+ & Departure & Reason & Effect\\\midrule
+D1 & One BM25 index for both assignments' configurations & The plan requires one BM25 and one evaluator for every system & Assignment~2 pilot reproduces with byte-identical runs\\
+D2 & Order-independent sum in the IDF-coverage feature & The original summed over a set, whose order changes between processes & Same pilot check\\
+D3 & First assignment's analyser and query weighting & A rule agreed before any run: keep the configuration that is stronger on training turns & Stronger first stage; development split not used\\
+D4 & Fine-tuning epoch count chosen on one inner fold, not five & Five-fold selection would need many more full-corpus encodings than the GPU budget allowed & Noisier choice; development split not used\\
+D5 & Fine-tuned encoder not used as a candidate source for \sys{} & It was trained on all training conversations, so its training candidates are in-sample & No claim about \sys{} on dense candidates\\
+D6 & Query rewriting and re-ranking with a language model not run & No API budget; the plan kept them off unless the team asked & Left for future work\\
+D7 & Error labels from two members labelling blind; a draft-review plan withdrawn before use & A reviewer who sees the drafts is anchored by them & \R{man.deveffect}\\
 \bottomrule
 \end{tabular}
 \caption{Departures from the Assignment~2 protocol, as logged in the repository's \texttt{DEVIATIONS.md}.}
 \label{tab:dev}
-\end{table}
+\end{table*}
+
+\FloatBarrier
+
+\section{Settings}
+\label{app:settings}
+
+Table~\ref{tab:settings} gives the settings needed to rerun every system.
+
+\input{../tables/tab_settings}
+
+\FloatBarrier
+
+\section{Error Categories}
+\label{app:rules}
+
+Table~\ref{tab:rules} gives the exact rule for each error category of Table~\ref{tab:errors}.
+
+\input{../tables/tab_rules}
 
 \FloatBarrier
 

@@ -30,7 +30,7 @@ _spec = importlib.util.spec_from_file_location("check_table6", ROOT / "analysis"
 ct = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ct)
 
-FIRST_PICKS = {"history_drift": 11, "duplicate_text_miss": 7, "vocabulary_gap": 54, "plausible_unjudged": 42}
+FIRST_PICKS = {"duplicate_text_miss": 7, "vocabulary_gap": 54, "plausible_unjudged": 42}
 FIRST_DEMO_DRIFT = "drones|ex_2662_turn_4"
 
 
@@ -71,7 +71,10 @@ def build(T, key, qid, how):
             "shown_gold": {"id": g, "text": snip(docs[g])},
             "gold": [{"id": gg, "text": snip(docs[gg])} for gg in sorted(gold)],
             "drift_pr_top3": [{"id": dd, "gold": dd in gold, "text": snip(docs[dd])} for dd in x["top10"][:3]],
-            "drift_pr_first_gold_rank": next((i for i, dd in enumerate(x["top10"], 1) if dd in gold), None)}
+            "drift_pr_first_gold_rank": next((i for i, dd in enumerate(x["top10"], 1) if dd in gold), None),
+            **({"e5_overlap": ct.e5_overlap(x), "e5_threshold": T.e5_threshold} if code == "E5" else {}),
+            **({"earlier_turns_with_shown_passage": sorted(t for t, g in x["earlier"].items() if d in g)}
+               if code == "E3" else {})}
 
 
 def pick(T, key, first, pool, what):
@@ -106,6 +109,9 @@ def main():
             ex[key]["draft_label"], ex[key]["draft_reason"] = r["draft_label"], r["draft_reason"]
     pool = [q for q, f in T.failures.items() if f["primary"] == "E3" and f["domain"] in ct.DEMO_DOMAINS]
     ex["history_drift_demo"] = pick(T, "history_drift_demo", FIRST_DEMO_DRIFT, pool, "meets the E3 rule")
+    # one history-drift case everywhere: the paper's row is the demo's case
+    ex["history_drift"] = {**ex["history_drift_demo"],
+                           "how": "same turn as the demo's history-drift case: " + ex["history_drift_demo"]["how"]}
     out = {"note": "E2, E3 and E5 rows meet their automatic rules (analysis/check_table6.py). The plausible-"
                    "unjudged row is a draft reading by the coding assistant, not checked by a team member.",
            "examples": ex}

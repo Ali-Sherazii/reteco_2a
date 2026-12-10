@@ -95,9 +95,9 @@ SYS = {"S1_bm25_current": "S1 BM25, current question", "S2_bm25_history": "S2 BM
        "S3_bm25_prev_questions": "S3 BM25 + earlier questions", "S4_classical_lr": "S4 Classical LR (12)",
        "S4b_classical_lr_hist100": "S4b Classical LR (12), hist.\\ top 100",
        "S5_pairwise_base": "S5 Pairwise base (12)", "S6_pointwise_all": "S6 Pointwise-all (15)",
-       "S7_drift_pr": "S7 \\sys{} (15)", "S8_e5_current": "S8 E5 frozen, current", "S8_e5_history": "S8 E5 frozen + history",
-       "S9_rrf_bm25_e5": "S9 RRF (S2, S8 + history)", "S10_ce_minilm": "S10 MiniLM CE over S9 top 50",
-       "S11_e5ft_current": "S11 E5 fine-tuned, current", "S11_e5ft_history": "S11 E5 fine-tuned + history"}
+       "S7_drift_pr": "S7 \\sys{} (15)", "S8_e5_current": "S8c E5 frozen, current", "S8_e5_history": "S8h E5 frozen + history",
+       "S9_rrf_bm25_e5": "S9 RRF (S2, S8h)", "S10_ce_minilm": "S10 MiniLM cross-encoder, S9 top 50",
+       "S11_e5ft_current": "S11c E5 fine-tuned, current", "S11_e5ft_history": "S11h E5 fine-tuned + history"}
 SHORT = {"S1_bm25_current": "S1", "S2_bm25_history": "S2", "S3_bm25_prev_questions": "S3", "S4_classical_lr": "S4",
          "S4b_classical_lr_hist100": "S4b", "S5_pairwise_base": "S5", "S6_pointwise_all": "S6", "S7_drift_pr": "S7",
          "S8_e5_current": "S8c", "S8_e5_history": "S8h", "S9_rrf_bm25_e5": "S9", "S10_ce_minilm": "S10",
@@ -206,7 +206,7 @@ def data_tables():
     L += ["\\midrule", f"All & & {num(t['passages'])} & {100 * a['duplicate_share_total']:.1f} & {t['train_conversations']} / "
           f"{t['dev_conversations']} & {num(t['train_scored_turns'])} / {t['dev_scored_turns']} & {f3(m['dev']['candidate_recall'])}\\\\",
           "\\bottomrule\\end{tabular}",
-          "\\caption{Data audit of the eleven Track~2 domains (RETECO v1.1). Dup.\\ \\%: passages whose lower-cased, "
+          "\\caption{Data audit of the eleven domains of sub-track 2a (RETECO v1.1, Track~2). Dup.\\ \\%: passages whose lower-cased, "
           "whitespace-normalised text repeats an earlier passage. Cand.\\ recall: share of gold passages inside the "
           "union candidate set $C_t$ (macro average in the last row); it bounds every re-ranker.}\\label{tab:data}",
           "\\end{table*}"]
@@ -247,7 +247,8 @@ def main_tables():
           "\\caption{Official dev split (a reused benchmark), domain-macro averages. Learned systems: mean over three seeds; "
           "SD is the sample SD of nDCG@10 over seeds, shown to four decimals (an SD of 0.0000 means identical rankings, not zero "
           "uncertainty). Bold: best in the column at the precision shown, ties included. Re-rankers S4--S7 order the union "
-          "candidates $C_t$ except S4b.}\\label{tab:main}", "\\end{table}"]
+          "candidates $C_t$ except S4b; numbers in brackets are feature counts; c and h mark the current-question and "
+          "with-history variants.}\\label{tab:main}", "\\end{table}"]
     write("tab_main", L, scale="\\columnwidth")
     # per-domain (appendix, four decimals)
     cols = ["S2_bm25_history", "S4_classical_lr", "S5_pairwise_base", "S7_drift_pr", "S8_e5_history", "S9_rrf_bm25_e5",
@@ -349,7 +350,7 @@ def ablation_table():
     label = {"A1_no_prior": "prior, gated prior", "A2_no_drift": "gated prior, drift match", "A3_prior_no_gating": "gated prior",
              "A4_pairwise_base": "all three new features", "A5_pointwise_all": "pairwise $\\to$ pointwise loss",
              "A6_no_length": "length feature", "A7_no_answers": "answers in history", "A8_history_candidates": "current-question branch",
-             "A9_unweighted_pairs": "domain/query weights", "A10_frozen_vs_finetuned_e5": "E5 fine-tuning (S11 vs S8)"}
+             "A9_unweighted_pairs": "domain/query weights", "A10_frozen_vs_finetuned_e5": "E5 fine-tuning (S11h vs S8h)"}
     for aid, r in ab.items():
         k = aid.split("_")[0]
         put(f"{k}.delta", sg(r["delta_a_minus_b"]))
@@ -369,7 +370,10 @@ def ablation_table():
           "\\caption{Ablations. Hypotheses were registered before any ablation was fitted (\\texttt{results/ablations.json}). "
           "$\\Delta$ is \\sys{} minus the ablation on dev nDCG@10 (A10: S11 minus S8), so a positive value means the removed "
           "part helped. Paired conversation sign-flip test stratified by domain, Holm-corrected over the ten ablations; "
-          "``supported'' requires $p_\\mathrm{Holm}<0.05$ and $\\Delta\\ge0.01$. A4 and A5 are S5 and S6. Differences to four decimals.}\\label{tab:ablation}",
+          "``supported'' requires $p_\\mathrm{Holm}<0.05$ and $\\Delta\\ge0.01$. The intervals are unadjusted bootstrap "
+          "intervals over conversations, so one can exclude zero while the corrected test does not reject (A5, A8). A4 and "
+          "A5 are S5 and S6, so A4 is the comparison P3; A1 differs from A4 only beyond four decimals. A7 changes both the "
+          "candidates and their order, and the two parts are not separated.}\\label{tab:ablation}",
           "\\end{table*}"]
     write("tab_ablation", L, scale="\\textwidth")
     a = ab
@@ -413,9 +417,11 @@ def error_tables():
                  f"{bs.get(k, 0)} / {se.get(k, 0)}\\\\")
     L.append(f"E7 & None of E1--E5 & -- & {o['primary_counts'].get('E7', 0)} & {bs.get('E7', 0)} / {se.get('E7', 0)}\\\\")
     L += ["\\bottomrule\\end{tabular}",
-          f"\\caption{{Automatic error categories for the {o['failures']} failing dev turns of \\sys{{}} (seed 42; nDCG@10 $<$ 0.5), "
-          "defined before any example was read. Flags can co-occur; the primary category is the first match in the order "
-          "E1--E5. E6 (plausible but unjudged) needs a reader.}\\label{tab:errors}", "\\end{table}"]
+          f"\\caption{{Automatic error categories for the {o['failures']} failing dev turns of \\sys{{}} (seed 42; nDCG@10 $<$ 0.5, "
+          "the failure threshold of our first assignment), defined before any example was read; the exact rules are in "
+          "Appendix~\\ref{app:rules}. Flags can co-occur; the primary category is the first match in the order E1--E5. E6 "
+          "(plausible but unjudged) needs a reader. E1--E7 are error codes, unrelated to the E5 encoder.}\\label{tab:errors}",
+          "\\end{table}"]
     write("tab_errors", L)
     rows = list(csv.DictReader(open(ROOT / "analysis" / "manual_sample.csv", encoding="utf-8")))
     cnt = Counter(r["draft_label"] for r in rows)
@@ -526,15 +532,26 @@ def examples_table():
     for k, nm in order:
         e = ex[k]
         top, gold = e["shown_system"], e["shown_gold"]
-        cut = lambda t, n=190: tex(t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " ...")  # noqa: E731
+        cut = lambda t, n=150: tex(t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " ...")  # noqa: E731
+        why = {
+            "success": f"Gold at rank {top['rank']}; BM25 + history scores {f3(e['ndcg10']['S2_bm25_history'])}.",
+            "history_drift": (f"Rank {top['rank']} was gold for turn "
+                              f"{', '.join(map(str, e.get('earlier_turns_with_shown_passage', [])))}; this turn's gold is new."),
+            "duplicate_text_miss": f"Rank {top['rank']} has the gold text under another identifier.",
+            "vocabulary_gap": (f"The best gold passage shares {e.get('e5_overlap')} terms with question and history "
+                               f"(rule: fewer than {e.get('e5_threshold', 0):.0f})."),
+            "plausible_unjudged": "Draft reading: the top passage seems to answer the turn but is not judged.",
+        }[k]
         L.append(f"{nm} ({DOM[e['domain']]}, turn {e['turn']}; nDCG {f3(e['ndcg10']['S7_drift_pr_seed42'])}) & "
-                 f"{cut(e['question'], 160)} & (rank {top['rank']}{', gold' if top['gold'] else ''}) {cut(top['text'])} & "
+                 f"{cut(e['question'], 130)} & (rank {top['rank']}{', gold' if top['gold'] else ''}) {cut(top['text'])} & "
                  f"{cut(gold['text'])}\\\\")
+        L.append(f"\\multicolumn{{4}}{{l}}{{\\emph{{Why:}} {why}}}\\\\[2pt]")
         put(f"ex.{k}.ndcg", f3(e["ndcg10"]["S7_drift_pr_seed42"]))
         put(f"ex.{k}.bm25", f3(e["ndcg10"]["S2_bm25_history"]))
     L += ["\\bottomrule\\end{tabular}",
           "\\caption{Representative dev turns (\\sys{}, seed 42). The success case is chosen by a rule (largest gain over S2 "
-          "among Drones and Politics turns with nDCG@10 $\\ge$ 0.8). The E2, E3 and E5 rows meet their automatic rules, and "
+          "among turns with nDCG@10 $\\ge$ 0.8 in Drones and Politics, the two domains of the demo), and the E3 row is the "
+          "demo's history-drift case. The E2, E3 and E5 rows meet their automatic rules, and "
           "the passages shown are the ones the rule refers to (for E2, a duplicate and its gold twin). The E6 row is a draft "
           "reading by the coding assistant, not checked by a team member. Passages are shortened.}\\label{tab:examples}",
           "\\end{table*}"]
@@ -555,7 +572,9 @@ def comparison_table():
          f"Organisers' BM25, current & direct & {f3(o['current_turn']['dev'])} & {f3(mt['S1_bm25_current']['ndcg10']['mean'])}\\\\",
          f"Organisers' BM25 + history & direct & {f3(o['with_history']['dev'])} & {f3(mt['S2_bm25_history']['ndcg10']['mean'])}\\\\",
          f"RECOR BM25 + history & approximate & {f3(rc['bm25']['history'])} & {f3(mt['S2_bm25_history']['ndcg10']['mean'])}\\\\",
-         f"RECOR E5 + history & approximate & {f3(rc['e5']['history'])} & {f3(mt['S8_e5_history']['ndcg10']['mean'])}\\\\",
+         f"RECOR E5 + history (ours frozen, S8h) & approximate & {f3(rc['e5']['history'])} & {f3(mt['S8_e5_history']['ndcg10']['mean'])}\\\\",
+         f"RECOR E5 + history (ours fine-tuned, S11h) & approximate & {f3(rc['e5']['history'])} & "
+         f"{f3(mt['S11_e5ft_history']['ndcg10']['mean'])}\\\\",
          "BRIGHT (single-turn) & not comparable & -- & --\\\\",
          "Hidden test / leaderboard & none & -- & --\\\\",
          "\\bottomrule\\end{tabular}",
@@ -648,7 +667,7 @@ def gap_table():
     put("gap.S2", sg(gp["S2_bm25_history"]["gap_train_minus_dev"]))
     put("gap.S2p", pval(gp["S2_bm25_history"]["perm_p_two_sided"]))
     L += ["\\bottomrule\\end{tabular}",
-          "\\caption{Train minus dev nDCG@10 for systems that never saw either split, with A1's conversation-level "
+          "\\caption{Train minus dev nDCG@10 for systems that never saw either split, with our first assignment's conversation-level "
           "permutation test (1{,}000 permutations within domains, seed 13). Dom.\\ $+$: domains with a positive gap.}"
           "\\label{tab:gap}", "\\end{table}"]
     write("tab_gap", L)
@@ -683,6 +702,86 @@ def reproduction_macros():
     put("dev.nword", words.get(len(ids), str(len(ids))))
     put("dev.last", ids[-1])
     put("pilot.drift", f"{pil['table6']['proposed']['new_mean']:.4f}")
+
+
+def appendix_tables():
+    """Appendix: the exact error rules (from the rubric fixed before any failure was read), the settings needed to
+    reproduce the runs (from configs/ and results/env.json), and two facts the review asked to see."""
+    rows = [l for l in (ROOT / "analysis" / "error_rubric.md").read_text(encoding="utf-8").splitlines()
+            if re.match(r"^\| E\d \|", l)]
+    L = ["\\begin{table*}[t]\\centering\\small",
+         "\\begin{tabular}{l>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{11.6cm}}\\toprule",
+         "Code & Category & Rule\\\\\\midrule"]
+    for l in rows:
+        code, cat, rule = [c.strip() for c in l.strip().strip("|").split("|")]
+        rule = rule.replace("`", "").replace("(A1 analyser)", "(the first assignment's analyser)")
+        rule = tex(rule.replace("·", "XMULTX").replace("C_t", "XCTX"))
+        rule = rule.replace("XMULTX", "$\\cdot$").replace("XCTX", "$C_t$")
+        L.append(f"{code} & {tex(cat)} & {rule}\\\\")
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Error categories, as fixed in \\texttt{analysis/error\\_rubric.md} before any failure was read. They "
+          "are applied to the failing dev turns of \\sys{} (seed 42). E1--E7 are error codes, unrelated to the E5 "
+          "encoder.}\\label{tab:rules}", "\\end{table*}"]
+    write("tab_rules", L)
+
+    cfg, dense, ft = C("configs/main.json"), C("configs/dense.json"), C("configs/finetune.json")
+    env = J("env.json")
+    hw, pk = env["local_cpu_runs"]["hardware"], env["local_cpu_runs"]["packages"]
+    gpu = env["modal_gpu_runs"]
+    pins = dict(p.split("==") for p in gpu["pinned_requirements"] if "==" in p)
+    epochs = J("gpu/finetune_select.json")["chosen_epochs"]
+    import inspect
+    from src.retrieval import BM25Index
+    sig = inspect.signature(BM25Index.__init__).parameters
+    k1, b = sig["k1"].default, sig["b"].default
+    items = [
+        ("BM25", f"$k_1={k1}$, $b={b}$ with our first assignment's analyser: lower-casing, "
+                 "stop-word removal and Porter stemming, with Lucene-style query term weighting. Exact score ties keep "
+                 "corpus order."),
+        ("Candidates", f"Union of the BM25 current-question and BM25 + history top {cfg['candidate_k']} (Eq.~1)."),
+        ("Linear heads", f"L-BFGS-B, at most {cfg['max_iterations']} iterations; $\\lambda$ from "
+                         f"\\{{{', '.join(str(x) for x in cfg['lambda_grid'])}\\}} chosen on the training folds; seeds "
+                         f"{', '.join(str(x) for x in cfg['seeds'])}; per gold passage {cfg['hard_negatives']} hard and "
+                         f"{cfg['random_negatives']} random negatives."),
+        ("Dense (S8)", f"\\texttt{{{gpu['models']['dense']['model']}}} at revision "
+                       f"\\texttt{{{gpu['models']['dense']['revision'][:8]}}}; prefixes ``query: '' and ``passage: ''; at "
+                       f"most {dense['max_seq_len']} tokens; S8h's query is the current question plus the newest history "
+                       "that fits."),
+        ("Fusion (S9)", f"Reciprocal rank fusion of S2 and S8h, $k={dense['rrf_k']}$, depth {dense['rrf_depth']}."),
+        ("Cross-encoder (S10)", f"\\texttt{{{gpu['models']['ce']['model']}}} at revision "
+                                f"\\texttt{{{gpu['models']['ce']['revision'][:8]}}}; re-ranks the S9 top {dense['ce_k']} "
+                                f"with the current question plus the newest history within {dense['ce_query_tokens']} "
+                                "tokens; lower S9 ranks follow."),
+        ("Fine-tuning (S11)", f"InfoNCE with scale {ft['scale']:g}, AdamW, learning rate {ft['lr']:g}, batch "
+                              f"{ft['batch_size']}, weight decay {ft['weight_decay']:g}, warm-up "
+                              f"{int(100 * ft['warmup_fraction'])}\\%, at most {ft['max_epochs']} epochs"
+                              + (f" ({epochs} chosen on training fold 0)" if epochs else "") +
+                              f", seed {ft['ft_seed']}, one training run; one hard negative per example from the top "
+                              f"{ft['hard_negatives_from']['S2_bm25_history']} of S2 and of S8h, plus in-batch "
+                              "negatives; gold passages and their duplicates are never negatives."),
+        ("Hardware", f"CPU steps on a Windows laptop ({tex(hw['processor'])}, {hw['logical_cpus']} logical CPUs, "
+                     f"{hw['ram_gb']:g} GB RAM); GPU steps on one {gpu['gpu']} on Modal ({gpu['container']})."),
+        ("Software", f"Python {hw['python']}; numpy {pk['numpy']}, scipy {pk['scipy']}, scikit-learn {pk['scikit-learn']}, "
+                     f"nltk {pk['nltk']}, pytrec-eval {pk['pytrec-eval-terrier']}; torch {pins.get('torch', '?')}, "
+                     f"sentence-transformers {pins.get('sentence-transformers', '?')} (\\texttt{{requirements.txt}})."),
+        ("Code", "\\url{https://github.com/Ali-Sherazii/reteco_2a}, branch \\texttt{a3-final}, tag \\texttt{a3-submission}."),
+    ]
+    L = ["\\begin{table*}[t]\\centering\\small",
+         "\\begin{tabular}{l>{\\raggedright\\arraybackslash}p{13.6cm}}\\toprule", "Component & Setting\\\\\\midrule"]
+    L += [f"{a} & {b}\\\\" for a, b in items]
+    L += ["\\bottomrule\\end{tabular}",
+          "\\caption{Settings needed to reproduce the runs, read from \\texttt{configs/} and \\texttt{results/env.json}.}"
+          "\\label{tab:settings}", "\\end{table*}"]
+    write("tab_settings", L)
+
+    fv = J("stats/fold_variation.json")["systems"]
+    lo = min(cfg["lambda_grid"])
+    put("lam.min", str(lo))
+    put("lam.nmin", str(sum(v["lambda"] == lo for v in fv.values())))
+    put("lam.n", str(len(fv)))
+    wl = J("errors/win_loss.json")["by_novelty"]
+    names = {"[0,0.25)": "[0, 0.25)", "[0.25,0.5)": "[0.25, 0.5)", "[0.5,0.75)": "[0.5, 0.75)", "[0.75,1]": "[0.75, 1]"}
+    put("wl.bins", "; ".join(f"{v['better']} better and {v['worse']} worse turns in {names[k]}" for k, v in wl.items()))
 
 
 def slide_macros():
@@ -738,6 +837,7 @@ def main():
     cost_table()
     gap_table()
     reproduction_macros()
+    appendix_tables()
     slide_macros()
     unsigned_macros()
     lines = ["% Generated by scripts/make_tables.py from results/ -- do not edit by hand.",

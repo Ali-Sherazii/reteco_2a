@@ -5,11 +5,11 @@ Frozen system & Train & Dev & Gap & $p$ & Dom.\ $+$\\\midrule
 S1 BM25, current question & 0.188 & 0.186 & +0.003 & 0.882 & 5/11\\
 S2 BM25 + history & 0.464 & 0.455 & +0.008 & 0.659 & 7/11\\
 S3 BM25 + earlier questions & 0.312 & 0.304 & +0.008 & 0.736 & 5/11\\
-S8 E5 frozen, current & 0.161 & 0.132 & +0.028 & 0.045 & 7/11\\
-S8 E5 frozen + history & 0.354 & 0.293 & +0.061 & 0.009 & 10/11\\
-S9 RRF (S2, S8 + history) & 0.464 & 0.435 & +0.029 & 0.209 & 8/11\\
-S10 MiniLM CE over S9 top 50 & 0.396 & 0.359 & +0.037 & 0.079 & 9/11\\
+S8c E5 frozen, current & 0.161 & 0.132 & +0.028 & 0.045 & 7/11\\
+S8h E5 frozen + history & 0.354 & 0.293 & +0.061 & 0.009 & 10/11\\
+S9 RRF (S2, S8h) & 0.464 & 0.435 & +0.029 & 0.209 & 8/11\\
+S10 MiniLM cross-encoder, S9 top 50 & 0.396 & 0.359 & +0.037 & 0.079 & 9/11\\
 \bottomrule\end{tabular}
 \end{adjustbox}
-\caption{Train minus dev nDCG@10 for systems that never saw either split, with A1's conversation-level permutation test (1{,}000 permutations within domains, seed 13). Dom.\ $+$: domains with a positive gap.}\label{tab:gap}
+\caption{Train minus dev nDCG@10 for systems that never saw either split, with our first assignment's conversation-level permutation test (1{,}000 permutations within domains, seed 13). Dom.\ $+$: domains with a positive gap.}\label{tab:gap}
 \end{table}

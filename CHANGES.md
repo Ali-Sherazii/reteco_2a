@@ -138,3 +138,49 @@ commits; see `git log a3..a3-final`.
 The unnumbered "Use of AI Assistance" section (after the conclusion) and the matching line on the
 last slide were removed on 2026-12-10. The error-analysis text still says that the draft labels
 were written by Claude Code, because that describes how those labels were made.
+
+## 7. Independent grading pass
+
+A fresh reviewer graded the paper and the handout slides against the brief alone and listed ten
+weak points. Fixed (no new experiments, no new choices on dev):
+
+- **Claims scoped to the evidence.** The abstract and conclusion now say history helps through
+  the earlier answers, "partly an artifact of how the conversations were built", and "not through
+  lexical-novelty gating" (before: "not through a learned decision about when to forget it").
+  Slides 9, 18 and 19 now call the P1 gain "consistent but negligible" (before: "reliably",
+  "real but small"). Section 8 hedges the cause of the gap to the organisers' BM25 ("most likely")
+  and says fine-tuning lifts E5 above RECOR's figure (before: "closes most of the difference").
+  Table 7 adds the fine-tuned E5 row.
+- **Error analysis.** Exact rules for E1-E7 in a new appendix table (from
+  `analysis/error_rubric.md`); captions say where the 0.5 failure threshold comes from and that
+  E1-E7 are error codes, not the E5 encoder. Table 6 gains a "Why" line per row derived from the
+  rule, and its history-drift row is now the demo's drift case, so paper, slides and demo show
+  one drift example. Slide 14 shows that drift case instead of the unverified draft case.
+- **A7 confound and reliability.** The text says A7 mixes lost candidates with a changed order;
+  the threats paragraph says the fine-tuned encoder was trained once and that low seed variation
+  of convex linear heads is expected. "Seeds change any score by at most" is now "seed standard
+  deviation" (it is an SD).
+- **Statistics.** Table 4's caption explains why an unadjusted bootstrap interval can exclude zero
+  while the Holm-corrected test does not reject (A5, A8), that A4 is the comparison P3, and that A1
+  differs from A4 only beyond four decimals (0.000129 against 0.000133; not a copy error).
+  Appendix B gives win/loss counts per novelty bin and notes that Figures 2 and 5 average over
+  turns.
+- **Reproducibility.** New Appendix E (settings of every system: analyser, models and revisions,
+  cross-encoder query, fine-tuning settings, hardware, library versions, code URL and tag);
+  Table 13 gains a Reason column; Appendix B notes that the smallest lambda was chosen for 11 of
+  12 heads; Appendix A maps feature code names to their descriptions.
+- **Labels.** S8c/S8h and S11c/S11h everywhere; "A1 analysis" and "A1's test" now say "our first
+  assignment"; Figure 3 and the slide chart use Table 4's ablation names; Table 1 says sub-track 2a.
+- **Slides.** P1-P3 defined on slide 7; slide 12 retitled to match its table; slide 13 uses the
+  paper's drift count (flagged, 76); new slide 17 with demo screenshots; slide 4's statistic is
+  now also in the paper (Appendix B).
+- **Layout.** To keep the examples and comparison tables in the main text within 8 pages,
+  Figure 4 (robustness grid) moved to Appendix B; the Robustness paragraph still states its
+  findings. `scripts/check_paper.py` now also fails if a main-text float lands after the main text.
+
+Left as known limitations (need new experiments or human work): the human error labels (B1,
+waiting for the team); more fine-tuning seeds for S11 (B5, new GPU runs); separating A7's
+candidate and ordering effects (B4, a new ablation variant chosen after seeing dev results, which
+the rules exclude); Holm-adjusted p-values for P1-P3 (registered with intervals and a practical
+threshold, so not added after the fact); renaming E1-E7 to avoid the clash with the E5 encoder
+(B10; captions now disambiguate instead, since the labelling sheet already uses E1-E7).

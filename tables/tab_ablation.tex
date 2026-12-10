@@ -11,8 +11,8 @@ A6 & length feature & doc\_len\_log is a shortcut. & order & +0.0020 & [-0.0006,
 A7 & answers in history & The gain comes from answer vocabulary. & cand.+ord. & +0.1423 & [+0.1174, +0.1678] & <0.001 supported\\
 A8 & current-question branch & The current-only branch recovers changed-focus evidence. & cand. & +0.0039 & [+0.0002, +0.0074] & 0.315 not supported\\
 A9 & domain/query weights & Query/domain balancing matters. & order & +0.0012 & [-0.0025, +0.0046] & 1.000 not supported\\
-A10 & E5 fine-tuning (S11 vs S8) & Adaptation fixes the query mismatch. & retriever & +0.1508 & [+0.1141, +0.1871] & <0.001 supported\\
+A10 & E5 fine-tuning (S11h vs S8h) & Adaptation fixes the query mismatch. & retriever & +0.1508 & [+0.1141, +0.1871] & <0.001 supported\\
 \bottomrule\end{tabular}
 \end{adjustbox}
-\caption{Ablations. Hypotheses were registered before any ablation was fitted (\texttt{results/ablations.json}). $\Delta$ is \sys{} minus the ablation on dev nDCG@10 (A10: S11 minus S8), so a positive value means the removed part helped. Paired conversation sign-flip test stratified by domain, Holm-corrected over the ten ablations; ``supported'' requires $p_\mathrm{Holm}<0.05$ and $\Delta\ge0.01$. A4 and A5 are S5 and S6. Differences to four decimals.}\label{tab:ablation}
+\caption{Ablations. Hypotheses were registered before any ablation was fitted (\texttt{results/ablations.json}). $\Delta$ is \sys{} minus the ablation on dev nDCG@10 (A10: S11 minus S8), so a positive value means the removed part helped. Paired conversation sign-flip test stratified by domain, Holm-corrected over the ten ablations; ``supported'' requires $p_\mathrm{Holm}<0.05$ and $\Delta\ge0.01$. The intervals are unadjusted bootstrap intervals over conversations, so one can exclude zero while the corrected test does not reject (A5, A8). A4 and A5 are S5 and S6, so A4 is the comparison P3; A1 differs from A4 only beyond four decimals. A7 changes both the candidates and their order, and the two parts are not separated.}\label{tab:ablation}
 \end{table*}

@@ -305,7 +305,7 @@ question brings a new focus. Lexical novelty of the question is the signal for t
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item $\lambda$ chosen on \R{cfg.nfolds} training folds, no dev turn used
   \item Seeds \R{cfg.seeds}; dev scored once per system
-  \item P1--P3 comparisons declared before the runs
+  \item P1--P3: \dpr{} vs S2, S4, S5, declared before the runs
 \end{itemize}
 \column{0.49\textwidth}
 \footnotesize
@@ -333,14 +333,14 @@ question brings a new focus. Lexical novelty of the question is the signal for t
   \item<1-> History lifts BM25 from \R{S1.ndcg10} to \textbf{\R{S2.ndcg10}}.
   \item<2-> Frozen dense, fusion and the cross-encoder stay below it; fine-tuned E5 gets close (\R{S11h.ndcg10}).
   \item<3-> \dpr{} scores \hl{\R{S7.ndcg10}}, the same as the pairwise base without history features.
-  \item<3-> Seeds move any learned score by at most \R{sd.max}.
+  \item<3-> Seed SD of any learned score: at most \R{sd.max}.
 \end{itemize}
 \end{columns}
 \note{History lifts BM25 a lot, and the learned re-rankers add a little on top. Dense retrieval without fine-tuning stays well below BM25 with history. Drift-PR ties the pairwise base, which has no history features at all.}
 \end{frame}
 
 % =====================================================================
-\begin{frame}[t]{\dpr{} beats BM25 + history reliably, but by under \R{cfg.threshold}}
+\begin{frame}[t]{A consistent but negligible gain over BM25 + history}
 \vspace{0.25cm}
 \centering
 \includegraphics<1| handout:0>[width=0.69\textwidth]{figs/primary_1.pdf}%
@@ -404,7 +404,7 @@ question brings a new focus. Lexical novelty of the question is the signal for t
 \small
 \begin{itemize}\setlength{\itemsep}{4pt}
   \item<1-> Cells: $\Delta \times \R{rob.scale}$, \dpr{} minus comparator; blue means \dpr{} is better.
-  \item<2-> Seeds move each difference by at most \R{rob.seedspread}.
+  \item<2-> Across seeds, each difference stays within \R{rob.seedspread}.
   \item<3-> P2: better by \R{P2.se.abs} on StackExchange, worse by \R{P2.bright.abs} on BRIGHT.
   \item<4-> P3 does not grow with novelty, where gating should help most.
 \end{itemize}
@@ -415,7 +415,7 @@ question brings a new focus. Lexical novelty of the question is the signal for t
 \end{frame}
 
 % =====================================================================
-\begin{frame}[t]{Fine-tuned E5 wins StackExchange; BM25 wins BRIGHT}
+\begin{frame}[t]{Fine-tuned E5 wins StackExchange, lexical wins BRIGHT}
 \vspace{0.15cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.62\textwidth}
@@ -459,7 +459,7 @@ Fine-tuned E5 beats BM25 + history on \R{S11h.sewins} of \R{S11h.sen} StackExcha
 \begin{itemize}\setlength{\itemsep}{3pt}
   \item<1-> \R{err.n} failing dev turns (nDCG@10 $<$ \R{cfg.failthr}): \R{err.retr} retrieval misses, \R{err.rank} ranking misses.
   \item<2-> First turns fail most often (\R{err.fail1} of \R{err.turns1}).
-  \item<3-> Strict history drift is the primary cause of \R{err.E3prim} failures.
+  \item<3-> The strict history-drift rule flags only \R{err.E3} of them.
   \item<4-> \R{man.slidebullet}
 \end{itemize}
 \vspace{0.1cm}
@@ -487,18 +487,18 @@ Fine-tuned E5 beats BM25 + history on \R{S11h.sewins} of \R{S11h.sen} StackExcha
   \scriptsize
   \textbf{Q:} In erythropoietic protoporphyria, why is it so hard to treat the disease by just giving the missing enzyme?\par\vspace{0.1cm}
   \textbf{Rank \R{ex.vocabulary_gap.rank}:} EPP is due to an inherited deficiency in the enzyme ferrochelatase \ldots\par\vspace{0.14cm}
-  {\color{muted}The top passage matches the words; the gold passage on heme synthesis holds the reason.}
+  {\color{muted}The top passage repeats the question's words; the gold passage, which explains the cause, shares few of them.}
 \end{warmcard}}
 \column{0.315\textwidth}
 \uncover<3->{\begin{warmcard}[equal height group=ex]
-  \eyebrow{Unjudged (draft reading)}\par{\scriptsize\color{muted}\R{ex.plausible_unjudged.domshort} · turn \R{ex.plausible_unjudged.turn} · \R{ex.plausible_unjudged.ndcg}}\par\vspace{0.12cm}
+  \eyebrow{History drift}\par{\scriptsize\color{muted}\R{ex.history_drift.domshort} · turn \R{ex.history_drift.turn} · \R{ex.history_drift.ndcg}}\par\vspace{0.12cm}
   \scriptsize
-  \textbf{Q:} Is there a big difference in how smooth and sharp the videos look between these Minis and other brands?\par\vspace{0.1cm}
-  \textbf{Rank \R{ex.plausible_unjudged.rank}:} First-time buyer? The DJI Mini 4K is a great starting point \ldots\par\vspace{0.14cm}
-  {\color{muted}On topic, but a different Mini review is the judged one, so the top passage counts as a miss.}
+  \textbf{Q:} Any idea what the city's actually doing to set up new schools in east Jerusalem once UNRWA pulls out?\par\vspace{0.1cm}
+  \textbf{Rank \R{ex.history_drift.rank}:} The Netanyahu plan also calls for ``de-radicalization'' in the education system \ldots\par\vspace{0.14cm}
+  {\color{muted}The top passage was gold for an earlier turn; the question has moved on to new schools.}
 \end{warmcard}}
 \end{columns}
-\note{On the left, the history names the bill that the question only hints at, and Drift-PR puts the gold passage first. In the middle, the system matches the question's words but misses the passage that explains the answer. On the right, the top passage looks relevant but is not judged; that reading is a draft.}
+\note{On the left, the history names the bill that the question only hints at, and Drift-PR puts the gold passage first. In the middle, the system matches the question's words but misses the passage that explains the answer. On the right, the question has moved on, but the top passage still answers an earlier turn: history drift.}
 \end{frame}
 
 % =====================================================================
@@ -522,7 +522,7 @@ Hidden test & {\color{muted}no submission} & -- & --\\
 \bottomrule
 \end{tabular}\par
 \vspace{0.15cm}
-{\scriptsize\color{muted} The organisers' runs share our split, corpus, qrels and metric; the gap comes from our analyser and tie-breaking. RECOR states neither its split nor its E5 size.\par}
+{\scriptsize\color{muted} The organisers' runs share our split, corpus, qrels and metric; the gap most likely comes from the analyser, query weighting and tie-breaking. RECOR states neither its split nor its E5 size.\par}
 
 \column{0.37\textwidth}
 \begin{card}\footnotesize
@@ -570,6 +570,22 @@ Hidden test & {\color{muted}no submission} & -- & --\\
 \end{frame}
 
 % =====================================================================
+\begin{frame}[t]{Demo screens: a success and a history-drift failure}
+\vspace{0.1cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+  \eyebrow{Success: \R{ex.success.dom}, turn \R{ex.success.turn}}\par\vspace{0.1cm}
+  \includegraphics[width=\linewidth]{figs/demo_success.png}
+\column{0.49\textwidth}
+  \eyebrow{History drift: \R{ex.history_drift_demo.dom}, turn \R{ex.history_drift_demo.turn}}\par\vspace{0.1cm}
+  \includegraphics[width=\linewidth]{figs/demo_drift.png}
+\end{columns}
+\vspace{0.15cm}
+{\scriptsize\color{muted} Screenshots of the running demo (saved checkpoint, no network): question and nDCG@10 of both systems, then the \dpr{} and BM25 + history top passages, gold marked with a tick. Full pages in \texttt{demo/fallback/}.\par}
+\note{These are the same screens the live demo shows. On the left, the gold passage is first and both systems score well. On the right, the question has moved to a new topic, but the top passages still answer an earlier turn, and both systems score zero.}
+\end{frame}
+
+% =====================================================================
 \begin{frame}[t]{Findings, limitations and next steps}
 \vspace{0.1cm}
 \begin{columns}[T,onlytextwidth]
@@ -580,7 +596,7 @@ Hidden test & {\color{muted}no submission} & -- & --\\
     \item History helps through the answers' vocabulary.
     \item Gating and the prior add nothing measurable.
     \item Fine-tuned E5 wins on StackExchange.
-    \item The gain over BM25 + history is real but small.
+    \item The gain over BM25 + history is consistent but negligible.
   \end{itemize}
 \end{accentcard}
 \column{0.315\textwidth}
@@ -612,16 +628,16 @@ Hidden test & {\color{muted}no submission} & -- & --\\
 \begin{frame}[t]{Conclusion}
 \vspace{0.8cm}
 \centering
-{\fontsize{21}{26}\selectfont\bfseries History helps through its \textcolor{accent}{answers},\\not through learning when to forget.\par}
+{\fontsize{21}{26}\selectfont\bfseries History helps through its \textcolor{accent}{answers},\\not through a lexical novelty gate.\par}
 \vspace{0.65cm}
 \raggedright
 \uncover<2->{%
 \begin{columns}[T,onlytextwidth]
 \column{0.315\textwidth}\begin{card}[height=1.6cm]\footnotesize A clean negative result: hypotheses, comparisons and thresholds were fixed before the runs.\end{card}
-\column{0.315\textwidth}\begin{card}[height=1.6cm]\footnotesize The gains are in the answers within the history and in task fine-tuning.\end{card}
+\column{0.315\textwidth}\begin{card}[height=1.6cm]\footnotesize The gains come from the answers in the history, partly how the data was built, and from fine-tuning.\end{card}
 \column{0.315\textwidth}\begin{card}[height=1.6cm]\footnotesize Next effort belongs in recall, judgements and semantic focus change, not lexical gates.\end{card}
 \end{columns}}
-\note{To conclude: history helps through its answers, not through learning when to forget. It is a negative result, but a clean one, because every hypothesis and threshold was fixed before the runs. Thank you; we are happy to take questions.}
+\note{To conclude: history helps through its answers, not through a lexical novelty gate. It is a negative result, but a clean one, because every hypothesis and threshold was fixed before the runs. Thank you; we are happy to take questions.}
 \end{frame}
 
 \end{document}

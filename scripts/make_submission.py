@@ -49,7 +49,7 @@ def checklist():
     labels = {"none": "**Open:** the two team members' labels (analysis/human_labels_30.xlsx) are not in yet, "
                       "so the paper reports no agreement figure and treats the drafts as unverified.",
               "one": "**Open:** only one labeller's labels are in; the second is missing.",
-              "both": "Human labels from two members, with Cohen's kappa (Table 14)."}[state]
+              "both": "Human labels from two members, with Cohen's kappa (agreement table in Appendix B)."}[state]
     rows = [
         ("Completed primary experiments",
          f"Paper Section 5 (p. {sec(r'5 Experimental Setup')}) and Table 2 (p. {cap('Table', 2)}): systems S1-S11, "
@@ -75,7 +75,7 @@ def checklist():
         ("Repeated-run or statistical reliability analysis where feasible",
          f"Three seeds with SD (Table 2), conversation bootstrap CIs (Table 3, p. {cap('Table', 3)}), Holm-corrected "
          f"ablation tests (Table 4), fold variation (Table 10, p. {cap('Table', 10)}), robustness by seed, source, turn, "
-         f"novelty and metric (Figure 4, p. {cap('Figure', 4)}); slides {sl('beats BM25 + history reliably')} and "
+         f"novelty and metric (Figure 4, p. {cap('Figure', 4)}); slides {sl('A consistent but negligible gain')} and "
          f"{sl('P1 holds in every slice')}."),
         ("Clear findings, limitations, and threats to validity",
          f"Section 9 (p. {sec(r'9 Discussion and Limitations')}); slide {sl('Findings, limitations and next steps')}."),

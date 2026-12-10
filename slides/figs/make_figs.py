@@ -169,10 +169,10 @@ def primary(step=3):
     save(fig, f"primary_{step}")
 
 
-ABL = {"A1": "A1 no prior", "A2": "A2 no drift features", "A3": "A3 prior without gating",
-       "A4": "A4 no history features", "A5": "A5 pointwise loss", "A6": "A6 no length feature",
-       "A7": "A7 no earlier answers", "A8": "A8 history-only candidates", "A9": "A9 unweighted pairs",
-       "A10": "A10 frozen instead of fine-tuned E5"}
+ABL = {"A1": "A1 prior, gated prior", "A2": "A2 gated prior, drift match", "A3": "A3 gated prior",
+       "A4": "A4 all three new features", "A5": "A5 pointwise loss", "A6": "A6 length feature",
+       "A7": "A7 answers in history", "A8": "A8 current-question branch", "A9": "A9 domain/query weights",
+       "A10": "A10 E5 fine-tuning"}   # as in the paper's Table 4
 
 
 def ablations(step=2):
@@ -212,7 +212,7 @@ def ablations(step=2):
         ax2.plot(d, i, "o", ms=7.5, color=LEARN, mec="white", mew=1.4, zorder=3)
         ax2.text(d, i + 0.28, f"{d:+.3f}", ha="center", fontsize=8, color=INK, fontweight="bold")
     ax2.set_yticks(range(len(big)))
-    ax2.set_yticklabels([b[0].replace(" instead of", "\ninstead of") for b in reversed(big)])
+    ax2.set_yticklabels([b[0] for b in reversed(big)])
     ax2.set_ylim(-0.7, 1.75)
     ax2.set_xlim(0, 0.2)
     ax2.set_xticks([0, 0.1, 0.2])
@@ -348,6 +348,15 @@ def errors():
     save(fig, "errors")
 
 
+def demo_crops():
+    """The top of the demo's fallback screenshots (case, question, scores, both rankings) for the
+    demo-screens slide; the full pages are demo/fallback/case1.png and case2.png."""
+    from PIL import Image
+    for src, name in (("case1.png", "demo_success.png"), ("case2.png", "demo_drift.png")):
+        im = Image.open(ROOT / "demo" / "fallback" / src)
+        im.crop((100, 300, min(1340, im.width), min(1180, im.height))).save(OUT / name, optimize=True)
+
+
 if __name__ == "__main__":
     for k in (1, 2, 3):
         main_results(k)
@@ -357,5 +366,6 @@ if __name__ == "__main__":
         domains(k)
     robustness()
     errors()
+    demo_crops()
     (OUT.parent / "numbers.json").write_text(json.dumps(NUMBERS, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(NUMBERS)} numbers recorded in slides/numbers.json")

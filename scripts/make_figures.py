@@ -110,9 +110,11 @@ def fig_novelty():
 def fig_ablation():
     abj = json.loads((R / "stats" / "ablations.json").read_text(encoding="utf-8"))
     ab, thr = abj["results"], abj["threshold_practically_negligible"]
-    lab = {"A1": "A1 no prior", "A2": "A2 no drift", "A3": "A3 prior, no gating", "A4": "A4 pairwise base",
-           "A5": "A5 pointwise loss", "A6": "A6 no length", "A7": "A7 no answers", "A8": "A8 hist.-only cand.",
-           "A9": "A9 unweighted pairs", "A10": "A10 frozen E5"}
+    # the same names as the "Removed or changed" column of Table 4
+    lab = {"A1": "A1 prior, gated prior", "A2": "A2 gated prior, drift m.", "A3": "A3 gated prior",
+           "A4": "A4 all three new feat.", "A5": "A5 pointwise loss", "A6": "A6 length feature",
+           "A7": "A7 answers in history", "A8": "A8 current-q. branch", "A9": "A9 domain/query wts.",
+           "A10": "A10 E5 fine-tuning"}
     items = [(k.split("_")[0], r) for k, r in ab.items() if "delta_a_minus_b" in r]
     small = [(k, r) for k, r in items if abs(r["delta_a_minus_b"]) < 0.05]
     big = [(k, r) for k, r in items if abs(r["delta_a_minus_b"]) >= 0.05]

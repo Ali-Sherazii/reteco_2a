@@ -21,6 +21,25 @@
       "475468}}"
      ],
      "text": "\\texttt{456571, 459766, 463673, 475468}}"
+    },
+    {
+     "line": 254,
+     "remaining": [
+      "(\\texttt{bm25},",
+      "\\texttt{bm25\\_norm}),",
+      "(\\texttt{bm25\\_cur\\_norm}),",
+      "(\\texttt{bm25\\_prevq\\_norm}),"
+     ],
+     "text": "The base features reconstruct the feature families of our first assignment under one definition per feature; the names in brackets are those"
+    },
+    {
+     "line": 290,
+     "remaining": [
+      "\\url{https://github.com/Ali-Sherazii/reteco_2a}",
+      "\\texttt{a3-final},",
+      "\\texttt{a3-submission}),"
+     ],
+     "text": "Every number in this paper is read from a results file through a generated macro. Through the merged code, our first assignment's BM25 devel"
     }
    ],
    "slides/slides.tex": [
@@ -290,13 +309,6 @@
      "text": "\\renewcommand{\\arraystretch}{1.25}"
     },
     {
-     "line": 497,
-     "remaining": [
-      "4K"
-     ],
-     "text": "\\textbf{Rank \\R{ex.plausible_unjudged.rank}:} First-time buyer? The DJI Mini 4K is a great starting point \\ldots\\par\\vspace{0.14cm}"
-    },
-    {
      "line": 510,
      "remaining": [
       "\\renewcommand{\\arraystretch}{1.05}"
@@ -304,7 +316,7 @@
      "text": "\\renewcommand{\\arraystretch}{1.05}"
     },
     {
-     "line": 590,
+     "line": 606,
      "remaining": [
       "1."
      ],
@@ -328,14 +340,15 @@
   "overfull_over_1pt": []
  },
  "pages": {
-  "pages": 13,
+  "pages": 16,
   "main_text_pages": 8,
   "first_post_main_heading": {
-   "page": 9,
-   "starts_page": true,
+   "page": 8,
+   "starts_page": false,
    "text": "References"
   },
-  "abstract_words": 177,
+  "abstract_words": 181,
+  "main_floats_after_main_text": [],
   "ok": true
  },
  "bib": {
@@ -362,12 +375,12 @@
    "S5",
    "S6",
    "S7",
-   "S8",
-   "S8",
+   "S8c",
+   "S8h",
    "S9",
    "S10",
-   "S11",
-   "S11"
+   "S11c",
+   "S11h"
   ]
  },
  "style": {
