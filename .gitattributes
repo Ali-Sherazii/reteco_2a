@@ -2,3 +2,7 @@
 *.npz binary
 *.pdf binary
 *.gz binary
+# hashed files must check out byte-exact on every platform (scripts/verify.py)
+*.json text eol=lf
+checkpoints/** text eol=lf
+*.ttf binary
