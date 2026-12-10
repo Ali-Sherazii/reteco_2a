@@ -1,0 +1,63 @@
+{
+ "definition": "mean over training turns 2+ of the largest number of distinct analysed terms (A1 analyser) a gold passage shares with the question, or with the question plus history",
+ "turns": 1617,
+ "question_only": 3.3654916512059367,
+ "question_plus_history": 24.090290661719234,
+ "per_domain": {
+  "biology": {
+   "turns": 188,
+   "question_only": 3.4468085106382977,
+   "question_plus_history": 29.361702127659573
+  },
+  "drones": {
+   "turns": 78,
+   "question_only": 3.358974358974359,
+   "question_plus_history": 18.935897435897434
+  },
+  "earth_science": {
+   "turns": 252,
+   "question_only": 4.400793650793651,
+   "question_plus_history": 38.742063492063494
+  },
+  "economics": {
+   "turns": 144,
+   "question_only": 3.0,
+   "question_plus_history": 20.833333333333332
+  },
+  "hardware": {
+   "turns": 98,
+   "question_only": 3.377551020408163,
+   "question_plus_history": 20.23469387755102
+  },
+  "law": {
+   "turns": 129,
+   "question_only": 3.062015503875969,
+   "question_plus_history": 19.58139534883721
+  },
+  "medicalsciences": {
+   "turns": 108,
+   "question_only": 3.074074074074074,
+   "question_plus_history": 17.09259259259259
+  },
+  "politics": {
+   "turns": 129,
+   "question_only": 3.5193798449612403,
+   "question_plus_history": 26.72093023255814
+  },
+  "psychology": {
+   "turns": 175,
+   "question_only": 3.1485714285714286,
+   "question_plus_history": 22.10857142857143
+  },
+  "robotics": {
+   "turns": 136,
+   "question_only": 2.8529411764705883,
+   "question_plus_history": 15.455882352941176
+  },
+  "sustainable_living": {
+   "turns": 180,
+   "question_only": 3.0,
+   "question_plus_history": 19.005555555555556
+  }
+ }
+}

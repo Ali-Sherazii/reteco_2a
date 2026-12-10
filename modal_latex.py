@@ -1,10 +1,11 @@
 """Compile the paper and the slides with TeX Live on Modal (no local TeX needed).
 
-    modal run modal_latex.py                 # builds paper/main.pdf and slides/slides.pdf
+    modal run modal_latex.py                 # paper, slides (presenting), handout and notes
     modal run modal_latex.py --target paper
 
 The project folders are sent as a tarball; PDFs and logs come back to the same folders.
-latexmk runs pdflatex and bibtex until references are stable.
+latexmk runs pdflatex (paper) or xelatex (slides, Fira Sans from slides/fonts/) until references
+are stable.
 """
 import io
 import os
@@ -15,10 +16,11 @@ import modal
 HERE = os.path.dirname(os.path.abspath(__file__))
 image = modal.Image.debian_slim(python_version="3.11").apt_install(
     "latexmk", "texlive-latex-recommended", "texlive-latex-extra", "texlive-fonts-recommended",
-    "texlive-science", "texlive-pictures", "lmodern", "cm-super")
+    "texlive-science", "texlive-pictures", "texlive-xetex", "lmodern", "cm-super")
 app = modal.App("reteco-2a-latex", image=image)
 FOLDERS = ["paper", "slides", "tables", "figures"]
-TARGETS = {"paper": ("paper", "main.tex"), "slides": ("slides", "slides.tex"), "notes": ("slides", "slides_notes.tex")}
+TARGETS = {"paper": ("paper", "main.tex"), "slides": ("slides", "slides.tex"),
+           "handout": ("slides", "slides_handout.tex"), "notes": ("slides", "slides_notes.tex")}
 
 
 @app.function(cpu=2, memory=4096, timeout=900)
@@ -33,7 +35,8 @@ def build(tarball: bytes, targets: list) -> dict:
         cwd = os.path.join(root, d)
         if not os.path.exists(os.path.join(cwd, main)):
             continue
-        r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", main],
+        engine = "-xelatex" if d == "slides" else "-pdf"
+        r = subprocess.run(["latexmk", engine, "-interaction=nonstopmode", "-halt-on-error", main],
                            cwd=cwd, capture_output=True, text=True)
         stem = main[:-4]
         log = open(os.path.join(cwd, stem + ".log"), encoding="latin-1").read() if os.path.exists(os.path.join(cwd, stem + ".log")) else r.stdout
@@ -60,8 +63,18 @@ def build_zip(zipbytes: bytes) -> dict:
             "pages": log.count("[") and None}
 
 
+def keep(ti):
+    """Send sources, figure PDFs and fonts; leave out build outputs (top-level PDFs, aux, logs)."""
+    parts = ti.name.split("/")
+    if ti.name.endswith((".aux", ".log", ".nav", ".snm", ".toc", ".out", ".vrb", ".fls", ".fdb_latexmk", ".xdv")):
+        return None
+    if ti.name.endswith(".pdf") and len(parts) == 2 and parts[0] in ("paper", "slides"):
+        return None
+    return ti
+
+
 @app.local_entrypoint()
-def main(target: str = "paper,slides,notes", zip: str = ""):
+def main(target: str = "paper,slides,handout,notes", zip: str = ""):
     if zip:
         r = build_zip.remote(open(zip, "rb").read())
         print(f"{zip}: returncode {r['returncode']}, {len(r['warnings'])} warning lines")
@@ -73,7 +86,7 @@ def main(target: str = "paper,slides,notes", zip: str = ""):
         for f in FOLDERS:
             p = os.path.join(HERE, f)
             if os.path.isdir(p):
-                tf.add(p, arcname=f, filter=lambda ti: None if ti.name.endswith((".pdf", ".aux", ".log")) and "figures" not in ti.name else ti)
+                tf.add(p, arcname=f, filter=keep)
     res = build.remote(buf.getvalue(), target.split(","))
     for t, r in res.items():
         d, mainf = TARGETS[t]

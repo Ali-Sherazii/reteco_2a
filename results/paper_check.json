@@ -25,49 +25,290 @@
    ],
    "slides/slides.tex": [
     {
-     "line": 12,
+     "line": 18,
      "remaining": [
-      "\\newcommand{\\todo}[1]{",
-      "#1]}}"
+      "{HTML}{1B2A41}"
      ],
-     "text": "\\newcommand{\\todo}[1]{\\textcolor{red}{[TODO: #1]}}"
-    }
-   ],
-   "slides/content.tex": [
-    {
-     "line": 5,
-     "remaining": [
-      "1"
-     ],
-     "text": "\\subtitle{Testing novelty-gated history priors for conversational passage ranking\\\\SemEval-2027 Task 1 (RETECO), sub-track 2a}"
+     "text": "\\definecolor{ink}{HTML}{1B2A41}"
     },
     {
-     "line": 8,
+     "line": 19,
      "remaining": [
-      "3}"
+      "{HTML}{5F6B7A}"
      ],
-     "text": "\\date{Assignment 3}"
+     "text": "\\definecolor{muted}{HTML}{5F6B7A}"
+    },
+    {
+     "line": 20,
+     "remaining": [
+      "{HTML}{257DE0}"
+     ],
+     "text": "\\definecolor{accent}{HTML}{257DE0}"
+    },
+    {
+     "line": 21,
+     "remaining": [
+      "{HTML}{E4EEFB}"
+     ],
+     "text": "\\definecolor{accentlight}{HTML}{E4EEFB}"
+    },
+    {
+     "line": 22,
+     "remaining": [
+      "{HTML}{F47230}"
+     ],
+     "text": "\\definecolor{warm}{HTML}{F47230}"
+    },
+    {
+     "line": 23,
+     "remaining": [
+      "{HTML}{FDEBE1}"
+     ],
+     "text": "\\definecolor{warmlight}{HTML}{FDEBE1}"
     },
     {
      "line": 24,
      "remaining": [
+      "{HTML}{F3F5F8}"
+     ],
+     "text": "\\definecolor{panel}{HTML}{F3F5F8}"
+    },
+    {
+     "line": 25,
+     "remaining": [
+      "{HTML}{E3E7EC}"
+     ],
+     "text": "\\definecolor{rulegrey}{HTML}{E3E7EC}"
+    },
+    {
+     "line": 26,
+     "remaining": [
+      "{HTML}{9AA3AD}"
+     ],
+     "text": "\\definecolor{lexgrey}{HTML}{9AA3AD}"
+    },
+    {
+     "line": 48,
+     "remaining": [
+      "\\hyphenpenalty=10000",
+      "\\exhyphenpenalty=10000"
+     ],
+     "text": "\\hyphenpenalty=10000 \\exhyphenpenalty=10000"
+    },
+    {
+     "line": 53,
+     "remaining": [
+      "\\newcommand{\\soft}[1]{{",
+      "#1}}"
+     ],
+     "text": "\\newcommand{\\soft}[1]{{\\color{muted}#1}}"
+    },
+    {
+     "line": 54,
+     "remaining": [
+      "\\newcommand{\\hl}[1]{{",
+      "#1}}"
+     ],
+     "text": "\\newcommand{\\hl}[1]{{\\color{accent}\\bfseries #1}}"
+    },
+    {
+     "line": 55,
+     "remaining": [
+      "\\newcommand{\\eyebrow}[1]{{",
+      "\\bfseries\\MakeUppercase{#1}}}"
+     ],
+     "text": "\\newcommand{\\eyebrow}[1]{{\\fontsize{7.5}{9}\\selectfont\\color{accent}\\bfseries\\MakeUppercase{#1}}}"
+    },
+    {
+     "line": 56,
+     "remaining": [
+      "\\newcommand{\\bignum}[2]{{",
+      "#2}}"
+     ],
+     "text": "\\newcommand{\\bignum}[2]{{\\fontsize{26}{28}\\selectfont\\bfseries\\color{#1}#2}}"
+    },
+    {
+     "line": 58,
+     "remaining": [
+      "\\newtcolorbox{card}[1][]{enhanced,"
+     ],
+     "text": "\\newtcolorbox{card}[1][]{enhanced, colback=panel, colframe=panel, arc=3pt,"
+    },
+    {
+     "line": 59,
+     "remaining": [
+      "#1}"
+     ],
+     "text": "boxrule=0pt, left=6pt, right=6pt, top=5pt, bottom=5pt, halign=left, fontupper=\\small, #1}"
+    },
+    {
+     "line": 60,
+     "remaining": [
+      "\\newtcolorbox{accentcard}[1][]{enhanced,"
+     ],
+     "text": "\\newtcolorbox{accentcard}[1][]{enhanced, colback=accentlight, colframe=accentlight, arc=3pt,"
+    },
+    {
+     "line": 62,
+     "remaining": [
+      "#1}"
+     ],
+     "text": "borderline west={2.5pt}{0pt}{accent}, #1}"
+    },
+    {
+     "line": 63,
+     "remaining": [
+      "\\newtcolorbox{warmcard}[1][]{enhanced,"
+     ],
+     "text": "\\newtcolorbox{warmcard}[1][]{enhanced, colback=warmlight, colframe=warmlight, arc=3pt,"
+    },
+    {
+     "line": 65,
+     "remaining": [
+      "#1}"
+     ],
+     "text": "borderline west={2.5pt}{0pt}{warm}, #1}"
+    },
+    {
+     "line": 67,
+     "remaining": [
+      "\\addtobeamertemplate{frametitle}{}{\\transfade[duration=0.25]}"
+     ],
+     "text": "\\addtobeamertemplate{frametitle}{}{\\transfade[duration=0.25]}"
+    },
+    {
+     "line": 69,
+     "remaining": [
+      "invisible/.style={opacity=0,",
+      "opacity=0},"
+     ],
+     "text": "invisible/.style={opacity=0, text opacity=0},"
+    },
+    {
+     "line": 70,
+     "remaining": [
+      "on/.style={alt={#1{}{invisible}}},"
+     ],
+     "text": "visible on/.style={alt={#1{}{invisible}}},"
+    },
+    {
+     "line": 71,
+     "remaining": [
+      "args={<#1>#2#3}{\\alt<#1>{\\pgfkeysalso{#2}}{\\pgfkeysalso{#3}}},"
+     ],
+     "text": "alt/.code args={<#1>#2#3}{\\alt<#1>{\\pgfkeysalso{#2}}{\\pgfkeysalso{#3}}},"
+    },
+    {
+     "line": 89,
+     "remaining": [
+      "1"
+     ],
+     "text": "\\eyebrow{SemEval-2027 Task 1 \u00b7 RETECO \u00b7 sub-track 2a}\\par\\vspace{0.3cm}"
+    },
+    {
+     "line": 100,
+     "remaining": [
+      "3",
+      "2026\\par}"
+     ],
+     "text": "{\\footnotesize\\color{muted} NUST SEECS \\enspace\u00b7\\enspace Instructor: Dr.\\ Mehwish Fatima \\enspace\u00b7\\enspace Assignment 3 \\enspace\u00b7\\enspace De"
+    },
+    {
+     "line": 131,
+     "remaining": [
+      "1"
+     ],
+     "text": "{\\scriptsize\\color{muted} Example from the Assignment 1 error analysis.\\par}}"
+    },
+    {
+     "line": 160,
+     "remaining": [
+      "1}"
+     ],
+     "text": "\\column{0.235\\textwidth}\\begin{card}[halign=center]{\\Large\\bfseries \\R{data.turnsdev}}\\\\[1pt]{\\scriptsize\\color{muted}dev turns, reused\\\\fro"
+    },
+    {
+     "line": 255,
+     "remaining": [
+      "0\\par}"
+     ],
+     "text": "\\vspace{0.04cm}{\\centering $u_t(p) = 1/r_{t-1}(p)$, \\enspace else 0\\par}"
+    },
+    {
+     "line": 326,
+     "remaining": [
+      "\\includegraphics<1|",
+      "handout:0>[width=\\linewidth]{"
+     ],
+     "text": "\\includegraphics<1| handout:0>[width=\\linewidth]{figs/main_results_1.pdf}%"
+    },
+    {
+     "line": 327,
+     "remaining": [
+      "\\includegraphics<2|",
+      "handout:0>[width=\\linewidth]{"
+     ],
+     "text": "\\includegraphics<2| handout:0>[width=\\linewidth]{figs/main_results_2.pdf}%"
+    },
+    {
+     "line": 346,
+     "remaining": [
+      "\\includegraphics<1|",
+      "handout:0>["
+     ],
+     "text": "\\includegraphics<1| handout:0>[width=0.69\\textwidth]{figs/primary_1.pdf}%"
+    },
+    {
+     "line": 347,
+     "remaining": [
+      "\\includegraphics<2|",
+      "handout:0>["
+     ],
+     "text": "\\includegraphics<2| handout:0>[width=0.69\\textwidth]{figs/primary_2.pdf}%"
+    },
+    {
+     "line": 373,
+     "remaining": [
+      "\\includegraphics<1|",
+      "handout:0>["
+     ],
+     "text": "\\includegraphics<1| handout:0>[width=0.82\\textwidth]{figs/ablations_1.pdf}%"
+    },
+    {
+     "line": 422,
+     "remaining": [
+      "\\includegraphics<1|",
+      "handout:0>[width=\\linewidth]{"
+     ],
+     "text": "\\includegraphics<1| handout:0>[width=\\linewidth]{figs/domains_1.pdf}%"
+    },
+    {
+     "line": 428,
+     "remaining": [
+      "\\renewcommand{\\arraystretch}{1.25}"
+     ],
+     "text": "\\renewcommand{\\arraystretch}{1.25}"
+    },
+    {
+     "line": 497,
+     "remaining": [
+      "4K"
+     ],
+     "text": "\\textbf{Rank \\R{ex.plausible_unjudged.rank}:} First-time buyer? The DJI Mini 4K is a great starting point \\ldots\\par\\vspace{0.14cm}"
+    },
+    {
+     "line": 510,
+     "remaining": [
+      "\\renewcommand{\\arraystretch}{1.05}"
+     ],
+     "text": "\\renewcommand{\\arraystretch}{1.05}"
+    },
+    {
+     "line": 590,
+     "remaining": [
       "1."
      ],
-     "text": "\\note{Numbers here are dev macro nDCG@10 from our own runs. The history jump was already the main finding of Assignment 1. Drift was the mai"
-    },
-    {
-     "line": 33,
-     "remaining": [
-      "1:"
-     ],
-     "text": "\\item The development split was seen in Assignment 1: we treat it as a reused benchmark."
-    },
-    {
-     "line": 96,
-     "remaining": [
-      "1's"
-     ],
-     "text": "\\note{BM25 settings were chosen on training turns only; Assignment 1's BM25 and LR dev numbers reproduce exactly through this code.}"
+     "text": "\\item Dev split reused from Assignment 1."
     }
    ]
   }
@@ -76,8 +317,7 @@
   "ok": true,
   "undefined": {
    "paper/main.tex": [],
-   "slides/slides.tex": [],
-   "slides/content.tex": []
+   "slides/slides.tex": []
   }
  },
  "log_paper": {
@@ -139,10 +379,6 @@
   "slides/slides.tex": {
    "banned": [],
    "em_dashes": 0
-  },
-  "slides/content.tex": {
-   "banned": [],
-   "em_dashes": 0
   }
  },
  "table6": {
@@ -168,9 +404,17 @@
  },
  "slides": {
   "ok": true,
-  "note": "no slides/numbers.json yet"
+  "numbers": 142,
+  "mismatch": []
  },
  "log_slides": {
+  "ok": true,
+  "undefined": [],
+  "multiply_defined": [],
+  "rerun": [],
+  "overfull_over_1pt": []
+ },
+ "log_slides_handout": {
   "ok": true,
   "undefined": [],
   "multiply_defined": [],

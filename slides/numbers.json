@@ -1,0 +1,1831 @@
+{
+ "main.S1_bm25_current": {
+  "value": 0.186,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S1_bm25_current",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S8_e5_history": {
+  "value": 0.293,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S8_e5_history",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S3_bm25_prev_questions": {
+  "value": 0.304,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S3_bm25_prev_questions",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S10_ce_minilm": {
+  "value": 0.359,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S10_ce_minilm",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S9_rrf_bm25_e5": {
+  "value": 0.435,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S9_rrf_bm25_e5",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S11_e5ft_history": {
+  "value": 0.444,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S2_bm25_history": {
+  "value": 0.455,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S6_pointwise_all": {
+  "value": 0.455,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S6_pointwise_all",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S4_classical_lr": {
+  "value": 0.458,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S4_classical_lr",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S5_pairwise_base": {
+  "value": 0.461,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S5_pairwise_base",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "main.S7_drift_pr": {
+  "value": 0.461,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "ndcg10",
+   "mean"
+  ],
+  "scale": 1,
+  "digits": 3,
+  "default": null
+ },
+ "P3.delta": {
+  "value": 0.0001,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "delta"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P3.lo": {
+  "value": -0.0015,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P3.hi": {
+  "value": 0.0016,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P2.delta": {
+  "value": 0.0033,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "delta"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P2.lo": {
+  "value": -0.0011,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P2.hi": {
+  "value": 0.0076,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P1.delta": {
+  "value": 0.006,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "delta"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P1.lo": {
+  "value": 0.0015,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "P1.hi": {
+  "value": 0.0105,
+  "source": "results/stats/primary.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A1.delta": {
+  "value": 0.0001,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A1_no_prior",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A1.lo": {
+  "value": -0.0015,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A1_no_prior",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A1.hi": {
+  "value": 0.0016,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A1_no_prior",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A2.delta": {
+  "value": -0.0002,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A2_no_drift",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A2.lo": {
+  "value": -0.0012,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A2_no_drift",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A2.hi": {
+  "value": 0.0006,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A2_no_drift",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A3.delta": {
+  "value": -0.0001,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A3_prior_no_gating",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A3.lo": {
+  "value": -0.0009,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A3_prior_no_gating",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A3.hi": {
+  "value": 0.0006,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A3_prior_no_gating",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A4.delta": {
+  "value": 0.0001,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A4_pairwise_base",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A4.lo": {
+  "value": -0.0015,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A4_pairwise_base",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A4.hi": {
+  "value": 0.0016,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A4_pairwise_base",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A5.delta": {
+  "value": 0.0059,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A5_pointwise_all",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A5.lo": {
+  "value": 0.001,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A5_pointwise_all",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A5.hi": {
+  "value": 0.0108,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A5_pointwise_all",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A6.delta": {
+  "value": 0.002,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A6_no_length",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A6.lo": {
+  "value": -0.0006,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A6_no_length",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A6.hi": {
+  "value": 0.0044,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A6_no_length",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A7.delta": {
+  "value": 0.1423,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A7_no_answers",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A7.lo": {
+  "value": 0.1174,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A7_no_answers",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A7.hi": {
+  "value": 0.1678,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A7_no_answers",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A8.delta": {
+  "value": 0.0039,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A8_history_candidates",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A8.lo": {
+  "value": 0.0002,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A8_history_candidates",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A8.hi": {
+  "value": 0.0074,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A8_history_candidates",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A9.delta": {
+  "value": 0.0012,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A9_unweighted_pairs",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A9.lo": {
+  "value": -0.0025,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A9_unweighted_pairs",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A9.hi": {
+  "value": 0.0046,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A9_unweighted_pairs",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A10.delta": {
+  "value": 0.1508,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A10_frozen_vs_finetuned_e5",
+   "delta_a_minus_b"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A10.lo": {
+  "value": 0.1141,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A10_frozen_vs_finetuned_e5",
+   "ci95",
+   "0"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "A10.hi": {
+  "value": 0.1871,
+  "source": "results/stats/ablations.json",
+  "path": [
+   "results",
+   "A10_frozen_vs_finetuned_e5",
+   "ci95",
+   "1"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.biology": {
+  "value": 0.6259,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "biology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.biology": {
+  "value": 0.6374,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "biology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.biology": {
+  "value": 0.5981,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "biology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.earth_science": {
+  "value": 0.6279,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "earth_science"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.earth_science": {
+  "value": 0.629,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "earth_science"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.earth_science": {
+  "value": 0.4775,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "earth_science"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.economics": {
+  "value": 0.5409,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "economics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.economics": {
+  "value": 0.5368,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "economics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.economics": {
+  "value": 0.4107,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "economics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.psychology": {
+  "value": 0.6007,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "psychology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.psychology": {
+  "value": 0.6193,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "psychology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.psychology": {
+  "value": 0.4083,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "psychology"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.robotics": {
+  "value": 0.5156,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "robotics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.robotics": {
+  "value": 0.5057,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "robotics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.robotics": {
+  "value": 0.2801,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "robotics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.sustainable_living": {
+  "value": 0.544,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "sustainable_living"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.sustainable_living": {
+  "value": 0.537,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "sustainable_living"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.sustainable_living": {
+  "value": 0.3943,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "sustainable_living"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.drones": {
+  "value": 0.3074,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "drones"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.drones": {
+  "value": 0.2987,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "drones"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.drones": {
+  "value": 0.3759,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "drones"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.hardware": {
+  "value": 0.3604,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "hardware"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.hardware": {
+  "value": 0.3774,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "hardware"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.hardware": {
+  "value": 0.3724,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "hardware"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.law": {
+  "value": 0.3498,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "law"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.law": {
+  "value": 0.3676,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "law"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.law": {
+  "value": 0.5101,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "law"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.medicalsciences": {
+  "value": 0.1676,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "medicalsciences"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.medicalsciences": {
+  "value": 0.1839,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "medicalsciences"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.medicalsciences": {
+  "value": 0.3865,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "medicalsciences"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S2_bm25_history.politics": {
+  "value": 0.3667,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S2_bm25_history",
+   "per_domain_ndcg10",
+   "politics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S7_drift_pr.politics": {
+  "value": 0.3798,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S7_drift_pr",
+   "per_domain_ndcg10",
+   "politics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "dom.S11_e5ft_history.politics": {
+  "value": 0.6654,
+  "source": "results/dev/main_table.json",
+  "path": [
+   "S11_e5ft_history",
+   "per_domain_ndcg10",
+   "politics"
+  ],
+  "scale": 1,
+  "digits": 4,
+  "default": null
+ },
+ "rob.P1.source.BRIGHT": {
+  "value": 0.17,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "source",
+   "BRIGHT",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.source.BRIGHT": {
+  "value": -0.19,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "source",
+   "BRIGHT",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.source.BRIGHT": {
+  "value": -0.06,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "source",
+   "BRIGHT",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.source.StackExchange": {
+  "value": 1.11,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "source",
+   "StackExchange",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.source.StackExchange": {
+  "value": 0.96,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "source",
+   "StackExchange",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.source.StackExchange": {
+  "value": 0.11,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "source",
+   "StackExchange",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.depth.1": {
+  "value": 0.81,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "depth",
+   "1",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.depth.1": {
+  "value": 0.37,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "depth",
+   "1",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.depth.1": {
+  "value": 0.05,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "depth",
+   "1",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.depth.2": {
+  "value": 0.45,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "depth",
+   "2",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.depth.2": {
+  "value": -0.25,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "depth",
+   "2",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.depth.2": {
+  "value": -0.34,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "depth",
+   "2",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.depth.3": {
+  "value": 0.52,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "depth",
+   "3",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.depth.3": {
+  "value": 0.52,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "depth",
+   "3",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.depth.3": {
+  "value": 0.25,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "depth",
+   "3",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.depth.4": {
+  "value": 0.12,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "depth",
+   "4",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.depth.4": {
+  "value": -0.09,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "depth",
+   "4",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.depth.4": {
+  "value": -0.15,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "depth",
+   "4",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.depth.5+": {
+  "value": 0.93,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "depth",
+   "5+",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.depth.5+": {
+  "value": 0.56,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "depth",
+   "5+",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.depth.5+": {
+  "value": 0.42,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "depth",
+   "5+",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.novelty.[0,0.25)": {
+  "value": 0.58,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "novelty",
+   "[0,0.25)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.novelty.[0,0.25)": {
+  "value": -0.25,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "novelty",
+   "[0,0.25)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.novelty.[0,0.25)": {
+  "value": -0.28,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "novelty",
+   "[0,0.25)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.novelty.[0.25,0.5)": {
+  "value": 0.72,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "novelty",
+   "[0.25,0.5)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.novelty.[0.25,0.5)": {
+  "value": 0.28,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "novelty",
+   "[0.25,0.5)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.novelty.[0.25,0.5)": {
+  "value": 0.08,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "novelty",
+   "[0.25,0.5)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.novelty.[0.5,0.75)": {
+  "value": 0.46,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "novelty",
+   "[0.5,0.75)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.novelty.[0.5,0.75)": {
+  "value": 0.16,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "novelty",
+   "[0.5,0.75)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.novelty.[0.5,0.75)": {
+  "value": 0.07,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "novelty",
+   "[0.5,0.75)",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.novelty.[0.75,1]": {
+  "value": 0.6,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "novelty",
+   "[0.75,1]",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.novelty.[0.75,1]": {
+  "value": 0.26,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "novelty",
+   "[0.75,1]",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.novelty.[0.75,1]": {
+  "value": -0.04,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "novelty",
+   "[0.75,1]",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.metric.ndcg10": {
+  "value": 0.6,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "metric",
+   "ndcg10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.metric.ndcg10": {
+  "value": 0.33,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "metric",
+   "ndcg10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.metric.ndcg10": {
+  "value": 0.01,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "metric",
+   "ndcg10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.metric.recall10": {
+  "value": 1.25,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "metric",
+   "recall10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.metric.recall10": {
+  "value": 0.55,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "metric",
+   "recall10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.metric.recall10": {
+  "value": -0.13,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "metric",
+   "recall10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.metric.recall100": {
+  "value": 0.03,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "metric",
+   "recall100",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.metric.recall100": {
+  "value": -0.43,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "metric",
+   "recall100",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.metric.recall100": {
+  "value": -0.05,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "metric",
+   "recall100",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P1.metric.mrr10": {
+  "value": 0.6,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P1",
+   "metric",
+   "mrr10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P2.metric.mrr10": {
+  "value": 0.46,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P2",
+   "metric",
+   "mrr10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.P3.metric.mrr10": {
+  "value": 0.03,
+  "source": "results/robustness.json",
+  "path": [
+   "comparisons",
+   "P3",
+   "metric",
+   "mrr10",
+   "delta"
+  ],
+  "scale": 100,
+  "digits": 2,
+  "default": null
+ },
+ "rob.minn": {
+  "value": 30,
+  "source": "results/robustness.json",
+  "path": [
+   "descriptive_below_turns"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": null
+ },
+ "err.BRIGHT.E1": {
+  "value": 39,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E1"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E1": {
+  "value": 29,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E1"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.BRIGHT.E2": {
+  "value": 6,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E2"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E2": {
+  "value": 0,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E2"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.BRIGHT.E3": {
+  "value": 43,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E3"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E3": {
+  "value": 19,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E3"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.BRIGHT.E4": {
+  "value": 59,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E4"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E4": {
+  "value": 77,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E4"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.BRIGHT.E5": {
+  "value": 68,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E5"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E5": {
+  "value": 36,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E5"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.BRIGHT.E7": {
+  "value": 11,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "BRIGHT",
+   "primary_counts",
+   "E7"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.StackExchange.E7": {
+  "value": 25,
+  "source": "results/errors/summary.json",
+  "path": [
+   "by_source",
+   "StackExchange",
+   "primary_counts",
+   "E7"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": 0
+ },
+ "err.n": {
+  "value": 412,
+  "source": "results/errors/summary.json",
+  "path": [
+   "overall",
+   "failures"
+  ],
+  "scale": 1,
+  "digits": null,
+  "default": null
+ }
+}

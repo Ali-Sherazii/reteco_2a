@@ -219,12 +219,29 @@ def check_percent():
 
 
 def check_slides():
+    """Every number plotted on the slides is re-read from its results file and compared; the slide
+    text itself uses only macros (see the digits check)."""
     f = SLIDES / "numbers.json"
     if not f.exists():
-        return {"ok": True, "note": "no slides/numbers.json yet"}
+        return {"ok": False, "error": "slides/numbers.json missing: run slides/figs/make_figs.py"}
     nums = json.loads(f.read_text(encoding="utf-8"))
-    bad = [k for k, v in nums.items() if not v.get("source")]
-    return {"ok": not bad, "numbers": len(nums), "without_source": bad}
+    cache, bad = {}, []
+    for name, n in nums.items():
+        src = cache.setdefault(n["source"], json.loads((ROOT / n["source"]).read_text(encoding="utf-8")))
+        v = src
+        for i, key in enumerate(n["path"]):
+            if isinstance(v, list):
+                v = v[int(key)]
+            elif key not in v and i == len(n["path"]) - 1 and n.get("default") is not None:
+                v = n["default"]
+            else:
+                v = v[key]
+        v = v * n.get("scale", 1)
+        if n.get("digits") is not None:
+            v = round(v, n["digits"])
+        if abs(v - n["value"]) > 1e-9:
+            bad.append({"number": name, "slide": n["value"], "results": v})
+    return {"ok": not bad, "numbers": len(nums), "mismatch": bad}
 
 
 def main():
